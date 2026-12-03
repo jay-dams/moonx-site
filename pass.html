@@ -33,11 +33,12 @@
 --f-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
 --f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
 --ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.42,.44,1);
---pad:20px;
+--pad:20px;--barh:70px;
 }
 html{-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);
- overflow-x:hidden;-webkit-font-smoothing:antialiased}
+ overflow-x:hidden;-webkit-font-smoothing:antialiased;padding-top:var(--barh);
+ scroll-padding-top:calc(var(--barh) + 10px)}
 #stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
 #aura{position:fixed;left:50%;top:-18vh;width:min(130vw,820px);aspect-ratio:1;
  transform:translateX(-50%);z-index:0;pointer-events:none;
@@ -67,25 +68,53 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 .btn.block{width:100%}
 .btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
 
-#bar{position:relative;z-index:3;display:flex;align-items:center;
- max-width:460px;margin:0 auto;padding:18px var(--pad) 2px}
-#bar .wm{font:400 20px/1 var(--f-brand);letter-spacing:.06em;color:var(--ink);text-decoration:none}
-#bar .wm i{font-style:normal;color:var(--blue2)}
+#bar{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;
+ justify-content:space-between;background:var(--bg);
+ border-bottom:1px solid var(--line);
+ padding:14px max(20px, calc((100% - 980px) / 2));box-sizing:border-box}
+.wm{display:block;height:auto;overflow:visible}
+.wm .wmt{font-family:var(--f-brand);font-size:16px;letter-spacing:.06em;fill:#fff;stroke:none;font-weight:400}
+#bar .wm{width:118px}
 #bar .rt{margin-left:auto;display:flex;align-items:center;gap:13px}
-.nbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
- font:800 13.5px/1 var(--f-body);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
- padding:10px 16px;color:#fff;background:var(--blue);border:1px solid var(--blue);
- transition:background .2s,border-color .2s,color .2s}
-.nbtn:hover{background:var(--blue2);border-color:var(--blue2)}
-.nbtn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
-.nbtn.ghost:hover{background:var(--bg2);border-color:var(--slate)}
-@media (max-width:600px){.nbtn{font-size:12px;padding:9px 12px}#bar .rt{gap:8px}}
+.nbtn{position:relative;overflow:hidden;isolation:isolate;display:inline-flex;
+ align-items:center;justify-content:center;white-space:nowrap;text-decoration:none;
+ font-family:var(--f-body);font-size:13.5px;font-weight:800;line-height:normal;
+ letter-spacing:-.01em;padding:11px 20px;border-radius:12px;
+ color:#fff;background:linear-gradient(180deg,#4C8BFF,#2D7BFF);border:0;
+ box-shadow:0 8px 30px rgba(45,123,255,.34);transition:box-shadow .25s,transform .08s}
+.nbtn>*{position:relative;z-index:2}
+.nbtn::before{content:"";position:absolute;inset:0;z-index:-1;border-radius:inherit;pointer-events:none;
+ background:
+  radial-gradient(1.9px 1.9px at 14% 30%, rgba(255,255,255,1), transparent 62%),
+  radial-gradient(1.5px 1.5px at 31% 66%, rgba(255,255,255,.92), transparent 62%),
+  radial-gradient(1.2px 1.2px at 44% 22%, rgba(255,255,255,.8), transparent 62%),
+  radial-gradient(1.7px 1.7px at 57% 74%, rgba(255,255,255,.95), transparent 62%),
+  radial-gradient(1.3px 1.3px at 68% 34%, rgba(255,255,255,.85), transparent 62%),
+  radial-gradient(1.9px 1.9px at 79% 62%, rgba(255,255,255,1), transparent 62%),
+  radial-gradient(1.1px 1.1px at 88% 26%, rgba(255,255,255,.75), transparent 62%),
+  radial-gradient(1.4px 1.4px at 22% 84%, rgba(255,255,255,.8), transparent 62%),
+  radial-gradient(1.2px 1.2px at 50% 48%, rgba(255,255,255,.7), transparent 62%),
+  radial-gradient(1.6px 1.6px at 93% 78%, rgba(255,255,255,.9), transparent 62%),
+  radial-gradient(1.1px 1.1px at 8% 58%, rgba(255,255,255,.72), transparent 62%),
+  radial-gradient(1.3px 1.3px at 37% 12%, rgba(255,255,255,.82), transparent 62%);
+ animation:ctaStars 3.8s ease-in-out infinite}
+@keyframes ctaStars{0%,100%{opacity:.72}50%{opacity:1}}
+.nbtn:hover{background:linear-gradient(180deg,#6BA0FF,#3E86FF);box-shadow:0 8px 30px rgba(45,123,255,.34)}
+.nbtn:active{background:linear-gradient(180deg,#2D7BFF,#1E4FCC);transform:translateY(1px) scale(.99)}
+.nbtn.ghost{background:transparent;border:1px solid rgba(150,195,255,.30);box-shadow:none;color:#fff}
+.nbtn.ghost::before{display:none}
+.nbtn.ghost:hover{background:rgba(150,195,255,.06);border-color:rgba(150,195,255,.5)}
+.nbtn.ghost:active{background:rgba(150,195,255,.10);transform:scale(.985)}
+@media (prefers-reduced-motion:reduce){.nbtn::before{animation:none;opacity:.85}}
+@media (max-width:600px){.nbtn{font-size:12px;padding-left:12px;padding-right:12px}}
+@media (pointer:coarse){.nbtn{min-height:44px}}
+@media (max-width:420px){.nbtn.ghost{padding-left:12px;padding-right:12px}}
 @media (max-width:400px){.nbtn.ghost{display:none}}
 #snd{width:34px;height:34px;min-height:0;padding:0;border-radius:9px;border:1px solid var(--line);
  display:grid;place-items:center;color:var(--dim)}
 #snd[aria-pressed="true"]{color:var(--lime);border-color:var(--limeL)}
 
-#hero{padding:16px 0 0}
+#hero{padding:22px 0 0}
 #hero h1{font-size:clamp(29px,8.6vw,36px)}
 #hero h1 i{font-style:normal;color:var(--blue2)}
 #hero .lead{margin-top:12px}
@@ -140,7 +169,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 .read .st.dim{color:var(--dim)}
 .read .bo{margin-top:6px;font-size:12.5px;color:var(--mut)}
 
-#hud{position:sticky;top:0;z-index:5;margin:0 calc(var(--pad)*-1);padding:11px var(--pad) 12px;
+#hud{position:sticky;top:var(--barh);z-index:5;margin:0 calc(var(--pad)*-1);padding:11px var(--pad) 12px;
  background:var(--bg);border-bottom:1px solid var(--line);display:none}
 #hud.on{display:block}
 #hud .row{display:flex;align-items:center;gap:13px}
@@ -364,8 +393,9 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 .notice li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;
  background:var(--line2);border-radius:1px}
 
-footer.site{margin:56px calc(var(--pad)*-1) 0;padding:52px var(--pad) 0;
- border-top:1px solid var(--line);overflow:hidden}
+footer.site{position:relative;z-index:1;background:var(--bg);
+ margin:56px calc(50% - 50vw) 0;padding:52px max(20px, calc((100vw - 980px) / 2)) 0;
+ width:100vw;border-top:1px solid var(--line);overflow:hidden}
 footer.site .tg{font-weight:800;font-size:clamp(22px,4.5vw,32px);letter-spacing:-.03em;
  color:var(--mut);margin:0}
 footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));
@@ -380,8 +410,10 @@ footer.site small.listed{margin-top:6px}
 footer.site small a{color:var(--mut);text-decoration:underline;
  text-decoration-color:rgba(143,168,200,.3);text-underline-offset:3px}
 footer.site small a:hover{color:var(--ink)}
-footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196px)/.82 var(--f-brand);
- letter-spacing:.02em;color:#0D1424;text-align:center;white-space:nowrap}
+footer.site .giant{margin:46px 0 0;padding:0;overflow:hidden;line-height:0;opacity:.96;
+ width:100%;box-sizing:border-box}
+footer.site .giant .wm{width:100%;max-width:none;margin:0;display:block}
+footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 @media (pointer:coarse){footer.site .cols a{padding-block:9px}
  footer.site small.listed a{display:inline-block;padding-block:10px}}
 #demoChip{position:fixed;left:10px;bottom:10px;z-index:60;padding:5px 10px;border-radius:999px;
@@ -404,11 +436,11 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
 .wc p b{color:var(--ink);font-weight:700}
 .wfoot{margin-top:13px;text-align:center}
 
-@media (min-width:520px){:root{--pad:26px}.wrap,#bar,#tier .bd{max-width:520px}}
+@media (min-width:520px){:root{--pad:26px}.wrap,#tier .bd{max-width:520px}}
 
 @media (min-width:720px){
  :root{--pad:30px}
- .wrap,#bar,#tier .bd{max-width:672px}
+ .wrap,#tier .bd{max-width:672px}
  #hero h1{font-size:46px}
  #hero .lead{font-size:16px}
  .whatg{grid-template-columns:repeat(3,1fr);gap:12px}
@@ -424,8 +456,7 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
 
 @media (min-width:1000px){
  :root{--pad:38px}
- .wrap,#bar{max-width:1140px}
- #bar{padding-top:26px}
+ .wrap{max-width:1140px}
  #hero{display:grid;grid-template-columns:1.14fr .86fr;column-gap:54px;
   align-items:center;padding:30px 0 4px}
  #heroTxt{grid-area:1/1}
@@ -451,7 +482,7 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
 }
 
 @media (min-width:1400px){
- .wrap,#bar{max-width:1240px}
+ .wrap{max-width:1240px}
  #hero h1{font-size:60px}
  .ship{width:190px}
  .read .num{font-size:66px}
@@ -469,7 +500,7 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
 <div id="aura" aria-hidden="true"></div>
 
 <div id="bar">
- <a class="wm" href="/">MOON<i>X</i></a>
+ <a href="/" aria-label="MOONX"><svg class="wm" viewBox="0 0 100 22" role="img" aria-label="MOONX" preserveAspectRatio="xMidYMid meet"><text class="wmt" x="50" y="17" text-anchor="middle">MOONX</text></svg></a>
  <span class="rt">
   <button id="snd" type="button" aria-pressed="false" aria-label="Sound">
    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
@@ -516,7 +547,7 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
 
  <div class="cta-wrap" id="ctaWrap"><button class="btn go" id="start" type="button">Start fueling</button></div>
  <p class="tick" id="tick"></p>
- <div class="sxban" id="sxban"><b>Two engines, one rocket &#128640;</b>+1,000 MNX for every shot you place. +200 MNX for every shot a friend you invited places.</div>
+ <div class="sxban" id="sxban"><b>One rule, two numbers &#128640;</b>+1,000 MNX for every shot you place. +200 MNX every time someone shoots because of you.</div>
 </section>
 
 <section id="what">
@@ -530,7 +561,7 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
   <article class="wc">
    <span class="wi" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 21 21" shape-rendering="crispEdges"><rect x="0" y="7" width="2" height="2" fill="#7FB6FF"/><rect x="0" y="13" width="6" height="1" fill="#7FB6FF"/><rect x="0" y="12" width="7" height="1" fill="#7FB6FF"/><rect x="0" y="9" width="8" height="1" fill="#7FB6FF"/><rect x="0" y="11" width="8" height="1" fill="#7FB6FF"/><rect x="0" y="10" width="9" height="1" fill="#7FB6FF"/><rect x="1" y="15" width="4" height="1" fill="#7FB6FF"/><rect x="1" y="14" width="5" height="1" fill="#7FB6FF"/><rect x="1" y="6" width="11" height="1" fill="#7FB6FF"/><rect x="1" y="5" width="12" height="1" fill="#7FB6FF"/><rect x="2" y="7" width="2" height="2" fill="#4C8BE6"/><rect x="2" y="16" width="2" height="1" fill="#7FB6FF"/><rect x="2" y="4" width="11" height="1" fill="#7FB6FF"/><rect x="3" y="17" width="2" height="1" fill="#7FB6FF"/><rect x="3" y="3" width="13" height="1" fill="#7FB6FF"/><rect x="4" y="7" width="2" height="1" fill="#7FB6FF"/><rect x="4" y="8" width="3" height="1" fill="#7FB6FF"/><rect x="4" y="2" width="4" height="1" fill="#7FB6FF"/><rect class="hi" x="4" y="16" width="4" height="1" fill="#FFFFFF"/><rect x="4" y="18" width="13" height="1" fill="#7FB6FF"/><rect class="hi" x="5" y="15" width="3" height="1" fill="#FFFFFF"/><rect x="5" y="17" width="4" height="1" fill="#1E4FCC"/><rect x="5" y="1" width="11" height="1" fill="#7FB6FF"/><rect x="5" y="19" width="11" height="1" fill="#7FB6FF"/><rect class="hi" x="6" y="14" width="3" height="1" fill="#FFFFFF"/><rect class="hi" x="6" y="7" width="4" height="1" fill="#FFFFFF"/><rect class="hi" x="6" y="13" width="4" height="1" fill="#FFFFFF"/><rect x="7" y="0" width="7" height="1" fill="#7FB6FF"/><rect x="7" y="20" width="7" height="1" fill="#7FB6FF"/><rect class="hi" x="7" y="8" width="7" height="1" fill="#FFFFFF"/><rect class="hi" x="7" y="12" width="7" height="1" fill="#FFFFFF"/><rect x="8" y="16" width="1" height="1" fill="#1E4FCC"/><rect x="8" y="2" width="1" height="1" fill="#4C8BE6"/><rect x="8" y="15" width="2" height="1" fill="#1E4FCC"/><rect class="hi" x="8" y="9" width="5" height="1" fill="#FFFFFF"/><rect class="hi" x="8" y="11" width="5" height="1" fill="#FFFFFF"/><rect x="9" y="14" width="2" height="1" fill="#1E4FCC"/><rect class="hi" x="9" y="10" width="3" height="1" fill="#FFFFFF"/><rect x="9" y="16" width="6" height="2" fill="#7FB6FF"/><rect x="9" y="2" width="8" height="1" fill="#7FB6FF"/><rect x="10" y="13" width="1" height="1" fill="#1E4FCC"/><rect x="10" y="7" width="1" height="1" fill="#7FB6FF"/><rect x="10" y="15" width="3" height="1" fill="#7FB6FF"/><rect x="11" y="14" width="1" height="1" fill="#7FB6FF"/><rect class="hi" x="11" y="13" width="3" height="1" fill="#FFFFFF"/><rect class="hi" x="11" y="7" width="4" height="1" fill="#FFFFFF"/><rect x="12" y="10" width="2" height="1" fill="#1E4FCC"/><rect class="hi" x="12" y="6" width="3" height="1" fill="#FFFFFF"/><rect class="hi" x="12" y="14" width="3" height="1" fill="#FFFFFF"/><rect x="13" y="9" width="2" height="1" fill="#1E4FCC"/><rect x="13" y="15" width="3" height="1" fill="#1E4FCC"/><rect class="hi" x="13" y="5" width="3" height="1" fill="#FFFFFF"/><rect class="hi" x="13" y="4" width="4" height="1" fill="#FFFFFF"/><rect x="13" y="11" width="5" height="1" fill="#7FB6FF"/><rect x="14" y="13" width="1" height="1" fill="#1E4FCC"/><rect x="14" y="8" width="2" height="1" fill="#1E4FCC"/><rect x="14" y="10" width="7" height="1" fill="#7FB6FF"/><rect x="14" y="12" width="7" height="1" fill="#7FB6FF"/><rect x="15" y="7" width="1" height="1" fill="#1E4FCC"/><rect x="15" y="6" width="2" height="1" fill="#1E4FCC"/><rect x="15" y="16" width="3" height="2" fill="#4C8BE6"/><rect x="15" y="14" width="5" height="1" fill="#7FB6FF"/><rect x="15" y="9" width="6" height="1" fill="#7FB6FF"/><rect x="15" y="13" width="6" height="1" fill="#7FB6FF"/><rect x="16" y="5" width="2" height="1" fill="#1E4FCC"/><rect x="16" y="3" width="2" height="1" fill="#4C8BE6"/><rect x="16" y="15" width="2" height="1" fill="#4C8BE6"/><rect x="16" y="7" width="5" height="2" fill="#7FB6FF"/><rect x="17" y="4" width="1" height="1" fill="#4C8BE6"/><rect x="17" y="6" width="3" height="1" fill="#7FB6FF"/><rect x="18" y="11" width="1" height="1" fill="#4C8BE6"/><rect x="18" y="4" width="1" height="1" fill="#7FB6FF"/><rect x="18" y="16" width="1" height="1" fill="#7FB6FF"/><rect x="18" y="5" width="2" height="1" fill="#7FB6FF"/><rect x="18" y="15" width="2" height="1" fill="#7FB6FF"/><rect x="19" y="11" width="2" height="1" fill="#7FB6FF"/></svg></span>
    <h3>What MNX is</h3>
-   <p>The MOONX reward token. You earn it by using MOONX: <b>+1,000 MNX</b> for every shot you place, win or lose, and <b>+200 MNX</b> for every shot a friend you invited places. Paid <b id="wPaid">soon</b>.</p>
+   <p>The MOONX reward token. You earn it by using MOONX: <b>+1,000 MNX</b> for every shot you place, win or lose. <b>+200 MNX</b> every time someone shoots because of you, from one of your posts or with your invite link. Paid <b id="wPaid">soon</b>.</p>
   </article>
   <article class="wc">
    <span class="wi rk" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#2D7BFF"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#2D7BFF"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#2D7BFF"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#2D7BFF"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#92E531"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#92E531"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF3B6B"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF3B6B"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#A8CBF2"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#2D7BFF"/></svg></span>
@@ -667,7 +698,7 @@ footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196p
  </nav>
  <small>&copy; 2026 MOONX &middot; Your money stays in your wallet &middot; Trades run on Polymarket &middot; Trading involves risk.</small>
  <small class="listed">Listed on the <a href="https://polymart.app" target="_blank" rel="noopener">Polymarket Tools Directory</a></small>
- <span class="giant" aria-hidden="true">MOONX</span>
+ <div class="giant" aria-hidden="true"><svg class="wm" viewBox="0 0 100 22" role="img" aria-label="MOONX" preserveAspectRatio="xMidYMid meet"><text class="wmt" x="50" y="17" text-anchor="middle">MOONX</text></svg></div>
 </footer>
 
 </div>
