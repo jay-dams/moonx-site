@@ -357,7 +357,75 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 #demoChip{position:fixed;left:10px;bottom:10px;z-index:60;padding:5px 10px;border-radius:999px;
  background:var(--mars);color:#2b1205;font:800 10px/1.6 var(--f-mono);letter-spacing:.1em}
 
-@media (min-width:520px){:root{--pad:26px}.wrap,#bar,#tier .bd{max-width:500px}}
+#what{margin-top:30px}
+.whatg{display:grid;gap:10px}
+.wc{position:relative;padding:17px 16px 18px;border:1px solid var(--line);border-radius:18px;
+ overflow:hidden;background:linear-gradient(180deg,rgba(150,195,255,.05),transparent 58%),var(--panel)}
+.wc::before{content:"";position:absolute;inset:0 0 auto;height:1px;
+ background:linear-gradient(90deg,transparent,rgba(150,195,255,.4),transparent)}
+.wc .wi{display:block;height:34px;margin-bottom:12px}
+.wc .wi svg{height:100%;width:auto;display:block;image-rendering:pixelated}
+.wc .wi.rk svg{height:100%;filter:drop-shadow(0 0 10px rgba(45,123,255,.35))}
+.wc .wi.rk .fl,.wc .wi.rk .fb{opacity:0}
+.wc .wi.wm{font:400 24px/34px var(--f-brand);letter-spacing:.06em;color:var(--ink)}
+.wc .wi.wm i{font-style:normal;color:var(--blue2)}
+.wc h3{font-size:15px}
+.wc p{margin-top:7px;font-size:13px;line-height:1.55;color:var(--mut)}
+.wc p b{color:var(--ink);font-weight:700}
+.wfoot{margin-top:13px;text-align:center}
+
+@media (min-width:520px){:root{--pad:26px}.wrap,#bar,#tier .bd{max-width:520px}}
+
+@media (min-width:720px){
+ :root{--pad:30px}
+ .wrap,#bar,#tier .bd{max-width:672px}
+ #hero h1{font-size:46px}
+ #hero .lead{font-size:16px}
+ .whatg{grid-template-columns:repeat(3,1fr);gap:12px}
+ .mv{grid-template-columns:34px 1fr auto;padding:15px 17px;gap:14px}
+ .mv .ix{width:34px;height:34px}
+ .mv h3{font-size:15px}
+ .mv p{font-size:12.5px}
+ .sheet{padding:22px 24px}
+ .card{padding:24px}
+ .card .amt b{font-size:33px}
+ .notice{padding:22px 24px}
+}
+
+@media (min-width:1000px){
+ :root{--pad:38px}
+ .wrap,#bar{max-width:1140px}
+ #bar{padding-top:26px}
+ #hero{display:grid;grid-template-columns:1.14fr .86fr;column-gap:54px;
+  align-items:center;padding:30px 0 4px}
+ #heroTxt{grid-area:1/1}
+ #hero .cta-wrap{grid-area:2/1;margin-top:28px}
+ #hero .cta-wrap .btn{width:auto;min-width:268px}
+ #hero .tick{grid-area:3/1;text-align:left;margin-top:15px}
+ #hero .stage{grid-area:1/2;margin:0;align-self:center}
+ #hero #pillWrap{grid-area:2/2;margin-top:26px!important}
+ #hero .read{grid-area:3/2;margin-top:13px}
+ #hero .sxban{grid-area:4/1/5/3;margin:36px 0 0;border-radius:16px;padding:18px 24px}
+ #hero h1{font-size:clamp(42px,4.1vw,55px)}
+ #hero .lead{font-size:17px;max-width:31em}
+ .ship{width:170px}
+ .stage{gap:26px}
+ .tube{padding:9px 8px;gap:7px}
+ .tube i{width:27px;height:28px;border-radius:6px}
+ .read .num{font-size:60px}
+ #what,#open,#act1,#act2,#done,#act3,#status,.notice,.foot,#hud .row{
+  max-width:724px;margin-left:auto;margin-right:auto}
+ #posts{display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:start}
+ #posts .post{margin-top:0}
+ .grid2{grid-template-columns:repeat(4,1fr)}
+}
+
+@media (min-width:1400px){
+ .wrap,#bar{max-width:1240px}
+ #hero h1{font-size:60px}
+ .ship{width:190px}
+ .read .num{font-size:66px}
+}
 @media (prefers-reduced-motion:reduce){
  *{animation-duration:.01ms!important;animation-iteration-count:1!important;
   transition-duration:.15s!important;scroll-behavior:auto!important}
@@ -407,7 +475,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
   <div class="ship" id="ship"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg><div class="glow"></div></div>
   <div class="tube" id="tube"></div>
  </div>
- <div style="text-align:center;margin-top:16px">
+ <div id="pillWrap" style="text-align:center;margin-top:16px">
   <span class="pill" id="pill"><span id="pillI">&#128274;</span><span id="pillT">Cockpit locked</span></span>
  </div>
  <div class="read">
@@ -418,6 +486,28 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
  <div class="cta-wrap" id="ctaWrap"><button class="btn go" id="start" type="button">Start fueling</button></div>
  <p class="tick" id="tick"></p>
  <div class="sxban" id="sxban"><b>The most fun way to stack SpaceX &#128640;</b>$MNX is paired with tokenized SpaceX ($SPCX) on Bankr.</div>
+</section>
+
+<section id="what">
+ <p class="label">NEW HERE &middot; <em>30 seconds</em></p>
+ <div class="whatg">
+  <article class="wc">
+   <span class="wi wm" aria-hidden="true">MOON<i>X</i></span>
+   <h3>What MOONX is</h3>
+   <p>The most social way to trade Polymarket. See real trades live, take the same side or the other one, in a few taps. An account takes an email and nothing else.</p>
+  </article>
+  <article class="wc">
+   <span class="wi" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="5" width="2" height="6" fill="#1E4FCC"/><rect x="1" y="3" width="2" height="2" fill="#1E4FCC"/><rect x="1" y="11" width="2" height="2" fill="#1E4FCC"/><rect x="2" y="5" width="1" height="1" fill="#5B9BFF"/><rect x="2" y="2" width="2" height="1" fill="#1E4FCC"/><rect x="2" y="13" width="2" height="1" fill="#1E4FCC"/><rect x="2" y="10" width="2" height="1" fill="#2D7BFF"/><rect x="2" y="6" width="3" height="1" fill="#2D7BFF"/><rect x="2" y="9" width="3" height="1" fill="#2D7BFF"/><rect x="2" y="7" width="4" height="2" fill="#2D7BFF"/><rect x="3" y="11" width="1" height="1" fill="#2D7BFF"/><rect x="3" y="4" width="1" height="1" fill="#5B9BFF"/><rect x="3" y="5" width="2" height="1" fill="#2D7BFF"/><rect x="3" y="3" width="2" height="1" fill="#5B9BFF"/><rect x="3" y="1" width="10" height="1" fill="#1E4FCC"/><rect x="3" y="14" width="10" height="1" fill="#1E4FCC"/><rect x="3" y="12" width="10" height="1" fill="#2D7BFF"/><rect x="4" y="4" width="1" height="1" fill="#2D7BFF"/><rect x="4" y="2" width="1" height="1" fill="#5B9BFF"/><rect x="4" y="11" width="2" height="1" fill="#FFFFFF"/><rect x="4" y="10" width="3" height="1" fill="#FFFFFF"/><rect x="4" y="13" width="8" height="1" fill="#2D7BFF"/><rect x="5" y="4" width="2" height="1" fill="#FFFFFF"/><rect x="5" y="5" width="3" height="1" fill="#FFFFFF"/><rect x="5" y="0" width="6" height="1" fill="#1E4FCC"/><rect x="5" y="15" width="6" height="1" fill="#1E4FCC"/><rect x="5" y="2" width="7" height="1" fill="#2D7BFF"/><rect x="5" y="6" width="7" height="1" fill="#FFFFFF"/><rect x="5" y="9" width="7" height="1" fill="#FFFFFF"/><rect x="5" y="3" width="8" height="1" fill="#2D7BFF"/><rect x="6" y="11" width="4" height="1" fill="#2D7BFF"/><rect x="6" y="7" width="5" height="2" fill="#FFFFFF"/><rect x="7" y="10" width="2" height="1" fill="#2D7BFF"/><rect x="7" y="4" width="4" height="1" fill="#2D7BFF"/><rect x="8" y="5" width="2" height="1" fill="#2D7BFF"/><rect x="9" y="10" width="3" height="1" fill="#FFFFFF"/><rect x="10" y="11" width="2" height="1" fill="#FFFFFF"/><rect x="10" y="5" width="3" height="1" fill="#FFFFFF"/><rect x="11" y="4" width="2" height="1" fill="#FFFFFF"/><rect x="11" y="7" width="3" height="2" fill="#2D7BFF"/><rect x="12" y="11" width="1" height="1" fill="#2D7BFF"/><rect x="12" y="2" width="2" height="1" fill="#1E4FCC"/><rect x="12" y="13" width="2" height="1" fill="#1E4FCC"/><rect x="12" y="6" width="2" height="1" fill="#2D7BFF"/><rect x="12" y="9" width="2" height="2" fill="#2D7BFF"/><rect x="13" y="5" width="1" height="1" fill="#2D7BFF"/><rect x="13" y="3" width="2" height="2" fill="#1E4FCC"/><rect x="13" y="11" width="2" height="2" fill="#1E4FCC"/><rect x="14" y="5" width="2" height="6" fill="#1E4FCC"/></svg></span>
+   <h3>What $MNX is</h3>
+   <p>The MOONX token. It launches <b id="wLaunch">soon</b>, in a pool paired with tokenized SpaceX ($SPCX) on Bankr.</p>
+  </article>
+  <article class="wc">
+   <span class="wi rk" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg></span>
+   <h3>What this pass is</h3>
+   <p>Your free seat. Run the quests, fuel your rocket, and carry up to 200,000 $MNX into launch day. No deposit, no card, no shot.</p>
+  </article>
+ </div>
+ <p class="wfoot"><a class="btn" href="/" target="_blank" rel="noopener">See how MOONX works</a></p>
 </section>
 
 <section id="open" hidden>
@@ -466,7 +556,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
  <div class="lift">
   <div class="rk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg></div>
   <p class="tag mono">LIFTOFF!</p>
-  <p>We check your 5 moves within 48 hours. Keep your follow, repost and quote live.</p>
+  <p>We check every quest by hand within 48 hours. Keep your follow, repost and quote live.</p>
  </div>
  <div class="card" id="card">
   <div class="top"><span class="wm">MOONX</span><span class="tg mono">LAUNCH PASS</span></div>
@@ -767,6 +857,7 @@ $("hPill").className="pill"+(op||fl?" open":"");
 var left=coreAll().length-coreDone();
 $("fuelLab").innerHTML=fu?'Pre-flight · <em>ready for liftoff</em>':
 'Pre-flight · <em>'+left+" quest"+(left===1?"":"s")+' to liftoff</em>';
+$("what").hidden=fl;
 $("act1").hidden=fl;
 $("open").hidden=fl||(op&&$("codeBox").hidden);
 $("lift").hidden=fl||!fu;
@@ -782,6 +873,9 @@ function hud(){
 var vis=true;
 try{var r=$("ship").getBoundingClientRect();vis=r.bottom>56}catch(e){}
 $("hud").classList.toggle("on",started&&!flying()&&!vis)}
+
+function renderWhat(){
+var el=$("wLaunch");if(el)el.textContent=dayShort(cfg.launch_at)}
 
 function renderRules(){
 var o=cfg.opens_at,e=cfg.ends_at;
@@ -1202,7 +1296,7 @@ rest("mnx_pass_posts?select=id,post_url,label,created_at&order=created_at.desc")
 .then(function(r){
 if(r[0])cfg=r[0];
 posts=Array.isArray(r[1])?r[1]:[];
-renderRules();
+renderRules();renderWhat();
 return DEMO?null:(hasPass()?null:catalogue())})
 .then(function(){
 if(flying())reveal();
