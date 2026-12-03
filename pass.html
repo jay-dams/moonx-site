@@ -1,0 +1,1222 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Launch Pass · MOONX</title>
+<meta name="description" content="Fuel your rocket. Get 100,000 $MNX before launch. Run the quests, no deposit, no shot.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="canonical" href="https://moonx.fi/pass">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moonx.fi/pass">
+<meta property="og:title" content="Fuel your rocket · MOONX Launch Pass">
+<meta property="og:description" content="Get 100,000 $MNX before launch. Run the quests to fuel up, then climb to 200,000.">
+<meta property="og:image" content="https://moonx.fi/og-image.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-x.ico" sizes="32x32">
+<link rel="icon" href="favicon-x.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon-x.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="assets/js/attr.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{
+--bg:#03050c;--bg2:#060a14;--panel:#0a0e1a;--raise:#121a2b;
+--ink:#f2f6ff;--mut:#9fb3cf;--dim:#748ba7;
+--lime:#a6ff3d;--sky:#7fb6ff;--blue:#2d7bff;--blue2:#5b9bff;--mars:#ff8a4c;
+--line:rgba(150,195,255,.15);--line2:rgba(150,195,255,.28);
+--limeT:rgba(166,255,61,.10);--limeL:rgba(166,255,61,.42);
+--blueT:rgba(45,123,255,.14);
+--f-brand:"Blanka",ui-sans-serif,system-ui;
+--f-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;
+--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace;
+--ease:cubic-bezier(.2,.8,.2,1);--spring:cubic-bezier(.34,1.42,.44,1);
+--pad:20px;
+}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);
+ overflow-x:hidden;-webkit-font-smoothing:antialiased}
+#stars{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none}
+#aura{position:fixed;left:50%;top:-18vh;width:min(130vw,820px);aspect-ratio:1;
+ transform:translateX(-50%);z-index:0;pointer-events:none;
+ background:radial-gradient(circle,rgba(45,123,255,.16),rgba(45,123,255,.04) 45%,transparent 66%)}
+.wrap{position:relative;z-index:1;max-width:460px;margin:0 auto;padding:0 var(--pad) 70px}
+h1,h2,h3{margin:0;line-height:1.1;letter-spacing:-.025em;font-weight:800}
+p{margin:0}
+a{color:var(--sky)}
+button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-align:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.mono{font-family:var(--f-mono)}
+.kick{font:700 11px/1 var(--f-mono);letter-spacing:.17em;color:var(--lime);text-transform:uppercase}
+.lead{color:var(--mut);font-size:14.5px;line-height:1.6}
+.lead b{color:var(--ink);font-weight:700}
+
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;
+ padding:0 18px;border-radius:13px;border:1px solid var(--line2);background:var(--panel);
+ color:var(--ink);font-weight:700;font-size:14.5px;text-decoration:none;
+ transition:background .18s var(--ease),border-color .18s var(--ease),transform .1s var(--ease)}
+.btn:hover{background:var(--raise)}
+.btn:active{transform:translateY(1px)}
+.btn.go{background:var(--lime);border-color:var(--lime);color:#06210a;
+ box-shadow:0 6px 26px rgba(166,255,61,.22)}
+.btn.go:hover{background:#b8ff62;border-color:#b8ff62}
+.btn.wht{background:#fff;border-color:#fff;color:#06080f}
+.btn.wht:hover{background:#e9eefc;border-color:#e9eefc}
+.btn.block{width:100%}
+.btn[disabled]{opacity:.4;cursor:not-allowed;box-shadow:none}
+
+#bar{position:relative;z-index:3;display:flex;align-items:center;
+ max-width:460px;margin:0 auto;padding:18px var(--pad) 2px}
+#bar .wm{font:400 20px/1 var(--f-brand);letter-spacing:.06em;color:var(--ink);text-decoration:none}
+#bar .wm i{font-style:normal;color:var(--blue2)}
+#bar .rt{margin-left:auto;display:flex;align-items:center;gap:10px}
+#bar .url{font:600 11.5px/1 var(--f-mono);color:var(--dim)}
+#snd{width:34px;height:34px;min-height:0;padding:0;border-radius:9px;border:1px solid var(--line);
+ display:grid;place-items:center;color:var(--dim)}
+#snd[aria-pressed="true"]{color:var(--lime);border-color:var(--limeL)}
+
+#hero{padding:16px 0 0}
+#hero h1{font-size:clamp(29px,8.6vw,36px)}
+#hero h1 i{font-style:normal;color:var(--blue2)}
+#hero .lead{margin-top:12px}
+
+.stage{position:relative;margin:22px 0 0;display:flex;align-items:center;
+ justify-content:center;gap:18px}
+.stage.small{margin:0;gap:11px;justify-content:flex-start}
+.ship{position:relative;width:104px;flex:none}
+.stage.small .ship{width:52px}
+.ship svg{width:100%;height:auto;display:block;image-rendering:pixelated;position:relative;z-index:1}
+.ship .fl{opacity:0;transition:opacity .35s var(--ease)}
+.ship .fb{opacity:0}
+.ship.on .fl{opacity:1;animation:burn .14s steps(1) infinite}
+.ship.on{animation:hover 2.6s var(--ease) infinite}
+@keyframes burn{50%{opacity:.7}}
+@keyframes hover{50%{transform:translateY(-5px)}}
+.ship.rock{animation:rock .45s var(--ease) infinite}
+@keyframes rock{0%,100%{transform:translate(0,0) rotate(0)}
+ 25%{transform:translate(.9px,-.6px) rotate(.45deg)}
+ 75%{transform:translate(-.9px,.5px) rotate(-.45deg)}}
+.ship .ck{fill:#16213a;transition:fill .55s var(--ease)}
+.ship .ck2{fill:#101a30;transition:fill .55s var(--ease)}
+.ship.open .ck{fill:var(--blue)}
+.ship.open .ck2{fill:var(--blue2)}
+.ship.open svg{filter:drop-shadow(0 0 12px rgba(45,123,255,.5))}
+.glow{position:absolute;left:50%;bottom:-8%;width:170%;height:48%;transform:translateX(-50%);
+ pointer-events:none;opacity:0;transition:opacity .5s var(--ease);z-index:0;
+ background:radial-gradient(ellipse at 50% 38%,rgba(166,255,61,.42),transparent 68%)}
+.ship.on .glow{opacity:1}
+
+.tube{display:grid;gap:5px;flex:none;padding:7px 6px;border-radius:12px;
+ border:1px solid var(--line2);background:linear-gradient(180deg,#0b1120,#070c16)}
+.tube i{display:block;width:17px;height:18px;border-radius:4px;background:#121a2b;
+ border:1px solid rgba(150,195,255,.09);transition:all .45s var(--spring)}
+.tube i.on{background:linear-gradient(180deg,#caff82,var(--lime));border-color:var(--lime);
+ box-shadow:0 0 11px rgba(166,255,61,.55)}
+.stage.small .tube{padding:5px 4px;gap:3px}
+.stage.small .tube i{width:12px;height:10px;border-radius:3px}
+
+.pill{display:inline-flex;align-items:center;gap:6px;padding:5px 11px;border-radius:999px;
+ border:1px solid var(--line2);background:var(--panel);
+ font:700 10px/1.5 var(--f-mono);letter-spacing:.13em;text-transform:uppercase;color:var(--mut)}
+.pill.open{border-color:var(--limeL);background:var(--limeT);color:var(--lime)}
+.pill.lime{border-color:var(--lime);background:var(--lime);color:#06210a}
+
+.read{margin-top:14px;text-align:center}
+.read .num{font:800 clamp(34px,10.4vw,46px)/1 var(--f-mono);letter-spacing:-.03em;
+ font-variant-numeric:tabular-nums}
+.read .num i{font-style:normal;font-size:.52em;color:var(--blue2)}
+.read .st{margin-top:7px;font:700 11px/1.4 var(--f-mono);letter-spacing:.1em;
+ text-transform:uppercase;color:var(--lime)}
+.read .st.dim{color:var(--dim)}
+.read .bo{margin-top:6px;font-size:12.5px;color:var(--mut)}
+
+#hud{position:sticky;top:0;z-index:5;margin:0 calc(var(--pad)*-1);padding:11px var(--pad) 12px;
+ background:var(--bg);border-bottom:1px solid var(--line);display:none}
+#hud.on{display:block}
+#hud .row{display:flex;align-items:center;gap:13px}
+#hud .read{margin:0;text-align:left;flex:1;min-width:0}
+#hud .read .num{font-size:clamp(26px,7.6vw,32px)}
+#hud .read .st{margin-top:4px;letter-spacing:.07em;font-size:9.5px}
+#hud .pill{margin-bottom:7px}
+
+.cta-wrap{margin-top:20px}
+.cta-wrap .btn{width:100%;min-height:54px;font-size:16px}
+.tick{margin-top:11px;text-align:center;font:600 12.5px/1.4 var(--f-mono);color:var(--dim)}
+
+.sxban{margin:24px calc(var(--pad)*-1) 0;padding:15px var(--pad);
+ background:linear-gradient(135deg,#ff9458,#df5f28);color:#2b1205;font-size:13px;line-height:1.5}
+.sxban b{display:block;font-weight:800;font-size:13.5px;margin-bottom:2px}
+
+.label{margin:24px 0 11px;font:700 10.5px/1 var(--f-mono);letter-spacing:.14em;
+ text-transform:uppercase;color:var(--dim)}
+.label em{font-style:normal;color:var(--lime)}
+
+.moves{list-style:none;margin:0;padding:0;display:grid;gap:9px}
+.mv{display:grid;grid-template-columns:30px 1fr auto;gap:12px;align-items:center;
+ padding:13px 14px;border:1px solid var(--line);border-radius:15px;background:var(--panel);
+ transition:border-color .3s var(--ease),background .3s var(--ease),transform .3s var(--spring)}
+.mv .ix{width:30px;height:30px;border-radius:50%;display:grid;place-items:center;
+ border:1px solid var(--line2);background:var(--raise);
+ font:800 12px/1 var(--f-mono);color:var(--mut);transition:all .35s var(--spring)}
+.mv h3{font-size:14px;font-weight:700;letter-spacing:-.012em}
+.mv p{margin-top:2px;font-size:12px;color:var(--mut);line-height:1.4}
+.mv .btn{min-height:38px;padding:0 15px;font-size:13.5px;border-radius:10px}
+.mv .gain{font:800 11.5px/1 var(--f-mono);color:var(--dim)}
+.mv.done{border-color:rgba(166,255,61,.3);
+ background:linear-gradient(180deg,var(--limeT),transparent),var(--panel)}
+.mv.done .ix{background:var(--lime);border-color:var(--lime);color:#06210a}
+.mv.done .gain{color:var(--lime)}
+.mv.pop{animation:pop .55s var(--spring)}
+@keyframes pop{40%{transform:scale(1.03)}}
+
+.peek{position:relative;margin-top:13px;padding:24px 16px;border:1px dashed var(--line2);
+ border-radius:15px;background:var(--bg2);overflow:hidden;min-height:94px}
+.peek .in{position:absolute;inset:16px;filter:blur(4px);opacity:.38;display:grid;gap:10px;
+ align-content:center;pointer-events:none;user-select:none}
+.peek .in b{height:11px;border-radius:6px;background:var(--line2);display:block}
+.peek .cap{position:relative;text-align:center;font-size:13px;line-height:1.5;
+ font-weight:700;color:var(--mut)}
+
+.sheet{margin-top:18px;padding:16px;border:1px solid var(--line2);border-radius:20px;
+ background:var(--panel);box-shadow:0 -12px 44px rgba(3,5,12,.7)}
+.sheet .grip{width:42px;height:4px;border-radius:4px;background:var(--line2);margin:0 auto 14px}
+.sheet h3{font-size:19px}
+.sheet .hint{margin-top:5px;font-size:13px;color:var(--mut)}
+.fld{margin-top:11px;padding:9px 13px;border-radius:12px;border:1px solid var(--line2);
+ background:var(--bg2);transition:border-color .2s var(--ease)}
+.fld:focus-within{border-color:var(--blue)}
+.fld label{display:block;font:600 10.5px/1 var(--f-mono);letter-spacing:.06em;
+ text-transform:uppercase;color:var(--dim);margin-bottom:5px}
+.fld input{width:100%;border:0;background:none;color:var(--ink);
+ font:600 15.5px/1.5 var(--f-body);padding:0;min-height:26px}
+.fld input:focus{outline:none}
+.sheet .btn{margin-top:14px}
+
+.msg{margin-top:11px;padding:11px 13px;border-radius:12px;font-size:13px;line-height:1.5;display:none}
+.msg.on{display:block}
+.msg.ok{border:1px solid rgba(166,255,61,.34);background:var(--limeT);color:#d7ffac}
+.msg.ko{border:1px solid rgba(255,106,61,.4);background:rgba(255,106,61,.1);color:#ffcbb4}
+
+#fly{position:fixed;inset:0;z-index:40;display:none;place-items:center;text-align:center;
+ background:rgba(3,5,12,.92)}
+#fly.on{display:grid}
+#fly .cd{font:800 clamp(72px,26vw,132px)/1 var(--f-mono);color:var(--lime);
+ text-shadow:0 0 50px rgba(166,255,61,.5);min-height:1em}
+#fly .rk{width:104px;margin:0 auto}
+#fly .rk svg{width:100%;height:auto;image-rendering:pixelated;display:block}
+#fly .rk .fb{opacity:0}
+#fly.go .rk{animation:ascend 2.2s cubic-bezier(.55,0,.8,.1) forwards}
+@keyframes ascend{to{transform:translateY(-120vh) scale(.3)}}
+
+.lift{text-align:center;margin-top:8px}
+.lift .rk{width:62px;margin:0 auto 10px;transform:rotate(-24deg)}
+.lift .rk svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+.lift .tag{font:800 12px/1 var(--f-mono);letter-spacing:.2em;color:var(--lime)}
+.lift p{margin-top:10px;font-size:13.5px;line-height:1.55;color:var(--mut)}
+
+.card{position:relative;margin-top:16px;padding:18px;border-radius:20px;overflow:hidden;
+ border:1px solid var(--line2);
+ background:linear-gradient(118deg,rgba(45,123,255,.36),rgba(120,70,220,.2) 40%,
+ rgba(255,138,76,.22) 74%,rgba(166,255,61,.14)),#070c18}
+.card::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:linear-gradient(118deg,transparent 36%,rgba(255,255,255,.13) 48%,transparent 60%);
+ animation:sheen 5.5s var(--ease) infinite}
+@keyframes sheen{0%,60%{transform:translateX(-62%)}100%{transform:translateX(62%)}}
+.card .top{display:flex;align-items:center}
+.card .top .wm{font:400 17px/1 var(--f-brand);letter-spacing:.06em}
+.card .top .tg{margin-left:auto;font:700 9.5px/1 var(--f-mono);letter-spacing:.15em;
+ color:rgba(255,255,255,.72)}
+.card .who{display:flex;align-items:center;gap:11px;margin-top:16px}
+.card .av{width:42px;height:42px;border-radius:50%;flex:none;overflow:hidden;
+ background:conic-gradient(from 210deg,#ff8a4c,#2d7bff,#a6ff3d,#ff8a4c);
+ display:grid;place-items:center;font:800 15px/1 var(--f-mono);color:#06080f}
+.card .av img{width:100%;height:100%;object-fit:cover}
+.card .hn{display:block;font-size:17px;font-weight:800;letter-spacing:-.02em}
+.card .al{display:block;margin-top:3px;font:700 9.5px/1 var(--f-mono);letter-spacing:.13em;
+ text-transform:uppercase;color:rgba(255,255,255,.66)}
+.card .rule{margin:16px 0;border-top:1px dashed rgba(255,255,255,.26)}
+.card .amt{display:flex;align-items:center;gap:11px}
+.card .amt .ic{width:34px;flex:none}
+.card .amt .ic svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+.card .amt b{font:800 27px/1 var(--f-mono);letter-spacing:-.03em}
+.card .amt i{font-style:normal;font:800 15px/1 var(--f-mono);color:#cfe2ff}
+.card .ft{display:flex;gap:18px;margin-top:16px}
+.card .ft div{font:700 9.5px/1.6 var(--f-mono);letter-spacing:.11em;color:rgba(255,255,255,.58)}
+.card .ft b{display:block;font-size:11.5px;color:#fff;letter-spacing:.05em}
+
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:12px}
+.grid2 .btn{min-height:48px;font-size:13.5px;padding:0 10px;text-align:center}
+
+#act3{display:none}
+#act3.on{display:block}
+.climbhead{display:flex;align-items:center;gap:10px;margin-top:30px}
+.climbhead .kick{color:var(--sky)}
+.climbhead .pill{margin-left:auto}
+
+.track{margin-top:14px}
+.track .bar{position:relative;height:9px;border-radius:6px;background:var(--raise);overflow:hidden}
+.track .bar i{position:absolute;inset:0 auto 0 0;width:var(--a,0%);border-radius:6px;
+ background:linear-gradient(90deg,var(--blue),var(--lime));
+ box-shadow:0 0 14px rgba(166,255,61,.4);transition:width .95s var(--spring)}
+.track .ks{display:flex;margin-top:8px;font:700 10px/1 var(--f-mono);letter-spacing:.08em;
+ text-transform:uppercase;color:var(--dim)}
+.track .ks span{flex:1}
+.track .ks span+span{text-align:center}
+.track .ks span:last-child{text-align:right}
+.track .ks .hit{color:var(--lime)}
+
+.journey{display:flex;align-items:center;gap:8px;margin-top:16px;padding:14px 12px;
+ border:1px solid var(--line);border-radius:15px;background:var(--panel)}
+.journey .bd{width:38px;flex:none;transition:opacity .5s var(--ease),filter .5s var(--ease)}
+.journey .bd svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+.journey .bd.dull{opacity:.26;filter:grayscale(.6)}
+.journey .rk{width:24px;flex:none}
+.journey .rk svg{width:100%;height:auto;display:block;image-rendering:pixelated;
+ transform:rotate(90deg)}
+.journey .rk .fl{opacity:1;animation:burn .14s steps(1) infinite}
+.journey .rk .fb{opacity:0}
+.journey .dash{flex:1;height:2px;background:repeating-linear-gradient(90deg,
+ var(--line2) 0 5px,transparent 5px 10px)}
+
+.post{margin-top:11px;padding:14px;border:1px solid var(--line);border-radius:16px;
+ background:var(--panel)}
+.post .ph{display:flex;align-items:center;gap:9px}
+.post .pa{width:28px;height:28px;border-radius:50%;flex:none;display:grid;place-items:center;
+ background:var(--raise);border:1px solid var(--line2);font:800 9px/1 var(--f-mono);color:var(--sky)}
+.post .pn{font-size:13px;font-weight:800;min-width:0}
+.post .pn span{font-weight:500;color:var(--dim)}
+.post .ph .pill{margin-left:auto;flex:none}
+.post .tx{margin:10px 0 12px;font-size:13.5px;line-height:1.5;color:var(--mut)}
+.acts{display:grid;grid-template-columns:repeat(4,1fr);gap:7px}
+.act{display:grid;place-items:center;gap:3px;min-height:50px;padding:6px 4px;border-radius:11px;
+ border:1px solid var(--line2);background:var(--bg2);font-size:12.5px;font-weight:700;
+ transition:border-color .2s var(--ease),background .2s var(--ease),transform .12s var(--ease)}
+.act:hover{border-color:var(--limeL);background:var(--raise)}
+.act:active{transform:translateY(1px)}
+.act em{font-style:normal;font:700 10.5px/1 var(--f-mono);color:var(--lime)}
+.act.done{border-color:rgba(166,255,61,.35);background:var(--limeT);color:var(--lime)}
+.act.wait{border-color:var(--line2);background:var(--blueT);color:var(--sky)}
+.act.wait em{color:var(--sky);font-size:9px}
+.act.done,.act.wait{pointer-events:none}
+.mv .proof,.mv .msg{grid-column:1/-1}
+.mv.rej{border-color:rgba(255,106,61,.34)}
+.mv.rej .ix{background:rgba(255,106,61,.14);border-color:rgba(255,106,61,.4);color:#ffcbb4}
+.code6{font:800 42px/1 var(--f-mono);letter-spacing:.2em;text-align:center;margin:16px 0 6px;
+ color:var(--lime);text-shadow:0 0 26px rgba(166,255,61,.42)}
+.sheet.codebox{border-color:rgba(166,255,61,.34);
+ background:linear-gradient(180deg,rgba(166,255,61,.07),transparent 62%),var(--panel)}
+.row2{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin-top:15px}
+.row2 .btn{margin-top:0}
+.proof{margin-top:10px;display:none;gap:8px;grid-template-columns:1fr auto}
+.proof.on{display:grid}
+.proof input{min-height:46px;padding:0 13px;border-radius:12px;border:1px solid var(--line2);
+ background:var(--bg2);color:var(--ink);font:500 14px/1 var(--f-body);width:100%}
+.proof .btn{min-height:46px;padding:0 16px}
+
+#coins{position:fixed;inset:0;z-index:30;pointer-events:none;overflow:hidden}
+.cn{position:absolute;width:24px;image-rendering:pixelated}
+.cn svg{width:100%;height:auto;display:block}
+
+#tier{position:fixed;inset:0;z-index:45;display:none;overflow:auto;
+ background:rgba(3,5,12,.95);-webkit-backdrop-filter:blur(7px);backdrop-filter:blur(7px)}
+#tier.on{display:block}
+#tier .bd{max-width:460px;margin:0 auto;padding:34px var(--pad) 30px;text-align:center}
+#tier .kick{color:var(--mut)}
+#tier h2{font-size:clamp(28px,8.6vw,36px);margin-top:10px}
+#tier .scene{position:relative;margin:20px auto 8px;width:min(330px,90%);aspect-ratio:1.2}
+#tier .scene .orb{position:absolute;left:2%;bottom:0;width:76%}
+#tier .scene .orb svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+#tier .scene .rk{position:absolute;left:44%;top:2%;width:20%;animation:hover 3s var(--ease) infinite}
+#tier .scene .rk svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+#tier .scene .rk .fl{opacity:1}
+#tier .scene .rk .fb{opacity:0}
+#tier .scene .nx{position:absolute;right:0;top:30%;width:18%;opacity:.85}
+#tier .scene .nx svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+#tier .num{font:800 clamp(32px,10vw,44px)/1 var(--f-mono);letter-spacing:-.03em}
+#tier .num i{font-style:normal;font-size:.52em;color:var(--blue2)}
+#tier .bo{margin-top:7px;font-size:12.5px;color:var(--mut)}
+#tier .quote{margin-top:20px;padding:15px;border:1px solid var(--line);border-radius:15px;
+ background:var(--panel);text-align:left;font-size:13.5px;line-height:1.55;
+ color:var(--mut);white-space:pre-line}
+#tier .quote b{color:var(--sky);font-weight:500}
+#tier .btn{margin-top:10px;width:100%}
+
+.notice{margin-top:34px;padding:18px 16px;border:1px solid var(--line);border-radius:17px;
+ background:var(--panel)}
+.notice .kick{color:var(--mut)}
+.notice h2{font-size:17px;margin:9px 0 13px}
+.notice ul{margin:0;padding:0;list-style:none;display:grid;gap:9px}
+.notice li{position:relative;padding-left:18px;font-size:12.5px;line-height:1.55;color:var(--mut)}
+.notice li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;
+ background:var(--line2);border-radius:1px}
+
+.foot{margin-top:24px;text-align:center;font-size:12px;color:var(--dim)}
+.foot a{color:var(--mut);text-decoration:none;margin:0 7px}
+.foot a:hover{color:var(--sky)}
+#demoChip{position:fixed;left:10px;bottom:10px;z-index:60;padding:5px 10px;border-radius:999px;
+ background:var(--mars);color:#2b1205;font:800 10px/1.6 var(--f-mono);letter-spacing:.1em}
+
+@media (min-width:520px){:root{--pad:26px}.wrap,#bar,#tier .bd{max-width:500px}}
+@media (prefers-reduced-motion:reduce){
+ *{animation-duration:.01ms!important;animation-iteration-count:1!important;
+  transition-duration:.15s!important;scroll-behavior:auto!important}
+ .card::after{display:none}
+ #fly.go .rk{animation:none;opacity:0;transition:opacity .3s}
+}
+</style>
+</head>
+<body>
+<canvas id="stars" aria-hidden="true"></canvas>
+<div id="aura" aria-hidden="true"></div>
+
+<div id="bar">
+ <a class="wm" href="/">MOON<i>X</i></a>
+ <span class="rt">
+  <span class="url">moonx.fi/pass</span>
+  <button id="snd" type="button" aria-pressed="false" aria-label="Sound">
+   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+  </button>
+ </span>
+</div>
+
+<div class="wrap">
+
+<div id="hud">
+ <div class="row">
+  <div class="stage small">
+   <div class="ship" id="hShip"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg><div class="glow"></div></div>
+   <div class="tube" id="hTube"></div>
+  </div>
+  <div class="read">
+   <span class="pill" id="hPill">Cockpit locked</span>
+   <div class="num mono"><span id="hNum">0</span> <i>$MNX</i></div>
+   <div class="st mono" id="hSt">0% fueled · lifts off at 100%</div>
+  </div>
+ </div>
+</div>
+
+<section id="hero">
+ <div id="heroTxt">
+  <p class="kick">LAUNCH PASS · LIMITED</p>
+  <h1 style="margin-top:12px">Fuel your rocket.<br>Get <i>100,000 $MNX</i><br>before launch.</h1>
+  <p class="lead">Launch Passes are limited. Open yours, run the quests, fuel up. <b>No deposit, no shot.</b> Then every like, repost, reply and quote on our posts takes you higher, up to 200,000 $MNX.</p>
+ </div>
+
+ <div class="stage">
+  <div class="ship" id="ship"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg><div class="glow"></div></div>
+  <div class="tube" id="tube"></div>
+ </div>
+ <div style="text-align:center;margin-top:16px">
+  <span class="pill" id="pill"><span id="pillI">&#128274;</span><span id="pillT">Cockpit locked</span></span>
+ </div>
+ <div class="read">
+  <div class="num mono"><span id="num">0</span> <i>$MNX</i></div>
+  <div class="st mono" id="st">0% fueled · lifts off at 100%</div>
+ </div>
+
+ <div class="cta-wrap" id="ctaWrap"><button class="btn go" id="start" type="button">Start fueling</button></div>
+ <p class="tick" id="tick"></p>
+ <div class="sxban" id="sxban"><b>The most fun way to stack SpaceX &#128640;</b>$MNX is paired with tokenized SpaceX ($SPCX) on Bankr.</div>
+</section>
+
+<section id="open" hidden>
+ <div class="sheet" id="sheet" hidden>
+  <div class="grip"></div>
+  <h3>Open your pass</h3>
+  <p class="hint" id="sheetHint">Your pass holds your quests and your $MNX.</p>
+  <div class="fld"><label for="hd">Your X handle</label>
+   <input id="hd" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourname"></div>
+  <div class="fld"><label for="em">The email of your MOONX account</label>
+   <input id="em" type="email" inputmode="email" autocomplete="email" placeholder="you@email.com"></div>
+  <button class="btn go block" id="claim" type="button">Open my pass</button>
+  <div class="msg" id="cmsg" role="status"></div>
+ </div>
+ <div class="sheet codebox" id="codeBox" hidden>
+  <div class="grip"></div>
+  <p class="kick" style="text-align:center">YOUR PASS CODE</p>
+  <div class="code6" id="code6">000000</div>
+  <p class="hint" style="text-align:center">Write it down. We show it once. It is the only way back into your pass.</p>
+  <div class="row2">
+   <button class="btn" id="cpy" type="button">Copy my code</button>
+   <button class="btn go" id="codeOk" type="button">Got it</button>
+  </div>
+ </div>
+</section>
+
+<section id="act1">
+ <p class="label" id="fuelLab">Pre-flight · <em>5 quests to liftoff</em></p>
+ <ol class="moves" id="moves"></ol>
+ <div class="peek" id="peek">
+  <div class="in" aria-hidden="true"><b></b><b style="width:72%"></b><b style="width:86%"></b></div>
+  <p class="cap">After liftoff: every like, repost, reply and quote takes you higher</p>
+ </div>
+</section>
+
+<section id="act2">
+ <div class="sheet" id="lift" hidden>
+  <div class="grip"></div>
+  <h3>Fully fueled</h3>
+  <p class="hint">Every core quest is in. Light it up.</p>
+  <button class="btn go block" id="go" type="button">Take off &#128640;</button>
+ </div>
+</section>
+
+<section id="done" hidden>
+ <div class="lift">
+  <div class="rk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg></div>
+  <p class="tag mono">LIFTOFF!</p>
+  <p>We check your 5 moves within 48 hours. Keep your follow, repost and quote live.</p>
+ </div>
+ <div class="card" id="card">
+  <div class="top"><span class="wm">MOONX</span><span class="tg mono">LAUNCH PASS</span></div>
+  <div class="who"><span class="av" id="av"></span>
+   <span><span class="hn" id="chn">@you</span>
+    <span class="al mono">Altitude: <span id="calt">Liftoff</span></span></span></div>
+  <div class="rule"></div>
+  <div class="amt"><span class="ic"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 16 16" shape-rendering="crispEdges"><rect x="0" y="5" width="2" height="6" fill="#1E4FCC"/><rect x="1" y="3" width="2" height="2" fill="#1E4FCC"/><rect x="1" y="11" width="2" height="2" fill="#1E4FCC"/><rect x="2" y="5" width="1" height="1" fill="#5B9BFF"/><rect x="2" y="2" width="2" height="1" fill="#1E4FCC"/><rect x="2" y="13" width="2" height="1" fill="#1E4FCC"/><rect x="2" y="10" width="2" height="1" fill="#2D7BFF"/><rect x="2" y="6" width="3" height="1" fill="#2D7BFF"/><rect x="2" y="9" width="3" height="1" fill="#2D7BFF"/><rect x="2" y="7" width="4" height="2" fill="#2D7BFF"/><rect x="3" y="11" width="1" height="1" fill="#2D7BFF"/><rect x="3" y="4" width="1" height="1" fill="#5B9BFF"/><rect x="3" y="5" width="2" height="1" fill="#2D7BFF"/><rect x="3" y="3" width="2" height="1" fill="#5B9BFF"/><rect x="3" y="1" width="10" height="1" fill="#1E4FCC"/><rect x="3" y="14" width="10" height="1" fill="#1E4FCC"/><rect x="3" y="12" width="10" height="1" fill="#2D7BFF"/><rect x="4" y="4" width="1" height="1" fill="#2D7BFF"/><rect x="4" y="2" width="1" height="1" fill="#5B9BFF"/><rect x="4" y="11" width="2" height="1" fill="#FFFFFF"/><rect x="4" y="10" width="3" height="1" fill="#FFFFFF"/><rect x="4" y="13" width="8" height="1" fill="#2D7BFF"/><rect x="5" y="4" width="2" height="1" fill="#FFFFFF"/><rect x="5" y="5" width="3" height="1" fill="#FFFFFF"/><rect x="5" y="0" width="6" height="1" fill="#1E4FCC"/><rect x="5" y="15" width="6" height="1" fill="#1E4FCC"/><rect x="5" y="2" width="7" height="1" fill="#2D7BFF"/><rect x="5" y="6" width="7" height="1" fill="#FFFFFF"/><rect x="5" y="9" width="7" height="1" fill="#FFFFFF"/><rect x="5" y="3" width="8" height="1" fill="#2D7BFF"/><rect x="6" y="11" width="4" height="1" fill="#2D7BFF"/><rect x="6" y="7" width="5" height="2" fill="#FFFFFF"/><rect x="7" y="10" width="2" height="1" fill="#2D7BFF"/><rect x="7" y="4" width="4" height="1" fill="#2D7BFF"/><rect x="8" y="5" width="2" height="1" fill="#2D7BFF"/><rect x="9" y="10" width="3" height="1" fill="#FFFFFF"/><rect x="10" y="11" width="2" height="1" fill="#FFFFFF"/><rect x="10" y="5" width="3" height="1" fill="#FFFFFF"/><rect x="11" y="4" width="2" height="1" fill="#FFFFFF"/><rect x="11" y="7" width="3" height="2" fill="#2D7BFF"/><rect x="12" y="11" width="1" height="1" fill="#2D7BFF"/><rect x="12" y="2" width="2" height="1" fill="#1E4FCC"/><rect x="12" y="13" width="2" height="1" fill="#1E4FCC"/><rect x="12" y="6" width="2" height="1" fill="#2D7BFF"/><rect x="12" y="9" width="2" height="2" fill="#2D7BFF"/><rect x="13" y="5" width="1" height="1" fill="#2D7BFF"/><rect x="13" y="3" width="2" height="2" fill="#1E4FCC"/><rect x="13" y="11" width="2" height="2" fill="#1E4FCC"/><rect x="14" y="5" width="2" height="6" fill="#1E4FCC"/></svg></span>
+   <b class="mono" id="cval">100,000</b><i>$MNX</i></div>
+  <div class="ft">
+   <div>PAID<b>BEFORE JANUARY</b></div>
+   <div>$MNX LAUNCH<b id="clan">WED DEC 16</b></div>
+  </div>
+ </div>
+ <div class="grid2">
+  <button class="btn wht" id="shX" type="button">Share on X</button>
+  <button class="btn" id="shD" type="button">Download my pass</button>
+  <a class="btn" id="nShot" href="https://lfg.moonx.fi/">Take your first shot</a>
+  <a class="btn" id="nInv" href="https://lfg.moonx.fi/users/sign_up">Invite frens, x5</a>
+ </div>
+</section>
+
+<section id="act3">
+ <div class="climbhead">
+  <span class="kick">KEEP CLIMBING</span>
+  <span class="pill lime" id="dropN" hidden></span>
+ </div>
+ <div class="read" style="text-align:left;margin-top:12px">
+  <div class="num mono"><span id="cNum">0</span> <i>$MNX</i></div>
+  <div class="bo" id="cBo"></div>
+ </div>
+ <div class="track">
+  <div class="bar"><i id="trackI"></i></div>
+  <div class="ks mono" id="trackK"></div>
+ </div>
+ <div class="journey">
+  <span class="bd" id="jE"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="0" y="7" width="4" height="1" fill="#2D7BFF"/><rect x="0" y="11" width="5" height="2" fill="#2D7BFF"/><rect x="0" y="9" width="8" height="2" fill="#2D7BFF"/><rect x="0" y="8" width="13" height="1" fill="#2D7BFF"/><rect x="1" y="5" width="3" height="2" fill="#2D7BFF"/><rect x="1" y="13" width="4" height="1" fill="#2D7BFF"/><rect x="1" y="14" width="8" height="1" fill="#2D7BFF"/><rect x="2" y="15" width="7" height="1" fill="#2D7BFF"/><rect x="2" y="4" width="9" height="1" fill="#2D7BFF"/><rect x="3" y="3" width="9" height="1" fill="#2D7BFF"/><rect x="3" y="16" width="13" height="1" fill="#2D7BFF"/><rect x="4" y="5" width="4" height="3" fill="#A6FF3D"/><rect x="4" y="2" width="8" height="1" fill="#2D7BFF"/><rect x="4" y="17" width="12" height="1" fill="#2D7BFF"/><rect x="5" y="11" width="3" height="3" fill="#A6FF3D"/><rect x="5" y="1" width="6" height="1" fill="#2D7BFF"/><rect x="5" y="18" width="10" height="1" fill="#2D7BFF"/><rect x="7" y="0" width="4" height="1" fill="#2D7BFF"/><rect x="7" y="19" width="6" height="1" fill="#2D7BFF"/><rect x="8" y="9" width="2" height="2" fill="#A6FF3D"/><rect x="8" y="5" width="3" height="1" fill="#2D7BFF"/><rect x="8" y="6" width="5" height="2" fill="#2D7BFF"/><rect x="8" y="11" width="5" height="1" fill="#2D7BFF"/><rect x="8" y="12" width="7" height="2" fill="#2D7BFF"/><rect x="9" y="14" width="4" height="2" fill="#A6FF3D"/><rect x="10" y="9" width="3" height="2" fill="#2D7BFF"/><rect x="11" y="0" width="2" height="1" fill="#5B9BFF"/><rect x="11" y="4" width="3" height="2" fill="#A6FF3D"/><rect x="11" y="1" width="4" height="1" fill="#5B9BFF"/><rect x="12" y="2" width="4" height="1" fill="#5B9BFF"/><rect x="12" y="3" width="5" height="1" fill="#5B9BFF"/><rect x="13" y="14" width="3" height="2" fill="#2D7BFF"/><rect x="13" y="8" width="4" height="4" fill="#A6FF3D"/><rect x="13" y="6" width="6" height="1" fill="#5B9BFF"/><rect x="13" y="7" width="7" height="1" fill="#5B9BFF"/><rect x="14" y="4" width="4" height="1" fill="#5B9BFF"/><rect x="14" y="5" width="5" height="1" fill="#5B9BFF"/><rect x="15" y="13" width="4" height="1" fill="#5B9BFF"/><rect x="15" y="12" width="5" height="1" fill="#5B9BFF"/><rect x="16" y="16" width="1" height="1" fill="#5B9BFF"/><rect x="16" y="15" width="2" height="1" fill="#5B9BFF"/><rect x="16" y="14" width="3" height="1" fill="#5B9BFF"/><rect x="17" y="8" width="3" height="4" fill="#5B9BFF"/></svg></span>
+  <span class="dash"></span>
+  <span class="rk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg></span>
+  <span class="dash"></span>
+  <span class="bd dull" id="jM"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="0" y="9" width="3" height="3" fill="#E9E6DA"/><rect x="0" y="8" width="9" height="1" fill="#E9E6DA"/><rect x="0" y="7" width="13" height="1" fill="#E9E6DA"/><rect x="0" y="12" width="13" height="1" fill="#E9E6DA"/><rect x="1" y="5" width="4" height="1" fill="#E9E6DA"/><rect x="1" y="14" width="5" height="1" fill="#E9E6DA"/><rect x="1" y="6" width="12" height="1" fill="#E9E6DA"/><rect x="1" y="13" width="14" height="1" fill="#E9E6DA"/><rect x="2" y="4" width="3" height="1" fill="#E9E6DA"/><rect x="2" y="15" width="4" height="1" fill="#E9E6DA"/><rect x="3" y="9" width="3" height="3" fill="#A8A594"/><rect x="3" y="3" width="9" height="1" fill="#E9E6DA"/><rect x="3" y="16" width="13" height="1" fill="#E9E6DA"/><rect x="4" y="2" width="8" height="1" fill="#E9E6DA"/><rect x="4" y="17" width="12" height="1" fill="#E9E6DA"/><rect x="5" y="4" width="2" height="2" fill="#A8A594"/><rect x="5" y="1" width="6" height="1" fill="#E9E6DA"/><rect x="5" y="18" width="10" height="1" fill="#E9E6DA"/><rect x="6" y="14" width="3" height="2" fill="#A8A594"/><rect x="6" y="9" width="3" height="1" fill="#E9E6DA"/><rect x="6" y="11" width="7" height="1" fill="#E9E6DA"/><rect x="6" y="10" width="8" height="1" fill="#E9E6DA"/><rect x="7" y="0" width="4" height="1" fill="#E9E6DA"/><rect x="7" y="4" width="5" height="1" fill="#E9E6DA"/><rect x="7" y="5" width="6" height="1" fill="#E9E6DA"/><rect x="7" y="19" width="6" height="1" fill="#E9E6DA"/><rect x="9" y="8" width="2" height="2" fill="#A8A594"/><rect x="9" y="14" width="7" height="2" fill="#E9E6DA"/><rect x="11" y="0" width="2" height="1" fill="#C9C6B8"/><rect x="11" y="8" width="3" height="2" fill="#E9E6DA"/><rect x="11" y="1" width="4" height="1" fill="#C9C6B8"/><rect x="12" y="3" width="3" height="2" fill="#A8A594"/><rect x="12" y="2" width="4" height="1" fill="#C9C6B8"/><rect x="13" y="11" width="2" height="2" fill="#A8A594"/><rect x="13" y="7" width="2" height="1" fill="#C9C6B8"/><rect x="13" y="5" width="6" height="2" fill="#C9C6B8"/><rect x="14" y="8" width="1" height="1" fill="#C9C6B8"/><rect x="14" y="9" width="6" height="2" fill="#C9C6B8"/><rect x="15" y="7" width="2" height="2" fill="#A8A594"/><rect x="15" y="3" width="2" height="1" fill="#C9C6B8"/><rect x="15" y="4" width="3" height="1" fill="#C9C6B8"/><rect x="15" y="13" width="4" height="1" fill="#C9C6B8"/><rect x="15" y="11" width="5" height="2" fill="#C9C6B8"/><rect x="16" y="16" width="1" height="1" fill="#C9C6B8"/><rect x="16" y="15" width="2" height="1" fill="#C9C6B8"/><rect x="16" y="14" width="3" height="1" fill="#C9C6B8"/><rect x="17" y="7" width="3" height="2" fill="#C9C6B8"/></svg></span>
+  <span class="dash"></span>
+  <span class="bd dull" id="jX"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="0" y="9" width="3" height="3" fill="#FF8A4C"/><rect x="0" y="8" width="9" height="1" fill="#FF8A4C"/><rect x="0" y="7" width="13" height="1" fill="#FF8A4C"/><rect x="0" y="12" width="13" height="1" fill="#FF8A4C"/><rect x="1" y="5" width="4" height="1" fill="#FF8A4C"/><rect x="1" y="14" width="5" height="1" fill="#FF8A4C"/><rect x="1" y="6" width="12" height="1" fill="#FF8A4C"/><rect x="1" y="13" width="14" height="1" fill="#FF8A4C"/><rect x="2" y="4" width="3" height="1" fill="#FF8A4C"/><rect x="2" y="15" width="4" height="1" fill="#FF8A4C"/><rect x="3" y="9" width="3" height="3" fill="#D96A33"/><rect x="3" y="3" width="9" height="1" fill="#FF8A4C"/><rect x="3" y="16" width="13" height="1" fill="#FF8A4C"/><rect x="4" y="2" width="8" height="1" fill="#FF8A4C"/><rect x="4" y="17" width="12" height="1" fill="#FF8A4C"/><rect x="5" y="4" width="2" height="2" fill="#D96A33"/><rect x="5" y="1" width="6" height="1" fill="#FF8A4C"/><rect x="5" y="18" width="10" height="1" fill="#FF8A4C"/><rect x="6" y="14" width="3" height="2" fill="#D96A33"/><rect x="6" y="9" width="3" height="1" fill="#FF8A4C"/><rect x="6" y="11" width="7" height="1" fill="#FF8A4C"/><rect x="6" y="10" width="8" height="1" fill="#FF8A4C"/><rect x="7" y="0" width="4" height="1" fill="#FF8A4C"/><rect x="7" y="4" width="5" height="1" fill="#FF8A4C"/><rect x="7" y="5" width="6" height="1" fill="#FF8A4C"/><rect x="7" y="19" width="6" height="1" fill="#FF8A4C"/><rect x="9" y="8" width="2" height="2" fill="#D96A33"/><rect x="9" y="14" width="7" height="2" fill="#FF8A4C"/><rect x="11" y="0" width="2" height="1" fill="#FFB07A"/><rect x="11" y="8" width="3" height="2" fill="#FF8A4C"/><rect x="11" y="1" width="4" height="1" fill="#FFB07A"/><rect x="12" y="3" width="3" height="2" fill="#D96A33"/><rect x="12" y="2" width="4" height="1" fill="#FFB07A"/><rect x="13" y="11" width="2" height="2" fill="#D96A33"/><rect x="13" y="7" width="2" height="1" fill="#FFB07A"/><rect x="13" y="5" width="6" height="2" fill="#FFB07A"/><rect x="14" y="8" width="1" height="1" fill="#FFB07A"/><rect x="14" y="9" width="6" height="2" fill="#FFB07A"/><rect x="15" y="7" width="2" height="2" fill="#D96A33"/><rect x="15" y="3" width="2" height="1" fill="#FFB07A"/><rect x="15" y="4" width="3" height="1" fill="#FFB07A"/><rect x="15" y="13" width="4" height="1" fill="#FFB07A"/><rect x="15" y="11" width="5" height="2" fill="#FFB07A"/><rect x="16" y="16" width="1" height="1" fill="#FFB07A"/><rect x="16" y="15" width="2" height="1" fill="#FFB07A"/><rect x="16" y="14" width="3" height="1" fill="#FFB07A"/><rect x="17" y="7" width="3" height="2" fill="#FFB07A"/></svg></span>
+ </div>
+ <p class="lead" style="margin-top:14px">Every like, repost, reply and quote on our posts boosts your pass. Up to +100,000.</p>
+ <div id="posts"></div>
+ <p class="tick" id="noPosts" hidden>No fuel drops yet. Follow @moonxfi, the next one lands soon.</p>
+</section>
+
+<section id="status">
+ <p class="tick" style="margin-top:22px">
+  <button id="chk" type="button" style="color:var(--mut);text-decoration:underline">Already have a pass? Enter your code</button></p>
+ <div class="sheet" id="back" hidden>
+  <div class="fld"><label for="bh">Your X handle</label>
+   <input id="bh" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" placeholder="@yourname"></div>
+  <div class="fld"><label for="bc">Your 6 digit code</label>
+   <input id="bc" type="text" inputmode="numeric" maxlength="6" autocomplete="off" placeholder="000000"></div>
+  <button class="btn go block" id="bgo" type="button">Open my pass</button>
+  <div class="msg" id="bmsg" role="status"></div>
+ </div>
+ <div class="msg" id="smsg" role="status"></div>
+</section>
+
+<section class="notice">
+ <p class="kick">LAUNCH NOTICE</p>
+ <h2>Read before you fuel.</h2>
+ <ul id="rules"></ul>
+</section>
+
+<p class="foot">
+ <a href="/">moonx.fi</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/faq">FAQ</a>
+</p>
+
+</div>
+
+<div id="fly"><div><div class="cd mono" id="cd"></div>
+ <div class="rk" id="flyRk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg></div></div></div>
+<div id="coins" aria-hidden="true"></div>
+<div id="demoChip" class="mono" hidden>DEMO</div>
+
+<div id="tier"><div class="bd">
+ <p class="kick">ALTITUDE REACHED</p>
+ <h2 id="tT">Moon reached</h2>
+ <div class="scene">
+  <span class="orb" id="tOrb"></span>
+  <span class="rk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#FF8A4C"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#FFC93C"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF6A3D"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#FFC93C"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF6A3D"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#B9C9EC"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#FF8A4C"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#FF8A4C"/></svg></span>
+  <span class="nx" id="tNx"></span>
+ </div>
+ <div class="num mono"><span id="tNum">0</span> <i>$MNX</i></div>
+ <p class="bo" id="tBo"></p>
+ <p class="quote" id="tQ"></p>
+ <button class="btn wht" id="tShare" type="button">Share on X</button>
+ <button class="btn" id="tClose" type="button">Keep climbing</button>
+</div></div>
+
+<script src="assets/js/ga-v3.js" defer></script>
+<script>
+(function(){
+var SB="https://xcyqdfhnpntcloimotoo.supabase.co/rest/v1";
+var KEY="sb_publishable_yNkJH7UWdsi7w_J_Qt1yQg_EzBDI2ao";
+var APP="https://lfg.moonx.fi";
+var LS="moonx.pass";
+var CK="moonx.c";
+var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+var FALL={post_url:"https://x.com/moonxfi",x_handle:"moonxfi",reward:100000,
+opens_at:"2026-12-09T11:30:00+00:00",ends_at:"2026-12-15T22:59:59+00:00",
+launch_at:"2026-12-16T07:30:00+00:00",like_reward:1000,repost_reward:2000,
+reply_reward:2000,quote_reward:5000,boost_cap:100000};
+
+var ALT=["Liftoff","Orbit","Moon","Mars"];
+var QT="The most fun way to stack SpaceX 🚀\n\nWho's coming with me? @";
+var LAB={account:"Sign up",follow:"Follow",repost:"Repost",quote:"Quote",invite:"My link"};
+
+var $=function(i){return document.getElementById(i)};
+var cfg=FALL,quests=[],posts=[],boosts=[],S=null,DEMO=null;
+var pend=null,pendAt=0,snd=false,busy=false,started=false;
+
+function qp(k){try{return new URLSearchParams(location.search).get(k)||""}catch(e){return""}}
+function esc(s){return String(s==null?"":s).replace(/[&<>"']/g,function(c){
+return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function num(n){return Math.round(+n||0).toLocaleString("en-US")}
+
+function load(){try{var o=JSON.parse(localStorage.getItem(LS)||"null");
+if(o&&typeof o==="object")return o}catch(e){}return null}
+function save(){try{localStorage.setItem(LS,JSON.stringify(S))}catch(e){}}
+function fresh(){return{h:"",code:"",lift:0}}
+
+function rest(p,o){o=o||{};var hd={apikey:KEY};
+if(o.body)hd["content-type"]="application/json";
+if(o.prefer)hd.Prefer=o.prefer;
+return fetch(SB+"/"+p,{method:o.method||"GET",headers:hd,body:o.body}).then(function(r){
+return r.text().then(function(t){
+var j=null;try{j=t?JSON.parse(t):null}catch(e){}
+if(!r.ok){var er=new Error((j&&(j.message||j.hint))||("http "+r.status));
+er.code=r.status;throw er}
+return j})})}
+function rpc(n,b){return rest("rpc/"+n,{method:"POST",body:JSON.stringify(b)})}
+
+function paris(iso,o){try{return new Intl.DateTimeFormat("en-GB",
+Object.assign({timeZone:"Europe/Paris"},o)).format(new Date(iso))}catch(e){return""}}
+function dayName(i){return paris(i,{weekday:"long"})}
+function dayShort(i){try{return new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Paris",
+weekday:"short",month:"short",day:"numeric"}).format(new Date(i)).replace(/,/g,"")}catch(e){return ""}}
+function dayLong(i){return paris(i,{month:"short",day:"numeric"})}
+function hhmm(i){return paris(i,{hour:"2-digit",minute:"2-digit",hour12:false})}
+function ago(i){var s=(Date.now()-Date.parse(i))/1000;
+if(s<60)return Math.max(1,Math.round(s))+"s";
+if(s<3600)return Math.round(s/60)+"m";
+if(s<86400)return Math.round(s/3600)+"h";
+return Math.round(s/86400)+"d"}
+
+function phase(){var n=Date.now();
+if(n<Date.parse(cfg.opens_at))return"pre";
+if(n>Date.parse(cfg.ends_at))return"post";
+return"open"}
+
+function tick(){var el=$("tick");if(!el)return;
+var p=phase();
+if(p==="post"){el.textContent="Passes are closed. $MNX is live, take your first shot on moonx.fi.";return}
+var t=p==="pre"?Date.parse(cfg.opens_at):Date.parse(cfg.ends_at);
+var s=Math.max(0,t-Date.now());
+var d=Math.floor(s/864e5),h=Math.floor(s/36e5)%24,m=Math.floor(s/6e4)%60;
+el.textContent=(p==="pre"?"Passes open in ":"Passes close in ")+d+"d "+h+"h "+m+"m"}
+
+function tweetId(u){var m=String(u||"").match(/status\/(\d+)/);return m?m[1]:""}
+function cTag(){try{var c=qp("c");if(c){localStorage.setItem(CK,c);return c}
+return localStorage.getItem(CK)||""}catch(e){return qp("c")}}
+function tagged(u){var c=cTag();if(!c||String(u).indexOf(APP)!==0)return u;
+return u+(u.indexOf("?")<0?"?":"&")+"c="+encodeURIComponent(c)}
+function appUrl(p){return tagged(APP+(p||"/"))}
+function passUrl(t){return"https://moonx.fi/pass?c="+(t||"share")}
+
+function hasPass(){return !!(S.h&&S.code)}
+function done(q){var s=q&&q.status;return s==="pending"||s==="approved"}
+function coreAll(){return quests.filter(function(q){return q.core})}
+function coreDone(){return coreAll().filter(done).length}
+function pct(){var t=coreAll().length||1;return Math.round(coreDone()/t*100)}
+function full(){return coreAll().length>0&&coreDone()===coreAll().length}
+function flying(){return !!S.lift}
+
+function boostSum(){var t=0;for(var i=0;i<boosts.length;i++)
+if(boosts[i].status!=="rejected")t+=+boosts[i].reward||0;return t}
+function boostPending(){var n=0;for(var i=0;i<boosts.length;i++)
+if(boosts[i].status==="pending")n++;return n}
+function extraSum(){var t=0;quests.forEach(function(q){
+if(!q.core&&done(q))t+=+q.reward||0});return t}
+function above(){return boostSum()+extraSum()}
+function value(){var t=0;quests.forEach(function(q){if(done(q))t+=+q.reward||0});
+return t+boostSum()}
+function altIx(){if(!flying())return -1;
+var b=above(),c=+cfg.boost_cap||1e5;
+if(b>=c)return 3;if(b>=c*.5)return 2;if(b>=c*.1)return 1;return 0}
+
+function beep(f,d){if(!snd)return;try{
+var C=window.AudioContext||window.webkitAudioContext;if(!C)return;
+beep.c=beep.c||new C();
+var o=beep.c.createOscillator(),g=beep.c.createGain();
+o.type="square";o.frequency.value=f;g.gain.value=.05;
+o.connect(g);g.connect(beep.c.destination);o.start();
+g.gain.exponentialRampToValueAtTime(1e-4,beep.c.currentTime+d);
+o.stop(beep.c.currentTime+d)}catch(e){}}
+function buzz(p){try{if(navigator.vibrate)navigator.vibrate(p)}catch(e){}}
+
+function roll(el,to){if(!el)return;
+var from=+(el.dataset.v||0);el.dataset.v=to;
+if(RM||from===to){el.textContent=num(to);return}
+var t0=performance.now();
+(function step(t){var k=Math.min(1,(t-t0)/820),e=1-Math.pow(1-k,3);
+el.textContent=num(Math.round(from+(to-from)*e));
+if(k<1)requestAnimationFrame(step)})(t0)}
+
+function rain(n,target){var box=$("coins");if(!box||RM)return;
+var el=target||($("hud").classList.contains("on")?$("hShip"):$("ship"));
+var r=el.getBoundingClientRect();
+for(var i=0;i<n;i++)(function(i){setTimeout(function(){
+var d=document.createElement("div");d.className="cn";d.innerHTML=COIN;
+d.style.left=(r.left+r.width*(.1+Math.random()*.8))+"px";d.style.top="-32px";
+box.appendChild(d);
+var a=d.animate([{transform:"translateY(0) rotate(0)",opacity:1},
+{transform:"translateY("+(r.top+r.height*.45+32)+"px) rotate("+(Math.random()*620-310)+"deg)",opacity:0}],
+{duration:720+Math.random()*340,easing:"cubic-bezier(.4,0,.8,.5)"});
+a.onfinish=function(){d.remove()}},i*55)})(i)}
+
+function sky(){var c=$("stars");if(!c)return;
+var x=c.getContext("2d"),st=[],w=0,h=0,off=0;
+function size(){w=c.width=innerWidth*devicePixelRatio;h=c.height=innerHeight*devicePixelRatio;
+c.style.width=innerWidth+"px";c.style.height=innerHeight+"px";st=[];
+var n=Math.round(Math.min(200,innerWidth*innerHeight/5000));
+for(var i=0;i<n;i++)st.push({x:Math.random(),y:Math.random(),
+s:Math.random()<.16?2:1,z:.25+Math.random(),a:.28+Math.random()*.7,p:Math.random()*6.3})}
+function draw(t){x.clearRect(0,0,w,h);
+for(var i=0;i<st.length;i++){var s=st[i];
+var y=((s.y+off*s.z*3e-4)%1+1)%1;
+x.globalAlpha=s.a*(RM?1:.7+.3*Math.sin(t*.0013+s.p));
+x.fillStyle=s.s>1?"#DDE6FF":"#7FB6FF";
+x.fillRect(Math.round(s.x*w),Math.round(y*h),s.s*devicePixelRatio,s.s*devicePixelRatio)}
+x.globalAlpha=1;requestAnimationFrame(draw)}
+addEventListener("resize",size);
+addEventListener("scroll",function(){off=scrollY;hud()},{passive:true});
+size();requestAnimationFrame(draw)}
+
+function tubes(){var n=coreAll().length||5;
+[["tube"],["hTube"]].forEach(function(p){
+var t=$(p[0]);if(t.childElementCount===n)return;
+var h="";for(var i=0;i<n;i++)h+="<i></i>";t.innerHTML=h})}
+
+function paintTube(id){var t=$(id),n=coreDone(),k=t.children;
+for(var i=0;i<k.length;i++)k[k.length-1-i].classList.toggle("on",i<n)}
+
+function questUrl(q){
+if(q.url)return tagged(q.url);
+var h=cfg.x_handle||"moonxfi",pu=cfg.post_url||("https://x.com/"+h),id=tweetId(pu);
+if(q.slug==="follow")return"https://x.com/intent/follow?screen_name="+encodeURIComponent(h);
+if(q.slug==="repost")return id?"https://x.com/intent/retweet?tweet_id="+id:pu;
+if(q.slug==="quote")return"https://x.com/intent/tweet?text="+encodeURIComponent(QT)+
+(id?"&url="+encodeURIComponent(pu):"");
+if(q.kind==="moonx")return appUrl("/");
+return pu}
+
+function btnLab(q){return LAB[q.slug]||(q.kind==="link"?"Post":q.kind==="moonx"?"Open":"Go")}
+
+function renderQuests(){
+var h="";
+quests.forEach(function(q,i){
+var st=q.status,ok=done(q),rej=st==="rejected";
+var gain=st==="approved"?"+"+num(q.reward):"in review";
+h+='<li class="mv'+(ok?" done":"")+(rej?" rej":"")+'" data-slug="'+esc(q.slug)+'">'+
+'<span class="ix mono">'+(st==="approved"?"✓":ok?"•":(i+1))+'</span>'+
+'<div><h3>'+esc(q.title)+'</h3><p>'+esc(rej?(q.note||"Not approved. Send it again."):q.hint)+'</p></div>'+
+(ok?'<span class="gain mono">'+gain+'</span>':
+'<button class="btn go" type="button" data-go="'+esc(q.slug)+'">'+esc(btnLab(q))+'</button>')+
+(ok?"":'<div class="proof" data-pr="'+esc(q.slug)+'">'+
+'<input type="url" inputmode="url" placeholder="Paste the link to your post" aria-label="Paste the link to your post">'+
+'<button class="btn go" type="button" data-send="'+esc(q.slug)+'">Send</button></div>')+
+'<div class="msg" data-m="'+esc(q.slug)+'" role="status"></div></li>'});
+$("moves").innerHTML=h}
+
+function renderHud(){
+var p=pct(),v=value(),fl=flying(),fu=full(),op=hasPass();
+tubes();paintTube("tube");paintTube("hTube");
+roll($("num"),v);roll($("hNum"),v);
+["ship","hShip"].forEach(function(id){
+var s=$(id);
+s.classList.toggle("open",op||fl);
+s.classList.toggle("on",fl||fu);
+s.classList.toggle("rock",!RM&&!fl&&p>=40&&!fu)});
+var st=fl?"In flight · altitude "+ALT[Math.max(0,altIx())]:
+(fu?"100% fueled · ready for liftoff":p+"% fueled · lifts off at 100%");
+$("st").textContent=st;$("hSt").textContent=st;
+$("st").className="st mono"+(p?"":" dim");
+$("hSt").className="st mono"+(p?"":" dim");
+var pt=fl?"In flight":(!op?"No pass yet":(fu?"Fully fueled":"Pass open"));
+$("pillT").textContent=pt;$("hPill").textContent=pt;
+$("pillI").innerHTML=op||fl?"🛰":"🔒";
+$("pill").className="pill"+(op||fl?" open":"");
+$("hPill").className="pill"+(op||fl?" open":"");
+var left=coreAll().length-coreDone();
+$("fuelLab").innerHTML=fu?'Pre-flight · <em>ready for liftoff</em>':
+'Pre-flight · <em>'+left+" quest"+(left===1?"":"s")+' to liftoff</em>';
+$("act1").hidden=fl;
+$("open").hidden=fl||(op&&$("codeBox").hidden);
+$("lift").hidden=fl||!fu;
+$("heroTxt").hidden=fl||fu;
+$("ctaWrap").hidden=fl||started||op;
+$("tick").hidden=fl||fu;
+$("sxban").hidden=fl||fu;
+$("hero").hidden=fl;
+$("done").hidden=!fl;
+hud()}
+
+function hud(){
+var vis=true;
+try{var r=$("ship").getBoundingClientRect();vis=r.bottom>56}catch(e){}
+$("hud").classList.toggle("on",started&&!flying()&&!vis)}
+
+function renderRules(){
+var o=cfg.opens_at,e=cfg.ends_at;
+$("rules").innerHTML=[
+"Launch Passes are limited, first come first served.",
+"Passes open "+dayName(o)+" "+dayLong(o)+" at "+hhmm(o)+" and close "+dayName(e)+" "+dayLong(e)+" at "+hhmm(e)+", Paris time.",
+"One pass per person, per X account and per MOONX account. Your friend needs a new MOONX account made with your invite link.",
+"Your 6 digit code is shown once. Write it down. Lost it? Send us a message on X.",
+"Your rocket lifts off only at 100%: every core quest sent.",
+"We check every quest by hand within 48 hours. Your follow, repost and quote must still be live.",
+"Approved quests get their $MNX on your MOONX account before January, plus your approved boosts, up to +"+num(cfg.boost_cap)+".",
+"Quests and boosts count only if your pass is approved. Anything shown as in review is checked by hand.",
+"Fake accounts and bought engagement are rejected.",
+"$MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX). Crypto is volatile. Nothing here is financial advice."
+].map(function(t){return"<li>"+esc(t)+"</li>"}).join("")}
+
+function stateOf(pid,act){for(var i=0;i<boosts.length;i++)
+if(String(boosts[i].post_id)===String(pid)&&boosts[i].action===act)return boosts[i].status||"pending";
+return""}
+
+function renderAct3(){
+var on=flying();$("act3").classList.toggle("on",on);
+if(!on)return;
+var cap=+cfg.boost_cap||1e5,b=above(),a=altIx();
+roll($("cNum"),value());
+var bp=boostPending();
+$("cBo").textContent=(b>0?"+"+num(b)+" boosted":"No boosts yet")+(bp?" · "+bp+" in review":"");
+$("trackI").style.setProperty("--a",Math.min(100,b/cap*100)+"%");
+$("trackK").innerHTML=
+'<span class="'+(a>=1?"hit":"")+'">🛰 Orbit</span>'+
+'<span class="'+(a>=2?"hit":"")+'">🌙 Moon +'+(cap>=1e5?Math.round(cap*.5/1000)+"K":num(cap*.5))+'</span>'+
+'<span class="'+(a>=3?"hit":"")+'">🔴 Mars +'+(cap>=1e5?Math.round(cap/1000)+"K":num(cap))+'</span>';
+$("jM").classList.toggle("dull",a<2);
+$("jX").classList.toggle("dull",a<3);
+var nd=0,isnew={},cut=Date.now()-1728e5;
+for(var i=0;i<posts.length;i++){var p=posts[i],any=0;
+["like","repost","reply","quote"].forEach(function(k){if(!stateOf(p.id,k))any=1});
+isnew[p.id]=any&&Date.parse(p.created_at)>cut;
+if(any)nd++}
+$("dropN").hidden=!nd;
+$("dropN").textContent=nd+" new fuel drop"+(nd>1?"s":"");
+var A=[["like","Like",cfg.like_reward],["repost","Repost",cfg.repost_reward],
+["reply","Reply",cfg.reply_reward],["quote","Quote",cfg.quote_reward]];
+$("noPosts").hidden=posts.length>0;
+$("posts").innerHTML=posts.map(function(p){
+var isNew=isnew[p.id];
+return'<div class="post" data-p="'+esc(p.id)+'">'+
+'<div class="ph"><span class="pa mono">MX</span>'+
+'<span class="pn">MOONX <span>@'+esc(cfg.x_handle||"moonxfi")+' · '+esc(ago(p.created_at))+'</span></span>'+
+(isNew?'<span class="pill lime">New fuel</span>':"")+'</div>'+
+'<p class="tx">'+esc(p.label||"")+'</p>'+
+'<div class="acts">'+A.map(function(x){
+var s=stateOf(p.id,x[0]);
+var c=s==="approved"?"act done":s?"act wait":"act";
+return'<button class="'+c+'" type="button" data-a="'+x[0]+'" data-pid="'+esc(p.id)+'">'+
+(s==="approved"?"✓ ":"")+esc(x[1])+
+'<em class="mono">'+(s==="pending"?"in review":"+"+num(x[2]))+'</em></button>'}).join("")+'</div>'+
+'<div class="proof" data-pr="'+esc(p.id)+'">'+
+'<input type="url" inputmode="url" placeholder="Paste the link to your post" aria-label="Paste the link to your post">'+
+'<button class="btn go" type="button" data-send="'+esc(p.id)+'">Send</button></div>'+
+'<div class="msg" data-m="'+esc(p.id)+'" role="status"></div></div>'}).join("")}
+
+function render(){renderQuests();renderHud();renderAct3()}
+function msg(el,t,ok){if(!el)return;el.className="msg on "+(ok?"ok":"ko");el.textContent=t}
+function qmsg(slug,t,ok){msg($("moves").querySelector('[data-m="'+slug+'"]'),t,ok)}
+
+function err(e){var m=String(e&&e.message||"").toLowerCase();
+if(m.indexOf("bad handle")>=0)return"That X handle does not look right.";
+if(m.indexOf("bad email")>=0)return"That email does not look right.";
+if(m.indexOf("pass exists")>=0)return"That handle or email already has a pass. Enter your code below.";
+if(m.indexOf("wrong handle or code")>=0)return"Wrong handle or code.";
+if(m.indexOf("too many tries")>=0)return"Too many tries. Wait 15 minutes and try again.";
+if(m.indexOf("sold out")>=0)return"All Launch Passes are gone. Follow @moonxfi for the next drop.";
+if(m.indexOf("not open")>=0)return"Passes open "+dayName(cfg.opens_at)+" "+dayLong(cfg.opens_at)+" at "+hhmm(cfg.opens_at)+" Paris time.";
+if(m.indexOf("pass closed")>=0||m.indexOf("post closed")>=0)return"That one is closed now.";
+if(m.indexOf("quest closed")>=0)return"That quest is closed now.";
+if(m.indexOf("already sent")>=0)return"Already sent. We are checking it.";
+if(m.indexOf("cap")>=0)return"Max boost reached. Your pass is fully charged ⚡";
+if(m.indexOf("proof")>=0)return"That is not a post link. Paste the link to your own post.";
+if(m.indexOf("try again")>=0)return"Try again in a moment.";
+return"That did not go through. Try again in a moment."}
+
+function shareBits(){var a=Math.max(0,altIx()),v=num(value());
+if(a===3)return["I made it to Mars 🔴\n\n200,000 $MNX fueled before launch. The most fun way to stack SpaceX.\n\nFuel yours 👇","share-mars"];
+if(a===2)return["My MOONX rocket just landed on the Moon 🌙\n\n"+v+" $MNX fueled before launch. The most fun way to stack SpaceX.\n\nFuel yours 👇","share-moon"];
+if(a===1)return["My MOONX rocket is in orbit 🛰\n\n"+v+" $MNX fueled before launch. The most fun way to stack SpaceX.\n\nFuel yours 👇","share-orbit"];
+return["My MOONX rocket just lifted off 🚀\n\n100,000 $MNX before launch. The most fun way to stack SpaceX.\n\nFuel yours 👇","share"]}
+
+function shareX(){var s=shareBits();
+open("https://x.com/intent/tweet?text="+encodeURIComponent(s[0])+
+"&url="+encodeURIComponent(passUrl(s[1])),"_blank","noopener")}
+
+function cardFill(){
+var h=(S.h||"").replace(/^@/,"");
+$("chn").textContent="@"+(h||"you");
+$("av").textContent=(h||"M").slice(0,1).toUpperCase();
+$("cval").textContent=num(value());
+$("clan").textContent=dayShort(cfg.launch_at).toUpperCase();
+$("calt").textContent=ALT[Math.max(0,altIx())]}
+
+function drawCard(){
+var W=1200,H=742,c=document.createElement("canvas");c.width=W;c.height=H;
+var x=c.getContext("2d");
+var g=x.createLinearGradient(0,0,W,H);
+g.addColorStop(0,"#1b3a8f");g.addColorStop(.42,"#2a1f5e");
+g.addColorStop(.76,"#6b3a24");g.addColorStop(1,"#2d3a12");
+x.fillStyle="#070c18";x.fillRect(0,0,W,H);
+x.globalAlpha=.72;x.fillStyle=g;x.fillRect(0,0,W,H);x.globalAlpha=1;
+x.strokeStyle="rgba(150,195,255,.32)";x.lineWidth=3;x.strokeRect(2,2,W-4,H-4);
+x.fillStyle="rgba(255,255,255,.72)";x.font='700 24px "JetBrains Mono",monospace';
+x.fillText("LAUNCH PASS",W-64-x.measureText("LAUNCH PASS").width,92);
+x.fillStyle="#f2f6ff";x.font='400 40px Blanka,sans-serif';x.fillText("MOONX",64,92);
+x.fillStyle="#fff";x.font='800 58px Inter,sans-serif';
+x.fillText("@"+((S.h||"you").replace(/^@/,"")),64,210);
+x.fillStyle="rgba(255,255,255,.66)";x.font='700 22px "JetBrains Mono",monospace';
+x.fillText("ALTITUDE: "+ALT[Math.max(0,altIx())].toUpperCase(),64,252);
+x.strokeStyle="rgba(255,255,255,.28)";x.lineWidth=2;x.setLineDash([9,9]);
+x.beginPath();x.moveTo(64,310);x.lineTo(W-64,310);x.stroke();x.setLineDash([]);
+x.fillStyle="#fff";x.font='800 92px "JetBrains Mono",monospace';
+var vt=num(value());x.fillText(vt,64,420);
+var w=x.measureText(vt).width;
+x.fillStyle="#cfe2ff";x.font='800 46px "JetBrains Mono",monospace';
+x.fillText("$MNX",64+w+26,420);
+x.fillStyle="rgba(255,255,255,.6)";x.font='700 22px "JetBrains Mono",monospace';
+x.fillText("PAID",64,H-128);x.fillText("$MNX LAUNCH",420,H-128);
+x.fillStyle="#fff";x.font='700 30px "JetBrains Mono",monospace';
+x.fillText("BEFORE JANUARY",64,H-78);
+x.fillText(dayShort(cfg.launch_at).toUpperCase(),420,H-78);
+return c}
+
+function download(){try{drawCard().toBlob(function(b){
+var u=URL.createObjectURL(b),a=document.createElement("a");
+a.href=u;a.download="moonx-launch-pass.png";document.body.appendChild(a);a.click();a.remove();
+setTimeout(function(){URL.revokeObjectURL(u)},1500)})}catch(e){}}
+
+function reveal(){
+cardFill();
+$("done").hidden=false;
+$("nShot").href=appUrl("/");$("nInv").href=appUrl("/");
+renderAct3()}
+
+function liftoff(then){
+if(RM){then();return}
+var f=$("fly"),cd=$("cd"),n=3;
+f.classList.add("on");cd.textContent=n;beep(440,.12);buzz(30);
+var iv=setInterval(function(){n--;
+if(n>0){cd.textContent=n;beep(440+(3-n)*95,.12);buzz(30);return}
+clearInterval(iv);cd.textContent="";f.classList.add("go");beep(170,.55);buzz([40,30,90]);
+setTimeout(function(){f.classList.remove("on","go");then()},2250)},780)}
+
+function takeoff(){
+if(busy||!full()||flying())return;
+S.lift=1;save();
+liftoff(function(){reveal();render();
+$("done").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})})}
+
+function showStatus(row){
+var s=String(row&&row.status||"").toLowerCase();
+if(s==="approved")msg($("smsg"),"Approved. Your $MNX is landing on your MOONX account before January.",true);
+else if(s==="rejected")msg($("smsg"),"Not approved: "+(row.note||"see the rules below."),false);
+else msg($("smsg"),"Your pass is open. We check every quest you send within 48 hours.",true)}
+
+function signOut(){S=fresh();save();catalogue().then(render)}
+
+function catalogue(){
+if(DEMO)return Promise.resolve();
+return rest("mnx_pass_quests?select=slug,title,hint,kind,url,reward,sort,core&active=eq.true&order=sort")
+.then(function(r){if(Array.isArray(r))quests=r.map(function(q){q.status=null;return q})})
+.catch(function(){})}
+
+function refresh(){
+if(!hasPass()||DEMO)return Promise.resolve();
+return Promise.all([
+rpc("mnx_pass_board",{p_handle:S.h,p_code:S.code}),
+rpc("mnx_pass_boosts_mine",{p_handle:S.h,p_code:S.code}).catch(function(){return[]}),
+rpc("mnx_pass_me",{p_handle:S.h,p_code:S.code}).catch(function(){return null})])
+.then(function(r){
+if(Array.isArray(r[0]))quests=r[0];
+boosts=Array.isArray(r[1])?r[1]:[];
+var row=Array.isArray(r[2])?r[2][0]:r[2];
+if(row)showStatus(row);
+if(full()&&S.lift)reveal();
+render()})
+.catch(function(e){
+if(String(e&&e.message||"").indexOf("wrong handle or code")>=0)signOut();
+else render()})}
+
+function openPass(){
+if(busy)return;
+var h=($("hd").value||"").trim().replace(/^@/,""),e=($("em").value||"").trim(),m=$("cmsg");
+if(!/^[A-Za-z0-9_]{1,15}$/.test(h)){msg(m,"That X handle does not look right.",false);return}
+if(!/^[^@\s]+@[^@\s.]+\.[^@\s]+$/.test(e)){msg(m,"That email does not look right.",false);return}
+busy=true;$("claim").disabled=true;
+(DEMO?Promise.resolve([{code:"428173"}]):rpc("mnx_pass_open",{p_handle:h,p_email:e}))
+.then(function(r){
+var c=Array.isArray(r)?(r[0]&&r[0].code):(r&&r.code);
+if(!c)throw new Error("try again");
+S.h=h;S.code=String(c);S.lift=0;save();
+$("code6").textContent=S.code;
+$("sheet").hidden=true;$("codeBox").hidden=false;
+msg(m,"",true);$("cmsg").className="msg";
+started=true;rain(5);beep(880,.14);buzz([20,30,20]);
+return refresh().then(function(){render();
+$("codeBox").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})})})
+.catch(function(e){msg(m,err(e),false)})
+.then(function(){busy=false;$("claim").disabled=false})}
+
+function backIn(){
+if(busy)return;
+var h=($("bh").value||"").trim().replace(/^@/,""),c=($("bc").value||"").trim(),m=$("bmsg");
+if(!h||!/^[0-9]{6}$/.test(c)){msg(m,"Handle plus your 6 digit code.",false);return}
+busy=true;$("bgo").disabled=true;
+rpc("mnx_pass_board",{p_handle:h,p_code:c})
+.then(function(r){
+S.h=h;S.code=c;save();
+if(Array.isArray(r))quests=r;
+if(full())S.lift=1;
+save();
+msg(m,"Welcome back.",true);
+started=true;
+return refresh().then(function(){render();
+$(flying()?"done":"act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})})})
+.catch(function(e){S.h="";S.code="";save();msg(m,err(e),false)})
+.then(function(){busy=false;$("bgo").disabled=false})}
+
+function sendQuest(slug,proof){
+if(busy)return;busy=true;
+var q=null;quests.forEach(function(x){if(x.slug===slug)q=x});
+if(!q){busy=false;return}
+var before=altIx();
+(DEMO?Promise.resolve([{slug:slug,status:"pending",reward:q.reward}])
+:rpc("mnx_pass_quest_submit",{p_handle:S.h,p_code:S.code,p_slug:slug,p_proof:proof||""}))
+.then(function(){
+q.status="pending";q.proof=proof||"";q.note=null;
+renderQuests();
+var row=$("moves").querySelector('[data-slug="'+slug+'"]');
+if(row&&!RM)row.classList.add("pop");
+rain(3);beep(760,.12);buzz(26);
+renderHud();renderAct3();
+var a=altIx();if(a>before&&a>0)tier(a);
+if(full()){beep(920,.22);
+setTimeout(function(){$("lift").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})},420)}})
+.catch(function(e){qmsg(slug,err(e),false)})
+.then(function(){busy=false})}
+
+function sendBoost(pid,act,proof,box){
+if(busy)return;busy=true;
+var amt=+cfg[act+"_reward"]||0,before=altIx();
+(DEMO?Promise.resolve(null):rpc("mnx_pass_boost_submit",
+{p_handle:S.h,p_code:S.code,p_post:pid,p_action:act,p_proof:proof||""}))
+.then(function(){
+boosts.push({post_id:pid,action:act,status:"pending",reward:amt});
+rain(act==="quote"?9:act==="like"?4:6,$("posts"));beep(880,.1);buzz(22);
+render();
+var a=altIx();if(a>before&&a>0)tier(a)})
+.catch(function(e){msg(box,err(e),false);
+if(e&&e.code===409){boosts.push({post_id:pid,action:act,status:"pending",reward:amt});render()}})
+.then(function(){busy=false})}
+
+function tier(i){
+var cap=+cfg.boost_cap||1e5;
+$("tOrb").innerHTML=i===3?MARS:i===2?MOON:EARTH;
+$("tNx").innerHTML=i===2?MARS:i===1?MOON:"";
+$("tT").textContent=i===3?"Mars reached 🔴":i===2?"Moon reached 🌙":"Orbit reached 🛰";
+roll($("tNum"),value());
+$("tBo").textContent=i===3?"Max fuel. Your pass is fully charged ⚡":
+"+"+num(above())+" boosted · next: "+ALT[i+1]+" at +"+num(i===1?cap*.5:cap);
+var s=shareBits();
+$("tQ").innerHTML=esc(s[0])+"\n<b>moonx.fi/pass</b>";
+$("tier").classList.add("on");beep(660,.2);buzz([30,40,30])}
+
+function needPass(){
+started=true;
+$("open").hidden=false;
+$("sheet").hidden=false;
+$("open").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"});
+setTimeout(function(){try{$("hd").focus()}catch(e){}},460)}
+
+function wire(){
+$("start").addEventListener("click",function(){
+started=true;beep(520,.08);
+if(!hasPass()){needPass();return}
+renderHud();$("act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
+
+$("snd").addEventListener("click",function(){snd=!snd;
+this.setAttribute("aria-pressed",snd?"true":"false");if(snd)beep(660,.1)});
+
+$("claim").addEventListener("click",openPass);
+$("bgo").addEventListener("click",backIn);
+$("go").addEventListener("click",takeoff);
+
+$("cpy").addEventListener("click",function(){var b=this;
+try{navigator.clipboard.writeText(S.code).then(function(){
+b.textContent="Copied";setTimeout(function(){b.textContent="Copy my code"},1600)})}catch(e){}});
+
+$("codeOk").addEventListener("click",function(){
+$("codeBox").hidden=true;render();
+$("act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
+
+$("chk").addEventListener("click",function(){
+var b=$("back");b.hidden=!b.hidden;
+if(!b.hidden)setTimeout(function(){try{$("bh").focus()}catch(e){}},300)});
+
+$("moves").addEventListener("click",function(e){
+var g=e.target.closest("[data-go]"),s=e.target.closest("[data-send]");
+if(g){
+var slug=g.dataset.go,q=null;
+quests.forEach(function(x){if(x.slug===slug)q=x});
+if(!q||done(q))return;
+if(!hasPass()){needPass();return}
+started=true;
+open(questUrl(q),"_blank","noopener");
+var box=$("moves").querySelector('[data-pr="'+slug+'"]');
+if(q.kind==="link"){box.classList.add("on");
+setTimeout(function(){try{box.querySelector("input").focus()}catch(e){}},600)}
+else{pend=slug;pendAt=Date.now()}
+return}
+if(s){
+var slug2=s.dataset.send,bx=$("moves").querySelector('[data-pr="'+slug2+'"]');
+var v=(bx.querySelector("input").value||"").trim();
+if(!/^https?:\/\/(x|twitter)\.com\/[^\/]+\/status\/\d+/.test(v)){
+qmsg(slug2,"That is not a post link. Paste the link to your own post.",false);return}
+sendQuest(slug2,v)}});
+
+document.addEventListener("visibilitychange",function(){
+if(document.hidden||!pend||Date.now()-pendAt<1200)return;
+var s=pend;pend=null;
+var q=null;quests.forEach(function(x){if(x.slug===s)q=x});
+if(!q||done(q))return;
+sendQuest(s,"")});
+
+$("shX").addEventListener("click",shareX);
+$("shD").addEventListener("click",download);
+$("tShare").addEventListener("click",function(){$("tier").classList.remove("on");shareX()});
+$("tClose").addEventListener("click",function(){$("tier").classList.remove("on")});
+
+$("posts").addEventListener("click",function(e){
+var a=e.target.closest("[data-a]"),s=e.target.closest("[data-send]");
+if(a){
+var pid=a.dataset.pid,act=a.dataset.a,p=null;
+for(var i=0;i<posts.length;i++)if(String(posts[i].id)===String(pid))p=posts[i];
+if(!p)return;
+var id=tweetId(p.post_url);
+open(act==="like"&&id?"https://x.com/intent/like?tweet_id="+id:
+act==="reply"&&id?"https://x.com/intent/tweet?in_reply_to="+id:
+act==="quote"?"https://x.com/intent/tweet?url="+encodeURIComponent(p.post_url):
+p.post_url,"_blank","noopener");
+var box=$("posts").querySelector('[data-pr="'+pid+'"]');
+if(act==="reply"||act==="quote"){box.classList.add("on");box.dataset.act=act;
+setTimeout(function(){box.querySelector("input").focus()},500)}
+else{box.classList.remove("on");
+sendBoost(pid,act,"confirmed",$("posts").querySelector('[data-m="'+pid+'"]'))}
+return}
+if(s){
+var pid2=s.dataset.send,bx=$("posts").querySelector('[data-pr="'+pid2+'"]');
+var v=(bx.querySelector("input").value||"").trim();
+var mb=$("posts").querySelector('[data-m="'+pid2+'"]');
+if(!/^https?:\/\/(x|twitter)\.com\/[^\/]+\/status\/\d+/.test(v)){
+msg(mb,"That is not a post link. Paste the link to your reply or quote.",false);return}
+bx.classList.remove("on");
+sendBoost(pid2,bx.dataset.act||"reply",v,mb)}})}
+
+function demoCfg(){var n=Date.now();
+return Object.assign({},FALL,{opens_at:new Date(n-864e5).toISOString(),
+ends_at:new Date(n+6*864e5+11*36e5+29*6e4).toISOString(),
+post_url:"https://x.com/moonxfi/status/1990000000000000001"})}
+function demoPosts(){var n=Date.now();
+return[{id:"d1",post_url:"https://x.com/moonxfi/status/1990000000000000003",
+label:"every like, repost, reply and quote on our posts = more $MNX on your Launch Pass ⚡",
+created_at:new Date(n-12*6e4).toISOString()},
+{id:"d2",post_url:"https://x.com/moonxfi/status/1990000000000000002",
+label:"Launch Passes are limited. that's it. that's the tweet.",
+created_at:new Date(n-3*36e5).toISOString()},
+{id:"d3",post_url:"https://x.com/moonxfi/status/1990000000000000001",
+label:"🚨 100,000 $MNX before launch. Launch Passes are open...",
+created_at:new Date(n-864e5).toISOString()}]}
+function demoQuests(){return[
+{slug:"account",title:"Create your MOONX account",hint:"Your email is your pass.",kind:"moonx",url:"",reward:20000,sort:10,core:true,status:null},
+{slug:"follow",title:"Follow @moonxfi on X",hint:"Keep it live until launch.",kind:"x",url:"",reward:20000,sort:20,core:true,status:null},
+{slug:"repost",title:"Repost the pinned post",hint:"Keep it live until launch.",kind:"x",url:"",reward:20000,sort:30,core:true,status:null},
+{slug:"quote",title:"Quote it and tag a friend",hint:"Paste the link to your quote.",kind:"link",url:"",reward:20000,sort:40,core:true,status:null},
+{slug:"invite",title:"Bring one friend to MOONX",hint:"They sign up with your link.",kind:"moonx",url:"",reward:20000,sort:50,core:true,status:null}]}
+
+function demoState(k){
+var b=fresh();quests=demoQuests();
+function mark(n,st){for(var i=0;i<n;i++)quests[i].status=st||"pending"}
+if(k==="fuel"){mark(3);started=true}
+if(k==="full"){mark(5);started=true}
+if(k==="card"||k==="climb"||k==="moon"){mark(5,"approved");
+b.h="degen_marie";b.code="428173";b.lift=1;started=true}
+if(k==="climb"){
+boosts=[{post_id:"d1",action:"repost",status:"pending",reward:2000},
+{post_id:"d2",action:"like",status:"approved",reward:1000},
+{post_id:"d2",action:"repost",status:"pending",reward:2000},
+{post_id:"d3",action:"like",status:"approved",reward:1000},
+{post_id:"d3",action:"repost",status:"approved",reward:2000},
+{post_id:"d3",action:"quote",status:"approved",reward:5000},
+{post_id:"d3",action:"reply",status:"pending",reward:2000}]}
+if(k==="moon"){boosts=[];
+["d1","d2","d3"].forEach(function(p){
+boosts.push({post_id:p,action:"like",status:"approved",reward:1000});
+boosts.push({post_id:p,action:"repost",status:"approved",reward:2000});
+boosts.push({post_id:p,action:"reply",status:"approved",reward:2000});
+boosts.push({post_id:p,action:"quote",status:"approved",reward:5000})});
+boosts.push({post_id:"d1",action:"bonus",status:"approved",reward:20000})}
+return b}
+
+function boot(){
+S=load()||fresh();
+DEMO=qp("demo")||null;
+if(DEMO){$("demoChip").hidden=false;S=demoState(DEMO)}
+cTag();sky();
+(DEMO?Promise.resolve([demoCfg(),demoPosts()]):Promise.all([
+rest("mnx_pass_settings?select=post_url,x_handle,reward,opens_at,ends_at,launch_at,like_reward,repost_reward,reply_reward,quote_reward,boost_cap&id=eq.1")
+.then(function(r){return r&&r[0]}).catch(function(){return null}),
+rest("mnx_pass_posts?select=id,post_url,label,created_at&order=created_at.desc")
+.catch(function(){return[]})]))
+.then(function(r){
+if(r[0])cfg=r[0];
+posts=Array.isArray(r[1])?r[1]:[];
+renderRules();
+return DEMO?null:(hasPass()?null:catalogue())})
+.then(function(){
+if(flying())reveal();
+render();tick();
+if(!DEMO)return refresh()})
+.then(function(){if(DEMO&&flying())showStatus({status:"pending"})});
+setInterval(tick,3e4);
+wire()}
+
+var ROCKET="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 34\" shape-rendering=\"crispEdges\"><rect class=\"fin\" x=\"1\" y=\"24\" width=\"5\" height=\"2\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"2\" y=\"23\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"3\" y=\"22\" width=\"3\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"3\" y=\"30\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"4\" y=\"21\" width=\"2\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"4\" y=\"29\" width=\"2\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"5\" y=\"20\" width=\"1\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"5\" y=\"28\" width=\"2\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"hi\" x=\"6\" y=\"5\" width=\"1\" height=\"22\" fill=\"#FFFFFF\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"4\" fill=\"#E8EEFF\"/><rect x=\"7\" y=\"27\" width=\"10\" height=\"1\" fill=\"#8FA8C8\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"3\" fill=\"#E8EEFF\"/><rect x=\"7\" y=\"12\" width=\"10\" height=\"15\" fill=\"#E8EEFF\"/><rect class=\"hi\" x=\"7\" y=\"4\" width=\"10\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"fl\" x=\"8\" y=\"28\" width=\"8\" height=\"1\" fill=\"#A6FF3D\"/><rect class=\"hi\" x=\"8\" y=\"3\" width=\"8\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"ck2\" x=\"9\" y=\"9\" width=\"1\" height=\"2\" fill=\"#7FB6FF\"/><rect class=\"ck2\" x=\"9\" y=\"8\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"ck2\" x=\"9\" y=\"11\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"fl\" x=\"9\" y=\"29\" width=\"6\" height=\"1\" fill=\"#A6FF3D\"/><rect class=\"fl\" x=\"9\" y=\"30\" width=\"6\" height=\"1\" fill=\"#FFC93C\"/><rect class=\"hi\" x=\"9\" y=\"2\" width=\"6\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"ck\" x=\"10\" y=\"9\" width=\"4\" height=\"2\" fill=\"#2D7BFF\"/><rect class=\"fl\" x=\"10\" y=\"32\" width=\"4\" height=\"1\" fill=\"#FF6A3D\"/><rect class=\"fl\" x=\"10\" y=\"31\" width=\"4\" height=\"1\" fill=\"#FFC93C\"/><rect class=\"hi\" x=\"10\" y=\"1\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"fl\" x=\"11\" y=\"33\" width=\"2\" height=\"1\" fill=\"#FF6A3D\"/><rect class=\"hi\" x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"ck2\" x=\"14\" y=\"9\" width=\"1\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"15\" y=\"8\" width=\"2\" height=\"4\" fill=\"#E8EEFF\"/><rect class=\"sh\" x=\"17\" y=\"5\" width=\"1\" height=\"22\" fill=\"#B9C9EC\"/><rect class=\"fin\" x=\"17\" y=\"28\" width=\"2\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"17\" y=\"30\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"18\" y=\"20\" width=\"1\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"18\" y=\"21\" width=\"2\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"18\" y=\"29\" width=\"2\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"18\" y=\"22\" width=\"3\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"18\" y=\"23\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect class=\"fin\" x=\"18\" y=\"24\" width=\"5\" height=\"2\" fill=\"#FF8A4C\"/></svg>",MOON="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"9\" width=\"3\" height=\"3\" fill=\"#E9E6DA\"/><rect x=\"0\" y=\"8\" width=\"9\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"0\" y=\"7\" width=\"13\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"0\" y=\"12\" width=\"13\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"1\" y=\"5\" width=\"4\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"1\" y=\"14\" width=\"5\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"1\" y=\"6\" width=\"12\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"1\" y=\"13\" width=\"14\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"2\" y=\"4\" width=\"3\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"2\" y=\"15\" width=\"4\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"3\" y=\"9\" width=\"3\" height=\"3\" fill=\"#A8A594\"/><rect x=\"3\" y=\"3\" width=\"9\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"3\" y=\"16\" width=\"13\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"4\" y=\"2\" width=\"8\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"4\" y=\"17\" width=\"12\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"5\" y=\"4\" width=\"2\" height=\"2\" fill=\"#A8A594\"/><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"5\" y=\"18\" width=\"10\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"6\" y=\"14\" width=\"3\" height=\"2\" fill=\"#A8A594\"/><rect x=\"6\" y=\"9\" width=\"3\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"6\" y=\"11\" width=\"7\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"6\" y=\"10\" width=\"8\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"7\" y=\"0\" width=\"4\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"7\" y=\"4\" width=\"5\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"7\" y=\"5\" width=\"6\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"7\" y=\"19\" width=\"6\" height=\"1\" fill=\"#E9E6DA\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"2\" fill=\"#A8A594\"/><rect x=\"9\" y=\"14\" width=\"7\" height=\"2\" fill=\"#E9E6DA\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"11\" y=\"8\" width=\"3\" height=\"2\" fill=\"#E9E6DA\"/><rect x=\"11\" y=\"1\" width=\"4\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"12\" y=\"3\" width=\"3\" height=\"2\" fill=\"#A8A594\"/><rect x=\"12\" y=\"2\" width=\"4\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"13\" y=\"11\" width=\"2\" height=\"2\" fill=\"#A8A594\"/><rect x=\"13\" y=\"7\" width=\"2\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"13\" y=\"5\" width=\"6\" height=\"2\" fill=\"#C9C6B8\"/><rect x=\"14\" y=\"8\" width=\"1\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"14\" y=\"9\" width=\"6\" height=\"2\" fill=\"#C9C6B8\"/><rect x=\"15\" y=\"7\" width=\"2\" height=\"2\" fill=\"#A8A594\"/><rect x=\"15\" y=\"3\" width=\"2\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"15\" y=\"4\" width=\"3\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"15\" y=\"13\" width=\"4\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"15\" y=\"11\" width=\"5\" height=\"2\" fill=\"#C9C6B8\"/><rect x=\"16\" y=\"16\" width=\"1\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"16\" y=\"14\" width=\"3\" height=\"1\" fill=\"#C9C6B8\"/><rect x=\"17\" y=\"7\" width=\"3\" height=\"2\" fill=\"#C9C6B8\"/></svg>",MARS="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"9\" width=\"3\" height=\"3\" fill=\"#FF8A4C\"/><rect x=\"0\" y=\"8\" width=\"9\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"0\" y=\"7\" width=\"13\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"0\" y=\"12\" width=\"13\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"1\" y=\"5\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"1\" y=\"14\" width=\"5\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"1\" y=\"6\" width=\"12\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"1\" y=\"13\" width=\"14\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"2\" y=\"4\" width=\"3\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"2\" y=\"15\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"3\" y=\"9\" width=\"3\" height=\"3\" fill=\"#D96A33\"/><rect x=\"3\" y=\"3\" width=\"9\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"3\" y=\"16\" width=\"13\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"4\" y=\"2\" width=\"8\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"4\" y=\"17\" width=\"12\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"5\" y=\"4\" width=\"2\" height=\"2\" fill=\"#D96A33\"/><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"5\" y=\"18\" width=\"10\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"6\" y=\"14\" width=\"3\" height=\"2\" fill=\"#D96A33\"/><rect x=\"6\" y=\"9\" width=\"3\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"6\" y=\"11\" width=\"7\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"6\" y=\"10\" width=\"8\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"7\" y=\"0\" width=\"4\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"7\" y=\"4\" width=\"5\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"7\" y=\"5\" width=\"6\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"7\" y=\"19\" width=\"6\" height=\"1\" fill=\"#FF8A4C\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"2\" fill=\"#D96A33\"/><rect x=\"9\" y=\"14\" width=\"7\" height=\"2\" fill=\"#FF8A4C\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"11\" y=\"8\" width=\"3\" height=\"2\" fill=\"#FF8A4C\"/><rect x=\"11\" y=\"1\" width=\"4\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"12\" y=\"3\" width=\"3\" height=\"2\" fill=\"#D96A33\"/><rect x=\"12\" y=\"2\" width=\"4\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"13\" y=\"11\" width=\"2\" height=\"2\" fill=\"#D96A33\"/><rect x=\"13\" y=\"7\" width=\"2\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"13\" y=\"5\" width=\"6\" height=\"2\" fill=\"#FFB07A\"/><rect x=\"14\" y=\"8\" width=\"1\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"14\" y=\"9\" width=\"6\" height=\"2\" fill=\"#FFB07A\"/><rect x=\"15\" y=\"7\" width=\"2\" height=\"2\" fill=\"#D96A33\"/><rect x=\"15\" y=\"3\" width=\"2\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"15\" y=\"4\" width=\"3\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"15\" y=\"13\" width=\"4\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"15\" y=\"11\" width=\"5\" height=\"2\" fill=\"#FFB07A\"/><rect x=\"16\" y=\"16\" width=\"1\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"16\" y=\"14\" width=\"3\" height=\"1\" fill=\"#FFB07A\"/><rect x=\"17\" y=\"7\" width=\"3\" height=\"2\" fill=\"#FFB07A\"/></svg>",EARTH="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"7\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"0\" y=\"11\" width=\"5\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"0\" y=\"9\" width=\"8\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"0\" y=\"8\" width=\"13\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"1\" y=\"5\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"1\" y=\"13\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"1\" y=\"14\" width=\"8\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"15\" width=\"7\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"4\" width=\"9\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"3\" width=\"9\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"16\" width=\"13\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"4\" y=\"5\" width=\"4\" height=\"3\" fill=\"#A6FF3D\"/><rect x=\"4\" y=\"2\" width=\"8\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"4\" y=\"17\" width=\"12\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"5\" y=\"11\" width=\"3\" height=\"3\" fill=\"#A6FF3D\"/><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"5\" y=\"18\" width=\"10\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"7\" y=\"0\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"7\" y=\"19\" width=\"6\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"9\" width=\"2\" height=\"2\" fill=\"#A6FF3D\"/><rect x=\"8\" y=\"5\" width=\"3\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"6\" width=\"5\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"11\" width=\"5\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"12\" width=\"7\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"9\" y=\"14\" width=\"4\" height=\"2\" fill=\"#A6FF3D\"/><rect x=\"10\" y=\"9\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"11\" y=\"4\" width=\"3\" height=\"2\" fill=\"#A6FF3D\"/><rect x=\"11\" y=\"1\" width=\"4\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"12\" y=\"2\" width=\"4\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"12\" y=\"3\" width=\"5\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"13\" y=\"14\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"13\" y=\"8\" width=\"4\" height=\"4\" fill=\"#A6FF3D\"/><rect x=\"13\" y=\"6\" width=\"6\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"13\" y=\"7\" width=\"7\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"14\" y=\"5\" width=\"5\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"15\" y=\"13\" width=\"4\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"15\" y=\"12\" width=\"5\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"16\" y=\"16\" width=\"1\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"16\" y=\"14\" width=\"3\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"17\" y=\"8\" width=\"3\" height=\"4\" fill=\"#5B9BFF\"/></svg>",COIN="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 16 16\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"5\" width=\"2\" height=\"6\" fill=\"#1E4FCC\"/><rect x=\"1\" y=\"3\" width=\"2\" height=\"2\" fill=\"#1E4FCC\"/><rect x=\"1\" y=\"11\" width=\"2\" height=\"2\" fill=\"#1E4FCC\"/><rect x=\"2\" y=\"5\" width=\"1\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"2\" y=\"2\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"2\" y=\"13\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"2\" y=\"10\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"6\" width=\"3\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"9\" width=\"3\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"7\" width=\"4\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"11\" width=\"1\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"3\" y=\"5\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"3\" width=\"2\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"3\" y=\"1\" width=\"10\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"3\" y=\"14\" width=\"10\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"3\" y=\"12\" width=\"10\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"4\" y=\"4\" width=\"1\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"4\" y=\"2\" width=\"1\" height=\"1\" fill=\"#5B9BFF\"/><rect x=\"4\" y=\"11\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"4\" y=\"10\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"4\" y=\"13\" width=\"8\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"5\" y=\"4\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"5\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"0\" width=\"6\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"5\" y=\"15\" width=\"6\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"5\" y=\"2\" width=\"7\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"5\" y=\"6\" width=\"7\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"9\" width=\"7\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"3\" width=\"8\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"6\" y=\"11\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"6\" y=\"7\" width=\"5\" height=\"2\" fill=\"#FFFFFF\"/><rect x=\"7\" y=\"10\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"7\" y=\"4\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"5\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"9\" y=\"10\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"10\" y=\"11\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"10\" y=\"5\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"11\" y=\"4\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"11\" y=\"7\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"12\" y=\"11\" width=\"1\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"12\" y=\"2\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"12\" y=\"13\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"12\" y=\"6\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"12\" y=\"9\" width=\"2\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"13\" y=\"5\" width=\"1\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"13\" y=\"3\" width=\"2\" height=\"2\" fill=\"#1E4FCC\"/><rect x=\"13\" y=\"11\" width=\"2\" height=\"2\" fill=\"#1E4FCC\"/><rect x=\"14\" y=\"5\" width=\"2\" height=\"6\" fill=\"#1E4FCC\"/></svg>";
+
+if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",boot);else boot();
+})();
+
+</script>
+</body>
+</html>
