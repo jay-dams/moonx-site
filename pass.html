@@ -663,7 +663,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
   <span class="dash"></span>
   <span class="bd dull" id="jX"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="0" y="9" width="3" height="3" fill="#FF3B6B"/><rect x="0" y="8" width="9" height="1" fill="#FF3B6B"/><rect x="0" y="7" width="13" height="1" fill="#FF3B6B"/><rect x="0" y="12" width="13" height="1" fill="#FF3B6B"/><rect x="1" y="5" width="4" height="1" fill="#FF3B6B"/><rect x="1" y="14" width="5" height="1" fill="#FF3B6B"/><rect x="1" y="6" width="12" height="1" fill="#FF3B6B"/><rect x="1" y="13" width="14" height="1" fill="#FF3B6B"/><rect x="2" y="4" width="3" height="1" fill="#FF3B6B"/><rect x="2" y="15" width="4" height="1" fill="#FF3B6B"/><rect x="3" y="9" width="3" height="3" fill="#C22B51"/><rect x="3" y="3" width="9" height="1" fill="#FF3B6B"/><rect x="3" y="16" width="13" height="1" fill="#FF3B6B"/><rect x="4" y="2" width="8" height="1" fill="#FF3B6B"/><rect x="4" y="17" width="12" height="1" fill="#FF3B6B"/><rect x="5" y="4" width="2" height="2" fill="#C22B51"/><rect x="5" y="1" width="6" height="1" fill="#FF3B6B"/><rect x="5" y="18" width="10" height="1" fill="#FF3B6B"/><rect x="6" y="14" width="3" height="2" fill="#C22B51"/><rect x="6" y="9" width="3" height="1" fill="#FF3B6B"/><rect x="6" y="11" width="7" height="1" fill="#FF3B6B"/><rect x="6" y="10" width="8" height="1" fill="#FF3B6B"/><rect x="7" y="0" width="4" height="1" fill="#FF3B6B"/><rect x="7" y="4" width="5" height="1" fill="#FF3B6B"/><rect x="7" y="5" width="6" height="1" fill="#FF3B6B"/><rect x="7" y="19" width="6" height="1" fill="#FF3B6B"/><rect x="9" y="8" width="2" height="2" fill="#C22B51"/><rect x="9" y="14" width="7" height="2" fill="#FF3B6B"/><rect x="11" y="0" width="2" height="1" fill="#FF7B8F"/><rect x="11" y="8" width="3" height="2" fill="#FF3B6B"/><rect x="11" y="1" width="4" height="1" fill="#FF7B8F"/><rect x="12" y="3" width="3" height="2" fill="#C22B51"/><rect x="12" y="2" width="4" height="1" fill="#FF7B8F"/><rect x="13" y="11" width="2" height="2" fill="#C22B51"/><rect x="13" y="7" width="2" height="1" fill="#FF7B8F"/><rect x="13" y="5" width="6" height="2" fill="#FF7B8F"/><rect x="14" y="8" width="1" height="1" fill="#FF7B8F"/><rect x="14" y="9" width="6" height="2" fill="#FF7B8F"/><rect x="15" y="7" width="2" height="2" fill="#C22B51"/><rect x="15" y="3" width="2" height="1" fill="#FF7B8F"/><rect x="15" y="4" width="3" height="1" fill="#FF7B8F"/><rect x="15" y="13" width="4" height="1" fill="#FF7B8F"/><rect x="15" y="11" width="5" height="2" fill="#FF7B8F"/><rect x="16" y="16" width="1" height="1" fill="#FF7B8F"/><rect x="16" y="15" width="2" height="1" fill="#FF7B8F"/><rect x="16" y="14" width="3" height="1" fill="#FF7B8F"/><rect x="17" y="7" width="3" height="2" fill="#FF7B8F"/></svg></span>
  </div>
- <p class="lead" style="margin-top:14px">Every like, repost, reply and quote on our posts is worth <b>+<span id="nAct">1,000</span> $MNX</b>, same as a shot. Up to +<span id="nBo2">10,000</span> in all.</p>
+ <p class="lead" style="margin-top:14px">Every like, repost, reply and quote on our posts boosts your pass, from <b>+<span id="nAct">50</span></b> for a like to <b>+<span id="nQuo">200</span></b> for a quote. Up to +<span id="nBo2">10,000</span> in all. A real shot always pays the most: <b>+1,000 $MNX</b>.</p>
  <div id="posts"></div>
  <p class="tick" id="noPosts" hidden>No fuel drops yet. Follow @moonxfi, the next one lands soon.</p>
 </section>
@@ -735,9 +735,9 @@ var RM=matchMedia("(prefers-reduced-motion: reduce)").matches;
 
 var FALL={post_url:"https://x.com/moonxfi",x_handle:"moonxfi",reward:10000,
 opens_at:"2026-12-09T12:30:00+00:00",ends_at:"2026-12-15T23:59:59+00:00",
-launch_at:"2026-12-16T07:30:00+00:00",paid_at:"2027-01-13T12:00:00+00:00",
-like_reward:1000,repost_reward:1000,
-reply_reward:1000,quote_reward:1000,boost_cap:10000};
+launch_at:"2026-12-16T07:30:00+00:00",paid_at:"2027-01-15T12:00:00+00:00",
+like_reward:50,repost_reward:100,
+reply_reward:100,quote_reward:200,boost_cap:10000};
 
 var ALT=["Liftoff","Orbit","Moon","Mars"];
 var QT="The most fun way to trade Polymarket 🚀\n\nWho's coming with me? @";
@@ -832,7 +832,7 @@ if(!questSum())return;
 setNum("nCore",coreSum());setNum("nCore2",coreSum());
 setNum("nBonus",bonusSum());
 setNum("nBo",+cfg.boost_cap||0);setNum("nBo2",+cfg.boost_cap||0);
-setNum("nAct",+cfg.like_reward||0);
+setNum("nAct",+cfg.like_reward||0);setNum("nQuo",+cfg.quote_reward||0);
 setNum("nMax",maxAll());setNum("nMax2",maxAll())}
 function climbCap(){var t=+cfg.boost_cap||1e5;
 quests.forEach(function(q){if(!q.core)t+=+q.reward||0});return t}
@@ -1362,19 +1362,20 @@ if(k==="full"){mark(5);started=true}
 if(k==="card"||k==="climb"||k==="moon"){mark(5,"approved");
 b.h="degen_marie";b.code="428173";b.lift=1;started=true}
 if(k==="climb"){
-boosts=[{post_id:"d1",action:"repost",status:"pending",reward:1000},
-{post_id:"d2",action:"like",status:"approved",reward:1000},
-{post_id:"d2",action:"repost",status:"pending",reward:1000},
-{post_id:"d3",action:"like",status:"approved",reward:1000},
-{post_id:"d3",action:"repost",status:"approved",reward:1000},
-{post_id:"d3",action:"quote",status:"approved",reward:1000},
-{post_id:"d3",action:"reply",status:"pending",reward:1000}]}
+boosts=[{post_id:"d1",action:"repost",status:"pending",reward:100},
+{post_id:"d2",action:"like",status:"approved",reward:50},
+{post_id:"d2",action:"repost",status:"pending",reward:100},
+{post_id:"d3",action:"like",status:"approved",reward:50},
+{post_id:"d3",action:"repost",status:"approved",reward:100},
+{post_id:"d3",action:"quote",status:"approved",reward:200},
+{post_id:"d3",action:"reply",status:"pending",reward:100}]}
 if(k==="moon"){boosts=[];
 ["d1","d2","d3"].forEach(function(p){
-boosts.push({post_id:p,action:"like",status:"approved",reward:1000});
-boosts.push({post_id:p,action:"repost",status:"approved",reward:1000});
-boosts.push({post_id:p,action:"reply",status:"approved",reward:1000});
-boosts.push({post_id:p,action:"quote",status:"approved",reward:1000})});}
+boosts.push({post_id:p,action:"like",status:"approved",reward:50});
+boosts.push({post_id:p,action:"repost",status:"approved",reward:100});
+boosts.push({post_id:p,action:"reply",status:"approved",reward:100});
+boosts.push({post_id:p,action:"quote",status:"approved",reward:200})});
+quests[5].status="approved";}
 return b}
 
 function cfgLoad(){

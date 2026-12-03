@@ -1084,7 +1084,7 @@ Every friend who opens their account through your invite link pushes your multip
 
 ## When you get it
 
-$MNX builds up on your account as you go, and you can see where every token came from in the app. It lands in your wallet on **13 January 2027**, thirty days after the token launch. Before that date it is shown as pending.
+$MNX builds up on your account as you go, and you can see where every token came from in the app. It lands in your wallet on **15 January 2027**, thirty days after the token launch. Before that date it is shown as pending.
 
 ## The rules that keep it fair
 
