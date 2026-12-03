@@ -99,6 +99,17 @@ export default {
       return Response.redirect(url.toString(), 301);
     }
 
+    /* Play a ete debranche. Les vieux liens, les partages et les pubs
+       encore en vol atterrissent sur l'accueil plutot que sur un mur.
+       On garde la chaine de parametres: une visite venue d'une pub reste
+       attribuee a sa campagne. Redirection temporaire et non permanente,
+       pour que le jeu puisse revenir en retirant simplement ce bloc. */
+    if (url.pathname === "/play" || url.pathname === "/play.html") {
+      const vers = new URL("https://moonx.fi/");
+      vers.search = url.search;
+      return Response.redirect(vers.toString(), 302);
+    }
+
     /* Le visage d'un combattant ou d'un joueur de tennis. On garde la
        reponse une semaine, y compris l'absence de photo: sans ca chaque
        affichage d'une liste de tennis relancerait deux recherches par
