@@ -1032,7 +1032,7 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 URL: https://moonx.fi/learn/earn-with-moonx
 Updated: 2026-12-03
 
-Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and it multiplies: x2 with 1 friend, x3 with 3, x5 with 5. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX).
+Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 multiplies: x2 with 1 friend, x3 with 3, x5 with 5, up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX).
 
 ## What $MNX is
 
@@ -1071,15 +1071,16 @@ The two stack. Place a shot and a friend takes it from your post: you get 1,000 
 | A friend you invited shoots | 200 $MNX |
 | You shoot, then a friend takes it from your post | 1,200 $MNX |
 
-## Friends multiply it: up to x5
+## Friends multiply the 200: up to x5
 
-Every friend who opens their account through your invite link pushes your multiplier up. Your $MNX counts **x2** with 1 friend invited, **x3** with 3, and **x5** with 5.
+Every friend who opens their account through your invite link pushes your multiplier up. It applies to the 200 $MNX you earn on other people's shots: **x2** with 1 friend invited, **x3** with 3, and **x5** with 5. Your own 1,000 per shot stays the same.
 
-| Friends invited | Your $MNX |
+| Friends invited | Each shot you cause |
 |---|---|
-| 1 | x2 |
-| 3 | x3 |
-| 5 | x5 |
+| 0 | 200 $MNX |
+| 1 | 400 $MNX (x2) |
+| 3 | 600 $MNX (x3) |
+| 5 | 1,000 $MNX (x5) |
 
 ## When you get it
 
@@ -1093,7 +1094,7 @@ Fake accounts, inviting yourself, shooting from your own posts through another a
 
 ### How much $MNX do I get for a shot?
 
-1,000 $MNX for every shot you place, win or lose, at any size, on either side. There is no cap, and the friends you invite multiply it, up to x5.
+1,000 $MNX for every shot you place, win or lose, at any size, on either side. There is no cap. Your own shots are not multiplied: the friends you invite multiply the 200 you earn on other people's shots.
 
 ### What do I get when a friend joins MOONX?
 
@@ -2060,7 +2061,7 @@ Fees to get in: **$2.10**.
 
 ## What the fee pays for
 
-MOONX pays every network fee for you, and every shot you place pays you 1,000 $MNX, win or lose, plus 200 $MNX each time someone shoots because of you. The friends you invite multiply it, up to x5. Nobody pays more because they were invited. Details in [earn with MOONX](/learn/earn-with-moonx).
+MOONX pays every network fee for you, and every shot you place pays you 1,000 $MNX, win or lose, plus 200 $MNX each time someone shoots because of you. The friends you invite multiply that 200, up to x5. Nobody pays more because they were invited. Details in [earn with MOONX](/learn/earn-with-moonx).
 
 For every Polymarket rate and the fee at each price, read [Polymarket fees](/learn/polymarket-fees).
 
