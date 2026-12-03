@@ -6,11 +6,10 @@
 <title>Launch Pass · MOONX</title>
 <meta name="description" content="Fuel your rocket. 10,000 MNX before launch, free. Place 5 shots and add 90,000 more.">
 <link rel="canonical" href="https://moonx.fi/pass">
-<link rel="canonical" href="https://moonx.fi/pass">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://moonx.fi/pass">
 <meta property="og:title" content="Fuel your rocket · MOONX Launch Pass">
-<meta property="og:description" content="10,000 MNX free before launch. 5 shots on MOONX add 90,000. Climb to 200,000.">
+<meta property="og:description" content="10,000 MNX free before launch. 5 shots on MOONX add 90,000. Our posts on X top you up.">
 <meta property="og:image" content="https://moonx.fi/og-image.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="favicon-x.ico" sizes="32x32">
@@ -73,7 +72,15 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 #bar .wm{font:400 20px/1 var(--f-brand);letter-spacing:.06em;color:var(--ink);text-decoration:none}
 #bar .wm i{font-style:normal;color:var(--blue2)}
 #bar .rt{margin-left:auto;display:flex;align-items:center;gap:13px}
-#bar .url{font:600 11.5px/1 var(--f-mono);color:var(--dim)}
+.nbtn{display:inline-flex;align-items:center;justify-content:center;border-radius:999px;
+ font:800 13.5px/1 var(--f-body);letter-spacing:-.01em;text-decoration:none;white-space:nowrap;
+ padding:10px 16px;color:#fff;background:var(--blue);border:1px solid var(--blue);
+ transition:background .2s,border-color .2s,color .2s}
+.nbtn:hover{background:var(--blue2);border-color:var(--blue2)}
+.nbtn.ghost{background:transparent;color:var(--ink);border-color:var(--line2)}
+.nbtn.ghost:hover{background:var(--bg2);border-color:var(--slate)}
+@media (max-width:600px){.nbtn{font-size:12px;padding:9px 12px}#bar .rt{gap:8px}}
+@media (max-width:400px){.nbtn.ghost{display:none}}
 #snd{width:34px;height:34px;min-height:0;padding:0;border-radius:9px;border:1px solid var(--line);
  display:grid;place-items:center;color:var(--dim)}
 #snd[aria-pressed="true"]{color:var(--lime);border-color:var(--limeL)}
@@ -357,9 +364,26 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 .notice li::before{content:"";position:absolute;left:2px;top:8px;width:5px;height:5px;
  background:var(--line2);border-radius:1px}
 
-.foot{margin-top:24px;text-align:center;font-size:12px;color:var(--dim)}
-.foot a{color:var(--mut);text-decoration:none;margin:0 7px}
-.foot a:hover{color:var(--sky)}
+footer.site{margin:56px calc(var(--pad)*-1) 0;padding:52px var(--pad) 0;
+ border-top:1px solid var(--line);overflow:hidden}
+footer.site .tg{font-weight:800;font-size:clamp(22px,4.5vw,32px);letter-spacing:-.03em;
+ color:var(--mut);margin:0}
+footer.site .cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(142px,1fr));
+ gap:30px;margin-top:40px}
+footer.site .cols b{display:block;font:700 11px/1 var(--f-mono);letter-spacing:.16em;
+ color:var(--dim);margin-bottom:13px}
+footer.site .cols a{display:block;font-size:15px;margin:10px 0;color:var(--ink);
+ text-decoration:none;transition:color .2s}
+footer.site .cols a:hover{color:var(--sky)}
+footer.site small{display:block;margin-top:44px;color:var(--dim);font:400 12px/1.6 var(--f-mono)}
+footer.site small.listed{margin-top:6px}
+footer.site small a{color:var(--mut);text-decoration:underline;
+ text-decoration-color:rgba(143,168,200,.3);text-underline-offset:3px}
+footer.site small a:hover{color:var(--ink)}
+footer.site .giant{display:block;margin-top:46px;font:400 clamp(44px,15.4vw,196px)/.82 var(--f-brand);
+ letter-spacing:.02em;color:#0D1424;text-align:center;white-space:nowrap}
+@media (pointer:coarse){footer.site .cols a{padding-block:9px}
+ footer.site small.listed a{display:inline-block;padding-block:10px}}
 #demoChip{position:fixed;left:10px;bottom:10px;z-index:60;padding:5px 10px;border-radius:999px;
  background:var(--mars);color:#2b1205;font:800 10px/1.6 var(--f-mono);letter-spacing:.1em}
 
@@ -447,10 +471,11 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 <div id="bar">
  <a class="wm" href="/">MOON<i>X</i></a>
  <span class="rt">
-  <span class="url">moonx.fi/pass</span>
   <button id="snd" type="button" aria-pressed="false" aria-label="Sound">
    <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
   </button>
+  <a class="nbtn ghost" href="https://lfg.moonx.fi">Log in</a>
+  <a class="nbtn" href="https://lfg.moonx.fi/users/sign_up">Create account</a>
  </span>
 </div>
 
@@ -474,7 +499,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
  <div id="heroTxt">
   <p class="kick">LAUNCH PASS · LIMITED</p>
   <h1 style="margin-top:12px">Fuel your rocket.<br>Get <i>10,000 MNX</i><br>before launch.</h1>
-  <p class="lead">Launch Passes are limited. Open yours, run the quests, fuel up. <b>No deposit, no shot.</b> Then place 5 shots on MOONX for <b>+90,000 MNX</b>, and every like, repost, reply and quote on our posts takes you higher, up to 200,000 MNX.</p>
+  <p class="lead">Launch Passes are limited. Open yours, run the five quests, fuel up. <b>No deposit, no shot.</b> The big one comes after: place 5 shots on MOONX and add <b>+<span id="nBonus">90,000</span> MNX</b>. Our posts on X top you up by <span id="nBo">10,000</span>, for <b><span id="nMax">110,000</span> MNX</b> in all.</p>
  </div>
 
  <div class="stage">
@@ -510,7 +535,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
   <article class="wc">
    <span class="wi rk" aria-hidden="true"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#2D7BFF"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#2D7BFF"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#2D7BFF"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#2D7BFF"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#92E531"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#92E531"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF3B6B"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF3B6B"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#A8CBF2"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#2D7BFF"/></svg></span>
    <h3>What this pass is</h3>
-   <p>Your free seat. Run the quests, fuel your rocket, and carry up to 200,000 MNX into launch day. No deposit, no card, no shot.</p>
+   <p>Your free seat. Run the quests, fuel your rocket, and carry up to <span id="nMax2">110,000</span> MNX into launch day. No deposit, no card, no shot.</p>
   </article>
  </div>
  <p class="wfoot"><a class="btn" href="/" target="_blank" rel="noopener">See how MOONX works</a></p>
@@ -607,7 +632,7 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
   <span class="dash"></span>
   <span class="bd dull" id="jX"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="0" y="9" width="3" height="3" fill="#FF3B6B"/><rect x="0" y="8" width="9" height="1" fill="#FF3B6B"/><rect x="0" y="7" width="13" height="1" fill="#FF3B6B"/><rect x="0" y="12" width="13" height="1" fill="#FF3B6B"/><rect x="1" y="5" width="4" height="1" fill="#FF3B6B"/><rect x="1" y="14" width="5" height="1" fill="#FF3B6B"/><rect x="1" y="6" width="12" height="1" fill="#FF3B6B"/><rect x="1" y="13" width="14" height="1" fill="#FF3B6B"/><rect x="2" y="4" width="3" height="1" fill="#FF3B6B"/><rect x="2" y="15" width="4" height="1" fill="#FF3B6B"/><rect x="3" y="9" width="3" height="3" fill="#C22B51"/><rect x="3" y="3" width="9" height="1" fill="#FF3B6B"/><rect x="3" y="16" width="13" height="1" fill="#FF3B6B"/><rect x="4" y="2" width="8" height="1" fill="#FF3B6B"/><rect x="4" y="17" width="12" height="1" fill="#FF3B6B"/><rect x="5" y="4" width="2" height="2" fill="#C22B51"/><rect x="5" y="1" width="6" height="1" fill="#FF3B6B"/><rect x="5" y="18" width="10" height="1" fill="#FF3B6B"/><rect x="6" y="14" width="3" height="2" fill="#C22B51"/><rect x="6" y="9" width="3" height="1" fill="#FF3B6B"/><rect x="6" y="11" width="7" height="1" fill="#FF3B6B"/><rect x="6" y="10" width="8" height="1" fill="#FF3B6B"/><rect x="7" y="0" width="4" height="1" fill="#FF3B6B"/><rect x="7" y="4" width="5" height="1" fill="#FF3B6B"/><rect x="7" y="5" width="6" height="1" fill="#FF3B6B"/><rect x="7" y="19" width="6" height="1" fill="#FF3B6B"/><rect x="9" y="8" width="2" height="2" fill="#C22B51"/><rect x="9" y="14" width="7" height="2" fill="#FF3B6B"/><rect x="11" y="0" width="2" height="1" fill="#FF7B8F"/><rect x="11" y="8" width="3" height="2" fill="#FF3B6B"/><rect x="11" y="1" width="4" height="1" fill="#FF7B8F"/><rect x="12" y="3" width="3" height="2" fill="#C22B51"/><rect x="12" y="2" width="4" height="1" fill="#FF7B8F"/><rect x="13" y="11" width="2" height="2" fill="#C22B51"/><rect x="13" y="7" width="2" height="1" fill="#FF7B8F"/><rect x="13" y="5" width="6" height="2" fill="#FF7B8F"/><rect x="14" y="8" width="1" height="1" fill="#FF7B8F"/><rect x="14" y="9" width="6" height="2" fill="#FF7B8F"/><rect x="15" y="7" width="2" height="2" fill="#C22B51"/><rect x="15" y="3" width="2" height="1" fill="#FF7B8F"/><rect x="15" y="4" width="3" height="1" fill="#FF7B8F"/><rect x="15" y="13" width="4" height="1" fill="#FF7B8F"/><rect x="15" y="11" width="5" height="2" fill="#FF7B8F"/><rect x="16" y="16" width="1" height="1" fill="#FF7B8F"/><rect x="16" y="15" width="2" height="1" fill="#FF7B8F"/><rect x="16" y="14" width="3" height="1" fill="#FF7B8F"/><rect x="17" y="7" width="3" height="2" fill="#FF7B8F"/></svg></span>
  </div>
- <p class="lead" style="margin-top:14px">Every like, repost, reply and quote on our posts boosts your pass. Up to +100,000.</p>
+ <p class="lead" style="margin-top:14px">Every like, repost, reply and quote on our posts is worth <b>+<span id="nAct">1,000</span> MNX</b>, same as a shot. Up to +<span id="nBo2">10,000</span> in all.</p>
  <div id="posts"></div>
  <p class="tick" id="noPosts" hidden>No fuel drops yet. Follow @moonxfi, the next one lands soon.</p>
 </section>
@@ -632,9 +657,18 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
  <ul id="rules"></ul>
 </section>
 
-<p class="foot">
- <a href="/">moonx.fi</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a><a href="/faq">FAQ</a>
-</p>
+<footer class="site">
+ <p class="tg">The moonshot of a lifetime is one tap away.</p>
+ <nav class="cols" aria-label="Footer">
+  <div><b>ABOUT</b><a href="/pass">Launch Pass</a><a href="/#journey">Radio</a><a href="/#faq">FAQ</a><a href="/learn/what-is-moonx">What is MOONX</a></div>
+  <div><b>LEARN</b><a href="/learn/">All guides</a><a href="/learn/#answers">Quick answers</a><a href="/learn/how-polymarket-works">Polymarket 101</a></div>
+  <div><b>SOCIAL</b><a href="https://x.com/moonxfi" rel="me" target="_blank">X</a><a href="https://www.youtube.com/@moonxfi" rel="me" target="_blank">YouTube</a><a href="https://www.instagram.com/moonx.fi" rel="me" target="_blank">Instagram</a></div>
+  <div><b>LEGAL</b><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
+ </nav>
+ <small>&copy; 2026 MOONX &middot; Your money stays in your wallet &middot; Trades run on Polymarket &middot; Trading involves risk.</small>
+ <small class="listed">Listed on the <a href="https://polymart.app" target="_blank" rel="noopener">Polymarket Tools Directory</a></small>
+ <span class="giant" aria-hidden="true">MOONX</span>
+</footer>
 
 </div>
 
@@ -703,16 +737,16 @@ er.code=r.status;throw er}
 return j})})}
 function rpc(n,b){return rest("rpc/"+n,{method:"POST",body:JSON.stringify(b)})}
 
-function paris(iso,o){try{return new Intl.DateTimeFormat("en-GB",
-Object.assign({timeZone:"Europe/Paris"},o)).format(new Date(iso))}catch(e){return""}}
-function dayName(i){return paris(i,{weekday:"long"})}
-function dayShort(i){try{return new Intl.DateTimeFormat("en-US",{timeZone:"Europe/Paris",
+function utc(iso,o){try{return new Intl.DateTimeFormat("en-GB",
+Object.assign({timeZone:"UTC"},o)).format(new Date(iso))}catch(e){return""}}
+function dayName(i){return utc(i,{weekday:"long"})}
+function dayShort(i){try{return new Intl.DateTimeFormat("en-US",{timeZone:"UTC",
 weekday:"short",month:"short",day:"numeric"}).format(new Date(i)).replace(/,/g,"")}catch(e){return ""}}
-function dayLong(i){return paris(i,{month:"short",day:"numeric"})}
-function dayFull(i){return paris(i,{month:"long",day:"numeric",year:"numeric"})}
-function dayYr(i){return dayLong(i)+" "+paris(i,{year:"numeric"})}
+function dayLong(i){return utc(i,{month:"short",day:"numeric"})}
+function dayFull(i){return utc(i,{month:"long",day:"numeric",year:"numeric"})}
+function dayYr(i){return dayLong(i)+" "+utc(i,{year:"numeric"})}
 function paidAt(){return cfg.paid_at||FALL.paid_at}
-function hhmm(i){return paris(i,{hour:"2-digit",minute:"2-digit",hour12:false})}
+function hhmm(i){return utc(i,{hour:"2-digit",minute:"2-digit",hour12:false})}
 function ago(i){var s=(Date.now()-Date.parse(i))/1000;
 if(s<60)return Math.max(1,Math.round(s))+"s";
 if(s<3600)return Math.round(s/60)+"m";
@@ -757,6 +791,18 @@ if(!q.core&&done(q))t+=+q.reward||0});return t}
 function above(){return boostSum()+extraSum()}
 function value(){var t=0;quests.forEach(function(q){if(done(q))t+=+q.reward||0});
 return t+boostSum()}
+function coreSum(){var t=0;quests.forEach(function(q){if(q.core)t+=+q.reward||0});return t}
+function questSum(){var t=0;quests.forEach(function(q){t+=+q.reward||0});return t}
+function bonusSum(){return questSum()-coreSum()}
+function maxAll(){return questSum()+(+cfg.boost_cap||0)}
+function setNum(id,v){var e=$(id);if(e)e.textContent=num(v)}
+function renderNums(){
+if(!questSum())return;
+setNum("nCore",coreSum());setNum("nCore2",coreSum());
+setNum("nBonus",bonusSum());
+setNum("nBo",+cfg.boost_cap||0);setNum("nBo2",+cfg.boost_cap||0);
+setNum("nAct",+cfg.like_reward||0);
+setNum("nMax",maxAll());setNum("nMax2",maxAll())}
 function climbCap(){var t=+cfg.boost_cap||1e5;
 quests.forEach(function(q){if(!q.core)t+=+q.reward||0});return t}
 function altIx(){if(!flying())return -1;
@@ -894,7 +940,7 @@ function renderRules(){
 var o=cfg.opens_at,e=cfg.ends_at;
 $("rules").innerHTML=[
 "Launch Passes are limited, first come first served.",
-"Passes open "+dayName(o)+" "+dayLong(o)+" at "+hhmm(o)+" and close "+dayName(e)+" "+dayLong(e)+" at "+hhmm(e)+", Paris time.",
+"Passes open "+dayName(o)+" "+dayLong(o)+" at "+hhmm(o)+" UTC and close "+dayName(e)+" "+dayLong(e)+" at "+hhmm(e)+" UTC.",
 "One pass per person, per X account and per MOONX account. Your friend needs a new MOONX account made with your invite link.",
 "Your 6 digit code is shown once. Write it down. Lost it? Send us a message on X.",
 "Your rocket lifts off only at 100%: every core quest sent. Bonus quests are not needed for liftoff, and they pay the most.",
@@ -952,7 +998,7 @@ return'<button class="'+c+'" type="button" data-a="'+x[0]+'" data-pid="'+esc(p.i
 '<button class="btn go" type="button" data-send="'+esc(p.id)+'">Send</button></div>'+
 '<div class="msg" data-m="'+esc(p.id)+'" role="status"></div></div>'}).join("")}
 
-function render(){renderQuests();renderHud();renderAct3()}
+function render(){renderQuests();renderHud();renderAct3();renderNums()}
 function msg(el,t,ok){if(!el)return;el.className="msg on "+(ok?"ok":"ko");el.textContent=t}
 function qmsg(slug,t,ok){msg($("moves").querySelector('[data-m="'+slug+'"]'),t,ok)}
 
@@ -965,7 +1011,7 @@ if(m.indexOf("too many from here")>=0)return"Too many passes opened from this co
 if(m.indexOf("wrong handle or code")>=0)return"Wrong handle or code.";
 if(m.indexOf("too many tries")>=0)return"Too many tries. Wait 15 minutes and try again.";
 if(m.indexOf("sold out")>=0)return"All Launch Passes are gone. Follow @moonxfi for the next drop.";
-if(m.indexOf("not open")>=0)return"Passes open "+dayName(cfg.opens_at)+" "+dayLong(cfg.opens_at)+" at "+hhmm(cfg.opens_at)+" Paris time.";
+if(m.indexOf("not open")>=0)return"Passes open "+dayName(cfg.opens_at)+" "+dayLong(cfg.opens_at)+" at "+hhmm(cfg.opens_at)+" UTC.";
 if(m.indexOf("pass closed")>=0||m.indexOf("post closed")>=0)return"That one is closed now.";
 if(m.indexOf("quest closed")>=0)return"That quest is closed now.";
 if(m.indexOf("already sent")>=0)return"Already sent. We are checking it.";
@@ -975,7 +1021,7 @@ if(m.indexOf("try again")>=0)return"Try again in a moment.";
 return"That did not go through. Try again in a moment."}
 
 function shareBits(){var a=Math.max(0,altIx()),v=num(value());
-if(a===3)return["I made it to Mars 🔴\n\n200,000 MNX fueled before launch. The most fun way to trade Polymarket.\n\nFuel yours 👇","share-mars"];
+if(a===3)return["I made it to Mars 🔴\n\n"+v+" MNX fueled before launch. The most fun way to trade Polymarket.\n\nFuel yours 👇","share-mars"];
 if(a===2)return["My MOONX rocket just landed on the Moon 🌙\n\n"+v+" MNX fueled before launch. The most fun way to trade Polymarket.\n\nFuel yours 👇","share-moon"];
 if(a===1)return["My MOONX rocket is in orbit 🛰\n\n"+v+" MNX fueled before launch. The most fun way to trade Polymarket.\n\nFuel yours 👇","share-orbit"];
 return["My MOONX rocket just lifted off 🚀\n\n"+v+" MNX before launch. The most fun way to trade Polymarket.\n\nFuel yours 👇","share"]}
