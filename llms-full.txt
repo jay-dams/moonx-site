@@ -872,7 +872,7 @@ You can now explore the whole app: the feed, the markets, the prices.
 
 ## 2. Set up your wallet
 
-To trade, you finish your onboarding and get your wallet. MOONX is invite-only for now: if the app asks for an access code, it shows you how to get one for free.
+To trade, you finish your onboarding and get your wallet.
 
 Your wallet is created **on your own device**, and only you can move the money in it. Setup takes about two minutes:
 
@@ -987,7 +987,6 @@ MOONX wallets live on the **Polygon** blockchain, the same network Polymarket ru
 
 - **Main wallet:** your dollars, in USDC. Deposits arrive here and withdrawals leave from here.
 - **Trading wallet:** the money in play on Polymarket, which settles in pUSD. MOONX moves money between the two when you trade.
-- **Savings (optional):** unused cash can earn interest through Aave, a third-party lending protocol, at a variable rate. You can ask for it back at any time. Withdrawals depend on Aave having money available, so they can be delayed, and lending protocols carry their own risks.
 
 MOONX pays the network fees for all of this, so you never need to hold another token.
 
@@ -1024,7 +1023,6 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 
 1. [MOONX Terms of Service, section 5: your wallet and self-custody](/terms)
 2. [MOONX Privacy Policy](/privacy)
-3. [Aave](https://aave.com)
 
 
 ---
