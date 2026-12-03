@@ -369,7 +369,7 @@ Polymarket also runs a Taker Rebate Program that returns part of the fees to act
 
 MOONX charges **1% of the trade value** when you buy and when you sell, and shows the full cost before you confirm. There is **no fee when a market resolves**, no subscription, no account fee and no withdrawal fee. MOONX also pays the network (gas) fees on your transactions, so you never need to hold another token. Card payment partners may charge their own fee when you add money.
 
-Part of MOONX's fee goes back to users: if a friend joins through your link, you earn 25% of MOONX's fee on their trades. More in [earn with MOONX](/learn/earn-with-moonx).
+On MOONX, every shot you place also pays you 1,000 $MNX, the MOONX reward token, and every shot a friend you invited places pays you 200 $MNX. More in [earn with MOONX](/learn/earn-with-moonx).
 
 ## Common questions {faq}
 
@@ -1027,78 +1027,90 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 
 ---
 
-# Earn with MOONX: your crew and trades taken from your posts
+# Earn with MOONX: $MNX on every shot you place
 
 URL: https://moonx.fi/learn/earn-with-moonx
-Updated: 2026-10-27
+Updated: 2026-12-03
 
-Short answer: You earn in two ways on MOONX. Your crew: everyone who joins with your invite link earns you 25% of MOONX's fee on all their trades, for life. Your posts: when someone trades a market from one of your trades, on either side, you earn 25% of MOONX's fee on that trade and their later trades on that market. Both can add up to 50%. It's paid in USDC around the 1st of each month.
+Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and it multiplies: x2 with 1 friend, x3 with 3, x5 with 5. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX).
 
-## Where the money comes from
+## What $MNX is
 
-MOONX earns a fee of 1% of the trade value when someone buys or sells. Part of that fee goes to you. It comes out of MOONX's share, never out of the trader's: your friends pay exactly the same fees as anyone else.
+$MNX is the MOONX reward token. On MOONX you do not buy it and you cannot deposit it: you earn it by using it. It costs you nothing, and it costs the people you bring nothing either.
 
-You earn on **trading**, not on results. You earn the same whether the other person wins or loses.
+You earn on **activity**, not on results. A shot that loses pays exactly the same $MNX as a shot that wins.
 
-## 1. Your crew: 25% for life
+$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it and never promise what it will be worth. Tokenized stocks are not offered in the US. Nothing on this page is financial advice.
 
-Share your invite link. Everyone who opens their account through it joins your **crew**. You then earn **25% of MOONX's fee on all their trades**, buys and sells, for as long as their account runs. No cap.
+## 1. Every shot you place: 1,000 $MNX
+
+Place a shot on any market, on either side, at any size. You get **1,000 $MNX**, win or lose. No cap on how many.
 
 ::: ex Worked example
-A friend in your crew trades **$1,000** in a month. MOONX's fee is 1%, so $10. You earn **$2.50**. Ten friends who each trade $1,000 a month: **$25** a month.
+You place **10 shots** in a week. That is **10,000 $MNX**, whatever the results. Ten more the week after: **20,000 $MNX** in total.
 :::
 
-## 2. Your posts: 25% when people trade from you
+## 2. Every shot you cause: 200 $MNX
 
-Your trades can appear in the MOONX feed, on your profile, or on a card you share. When another user **trades a market from one of them**, you earn **25% of MOONX's fee** on that trade. It works whichever side they take, the same as you or the opposite.
+Your shots can appear in the MOONX feed, on your profile, or on a card you share. When someone **places a shot from one of them**, you get **200 $MNX**. It works whichever side they take, the same as you or the opposite.
 
-It doesn't stop there: you also earn on **their later trades on that market**, until it settles, or until they trade that market from someone else's post.
+The same 200 $MNX applies to the people you bring: everyone who opens their account through your invite link is yours, and **every shot they place** pays you 200 $MNX, for as long as their account runs.
 
-- Only opening your post earns nothing. They have to trade from it.
-- It doesn't matter whether they had already traded that market before.
-- Your own trades never earn you this reward.
+- Only opening your post earns nothing. They have to place a shot.
+- It does not matter whether they had already traded that market before.
+- Your own shots pay you the 1,000, not the 200.
 
-## Both add up
+## They add up
 
-If someone in your crew trades from your post, you earn both: **50% of MOONX's fee** on that trade. If your crew member trades from someone else's post, you keep your 25% and the author of the post earns theirs.
+The two stack. Place a shot and a friend takes it from your post: you get 1,000 for your own shot and 200 for theirs.
 
-| Who trades | From whose post | You earn |
-|---|---|---|
-| Your crew member | Nobody's | 25% of our fee |
-| Anyone | Yours | 25% of our fee |
-| Your crew member | Yours | 50% of our fee |
-| Your crew member | Someone else's | 25% (they earn 25% too) |
+| What happens | You get |
+|---|---|
+| You place a shot | 1,000 $MNX |
+| Someone shoots from your post | 200 $MNX |
+| A friend you invited shoots | 200 $MNX |
+| You shoot, then a friend takes it from your post | 1,200 $MNX |
 
-## When you get paid
+## Friends multiply it: up to x5
 
-Earnings build up over each calendar month and are paid together in **USDC**, into your main wallet, on or around the **1st of the following month**. A month under $5 in total isn't paid out: it rolls into the next month.
+Every friend who opens their account through your invite link pushes your multiplier up. Your $MNX counts **x2** with 1 friend invited, **x3** with 3, and **x5** with 5.
+
+| Friends invited | Your $MNX |
+|---|---|
+| 1 | x2 |
+| 3 | x3 |
+| 5 | x5 |
+
+## When you get it
+
+$MNX builds up on your account as you go, and you can see where every token came from in the app. It lands in your wallet on **13 January 2027**, thirty days after the token launch. Before that date it is shown as pending.
 
 ## The rules that keep it fair
 
-Fake accounts, referring yourself, trading from your own posts through another account, groups of accounts trading from each other's posts, and bought or incentivised traffic earn nothing, and the earnings can be reversed. When you share, don't promise returns, don't present MOONX as an investment, and don't send it to people in countries where MOONX isn't available. Earnings are yours once they are paid, MOONX can change, pause or end the programme with notice, and taxes on what you earn are your responsibility. The full rules are in sections 10 and 12 of the [Terms](/terms).
+Fake accounts, inviting yourself, shooting from your own posts through another account, groups of accounts shooting from each other's posts, and bought or incentivised traffic earn nothing, and the $MNX can be reversed. When you share, do not promise returns, do not present MOONX or $MNX as an investment, and do not send it to people in countries where MOONX is not available. MOONX can change, pause or end the programme with notice, and taxes on what you earn are your responsibility. The full rules are in the [Terms](/terms).
 
-## Common questions {faq}
+## Common questions
 
-### How much do I earn when a friend joins MOONX?
+### How much $MNX do I get for a shot?
 
-25% of MOONX's fee on every trade they make, buys and sells, for as long as their account runs. MOONX's fee is 1% of the trade value, so that's 0.25% of what they trade.
+1,000 $MNX for every shot you place, win or lose, at any size, on either side. There is no cap, and the friends you invite multiply it, up to x5.
 
-### Does my friend pay more because I invited them?
+### What do I get when a friend joins MOONX?
 
-No. Your earnings come out of MOONX's share of the fee. Your friend pays exactly the same fees as any other user.
+200 $MNX every time they place a shot, for as long as their account runs. You get the same 200 $MNX when anyone places a shot from one of your posts.
 
-### Do I earn if someone takes the opposite side of my trade?
+### Does it cost my friend anything?
 
-Yes. You earn the same reward whichever side they choose.
+No. They pay exactly the same fees as any other user, and your $MNX does not come out of their pocket.
 
-### When are referral earnings paid?
+### What is $MNX worth?
 
-Monthly, in USDC, into your main wallet, around the 1st of the following month. Months under $5 roll over.
+$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it. Tokenized stocks are not offered in the US. Nothing here is financial advice.
 
 ## Sources {src}
 
-1. [MOONX Terms of Service, section 12: referrals and Shot rewards](/terms)
-2. [MOONX Terms of Service, section 11: fees](/terms)
+1. [MOONX Terms of Service: rewards](/terms)
+2. [MOONX Terms of Service: fees](/terms)
 
 
 ---
@@ -2046,9 +2058,9 @@ Fees to get in: **$2.10**.
 **If No wins:** your shares pay nothing. You lose the $50 and the $2.10 in fees.
 :::
 
-## Where MOONX's fee goes
+## What the fee pays for
 
-Part of it goes back to users: 25% of MOONX's fee on the trades of people who joined with your link, and 25% when someone trades a market from one of your trades. That comes out of MOONX's share. Nobody pays more because they were invited. Details in [earn with MOONX](/learn/earn-with-moonx).
+MOONX pays every network fee for you, and every shot you place pays you 1,000 $MNX, win or lose, plus 200 $MNX each time someone shoots because of you. The friends you invite multiply it, up to x5. Nobody pays more because they were invited. Details in [earn with MOONX](/learn/earn-with-moonx).
 
 For every Polymarket rate and the fee at each price, read [Polymarket fees](/learn/polymarket-fees).
 
@@ -2797,7 +2809,7 @@ You never have to hold a shot to the end. And the most you can lose on a shot is
 
 The MOONX feed shows **real trades from MOONX users**. When you see one, you can take the same side or the other one. A shot in the feed is information, not a recommendation: it shows what someone else did, once.
 
-If you trade a market from someone's shot, that user earns 25% of MOONX's fee on your trade. It comes from MOONX's share, so you pay exactly the same fees as anyone else. Your own shots can earn you the same way, as explained in [earn with MOONX](/learn/earn-with-moonx).
+If you place a shot from someone's shot, that user earns 200 $MNX, the MOONX reward token. It costs you nothing: you pay exactly the same fees as anyone else, and your own shot still pays you 1,000 $MNX. Your own shots can earn you the same way, as explained in [earn with MOONX](/learn/earn-with-moonx).
 
 Your shots may appear in the feed, on your profile and on cards you share. Shots sit on a public blockchain, so anyone who knows your wallet address can read them.
 
