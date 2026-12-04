@@ -1557,7 +1557,7 @@ Tax rules are set country by country. Depending on where you live, gains from pr
 
 ## What MOONX does and doesn't do
 
-MOONX's Terms are direct about it: you are responsible for determining, reporting and paying any taxes arising from your activity, including on **winnings, yield, referral earnings and shot rewards**. MOONX does not provide tax advice and does not withhold, collect or report taxes on your behalf.
+MOONX's Terms are direct about it: you are responsible for determining, reporting and paying any taxes arising from your activity, including on **winnings, yield and $MNX rewards**. MOONX does not provide tax advice and does not withhold, collect or report taxes on your behalf.
 
 So nothing is deducted from your winnings, and no tax form is sent anywhere for you.
 
