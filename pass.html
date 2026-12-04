@@ -831,8 +831,7 @@ if(phase()!=="post"||flying())return;
 var lv=live();
 $("hKick").textContent="LAUNCH PASS · CLOSED";
 $("hH1").innerHTML=lv?"<i>$MNX is live.</i><br>Passes are closed.":"<i>Passes are closed.</i><br>Launch is next.";
-$("hLead").innerHTML=(lv?"Every shot on MOONX still pays you <b>+1,000 $MNX</b>, win or lose.":
-"$MNX launches <b>"+esc(launchTxt())+"</b> on Bankr.")+"<br>Approved passes are paid on "+esc(dayFull(paidAt()))+".";
+$("hLead").innerHTML=(lv?"Every shot on MOONX still pays you <b>+1,000 $MNX</b>, win or lose.<br>":"")+"Approved passes are paid on "+esc(dayFull(paidAt()))+".";
 if(lv)$("hSx").innerHTML="<b>$MNX</b> is the MOONX token. It trades on <b>Bankr</b>, the trading app on Coinbase&rsquo;s Base network, where you can swap it for tokenized SpaceX (<b>$SPCX</b>).";
 $("start").textContent="Take a shot"}
 function tick(){closedHero();var el=$("tick");if(!el)return;
