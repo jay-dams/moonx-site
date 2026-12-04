@@ -1093,7 +1093,7 @@ Your $MNX lands in drops. The first one is on **15 January 2027**.
 
 Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet never goes below your last drop before the next one lands, the next drop is **50% bigger**, paid in $MNX. What counts is your lowest balance over the month, not your balance on one day. It starts with the second drop, since the first one has no drop before it.
 
-Worked example: Your last drop was **12,000 $MNX**. You keep at least 12,000 $MNX in your wallet until the next drop. That next drop was going to be **10,000 $MNX**: it becomes **15,000 $MNX**.
+Worked example: Your January drop is **10,000 $MNX**. Over the next month you place 10 shots (10,000 $MNX) and a friend takes 5 shots from your posts (1,000 $MNX): **11,000 $MNX**. Your balance never goes under 10,000 all month, so your February drop is 11,000 + 50% = **16,500 $MNX**. If it dips to 9,999 even once, there is no bonus that month.
 
 It is a bonus in $MNX. It says nothing about what $MNX is worth, and we never promise a price.
 
@@ -1125,7 +1125,7 @@ Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet
 
 ### Can I get $MNX before launch?
 
-Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 UTC to 15 December 2026 at 23:59 UTC. Five quests pay you 10,000 $MNX, free, with no deposit. Five shots on MOONX before launch add 90,000 $MNX more. Everything is checked by hand and paid on 15 January 2027.
+Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 UTC to 15 December 2026 at 23:59 UTC. Five quests pay you 10,000 $MNX, free, with no deposit. Place 5 shots on MOONX that same week: 90,000 $MNX more. $MNX launches on Wed 16 December 2026 at 7:30 UTC, on Bankr. Everything is checked by hand and paid on 15 January 2027.
 
 ## Sources {src}
 
