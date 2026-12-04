@@ -824,7 +824,7 @@ Short answer: The words that matter most: a share pays $1 if its outcome is righ
 
 ## Words MOONX uses
 
-A few words are specific to MOONX. A **shot** is a trade. **Eject** sells it. Your **crew** is the people who joined through your invite link. The **feed** shows real trades from other MOONX users, and you can take the same side or the other one in a tap. More in [your first trade on MOONX](/learn/first-trade-on-moonx).
+A few words are specific to MOONX. A **shot** is a trade. **Eject** sells it. Your **crew** is the friends you invite who take at least 1 shot. The **feed** shows real trades from other MOONX users, and you can take the same side or the other one in a tap. More in [your first trade on MOONX](/learn/first-trade-on-moonx).
 
 ## Common questions {faq}
 
