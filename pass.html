@@ -568,10 +568,10 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 
 <section id="hero">
  <div id="heroTxt">
-  <p class="kick">LAUNCH PASS · LIMITED</p>
-  <h1 style="margin-top:12px"><i>10,000 $MNX.</i><br>Free.</h1>
-  <p class="lead">5 quests. No deposit, no shot.<br>Then place 5 shots this week: <b>+<span id="nBonus">90,000</span> $MNX</b> more.</p>
-  <p class="lead sx"><b>$MNX</b> is the MOONX token. It launches <b>Wed Dec 16, 7:30 UTC</b> on <b>Bankr</b>, the trading app on Coinbase&rsquo;s Base network, where you can swap it for tokenized SpaceX (<b>$SPCX</b>).</p>
+  <p class="kick" id="hKick">LAUNCH PASS · LIMITED</p>
+  <h1 style="margin-top:12px" id="hH1"><i>10,000 $MNX.</i><br>Free.</h1>
+  <p class="lead" id="hLead">5 quests. No deposit, no shot.<br>Then place 5 shots this week: <b>+<span id="nBonus">90,000</span> $MNX</b> more.</p>
+  <p class="lead sx" id="hSx"><b>$MNX</b> is the MOONX token. It launches <b>Wed Dec 16, 7:30 UTC</b> on <b>Bankr</b>, the trading app on Coinbase&rsquo;s Base network, where you can swap it for tokenized SpaceX (<b>$SPCX</b>).</p>
  </div>
 
  <div class="stage">
@@ -825,9 +825,19 @@ if(n<Date.parse(cfg.opens_at))return"pre";
 if(n>Date.parse(cfg.ends_at))return"post";
 return"open"}
 
-function tick(){var el=$("tick");if(!el)return;
+function live(){return Date.now()>=Date.parse(cfg.launch_at||FALL.launch_at)}
+function closedHero(){
+if(phase()!=="post"||flying())return;
+var lv=live();
+$("hKick").textContent="LAUNCH PASS · CLOSED";
+$("hH1").innerHTML=lv?"<i>$MNX is live.</i><br>Passes are closed.":"<i>Passes are closed.</i><br>Launch is next.";
+$("hLead").innerHTML=(lv?"Every shot on MOONX still pays you <b>+1,000 $MNX</b>, win or lose.":
+"$MNX launches <b>"+esc(launchTxt())+"</b> on Bankr.")+"<br>Approved passes are paid on "+esc(dayFull(paidAt()))+".";
+if(lv)$("hSx").innerHTML="<b>$MNX</b> is the MOONX token. It trades on <b>Bankr</b>, the trading app on Coinbase&rsquo;s Base network, where you can swap it for tokenized SpaceX (<b>$SPCX</b>).";
+$("start").textContent="Take a shot"}
+function tick(){closedHero();var el=$("tick");if(!el)return;
 var p=phase();
-if(p==="post"){el.textContent="Passes are closed. $MNX is live, take your first shot on moonx.fi.";return}
+if(p==="post"){el.textContent=live()?"Passes are closed. $MNX is live on Bankr.":"Passes are closed. $MNX launches "+launchTxt()+" on Bankr.";return}
 var t=p==="pre"?Date.parse(cfg.opens_at):Date.parse(cfg.ends_at);
 var s=Math.max(0,t-Date.now());
 var d=Math.floor(s/864e5),h=Math.floor(s/36e5)%24,m=Math.floor(s/6e4)%60;
@@ -990,6 +1000,9 @@ $("tick").hidden=fl||fu;
 
 $("hero").hidden=fl;
 $("done").hidden=!fl;
+var shut=phase()==="post"&&!op;
+$("pillWrap").hidden=shut;$("hero").querySelector(".read").hidden=shut;
+if(shut){$("act1").hidden=true;$("open").hidden=true;$("ctaWrap").hidden=false}
 hud()}
 
 function hud(){
@@ -1310,6 +1323,7 @@ setTimeout(function(){try{$("hd").focus()}catch(e){}},460)}
 
 function wire(){
 $("start").addEventListener("click",function(){
+if(phase()==="post"){location.href=appUrl("/");return}
 started=true;beep(520,.08);
 if(!hasPass()){needPass();return}
 renderHud();$("act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
@@ -1392,6 +1406,8 @@ bx.classList.remove("on");
 sendBoost(pid2,bx.dataset.act||"reply",v,mb)}})}
 
 function demoCfg(){var n=Date.now();
+if(DEMO==="closed")return Object.assign({},FALL,{opens_at:new Date(n-7*864e5).toISOString(),ends_at:new Date(n-36e5).toISOString(),launch_at:new Date(n+6*36e5).toISOString()});
+if(DEMO==="live")return Object.assign({},FALL,{opens_at:new Date(n-9*864e5).toISOString(),ends_at:new Date(n-2*864e5).toISOString(),launch_at:new Date(n-864e5).toISOString()});
 return Object.assign({},FALL,{opens_at:new Date(n-864e5).toISOString(),
 ends_at:new Date(n+6*864e5+11*36e5+29*6e4).toISOString(),
 post_url:"https://x.com/moonxfi/status/1990000000000000001"})}
