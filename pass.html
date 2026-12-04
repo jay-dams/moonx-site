@@ -502,9 +502,6 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 <div id="bar">
  <a href="/" aria-label="MOONX"><svg class="wm" viewBox="0 0 100 22" role="img" aria-label="MOONX" preserveAspectRatio="xMidYMid meet"><text class="wmt" x="50" y="17" text-anchor="middle">MOONX</text></svg></a>
  <span class="rt">
-  <button id="snd" type="button" aria-pressed="false" aria-label="Sound">
-   <svg width="16" height="16" viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M4 9v6h4l5 4V5L8 9H4z" fill="currentColor"/><path d="M17 9a4 4 0 0 1 0 6" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
-  </button>
   <a class="nbtn ghost" href="https://lfg.moonx.fi">Log in</a>
   <a class="nbtn" href="https://lfg.moonx.fi/users/sign_up">Create account</a>
  </span>
@@ -1231,9 +1228,6 @@ $("start").addEventListener("click",function(){
 started=true;beep(520,.08);
 if(!hasPass()){needPass();return}
 renderHud();$("act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
-
-$("snd").addEventListener("click",function(){snd=!snd;
-this.setAttribute("aria-pressed",snd?"true":"false");if(snd)beep(660,.1)});
 
 $("claim").addEventListener("click",openPass);
 $("bgo").addEventListener("click",backIn);

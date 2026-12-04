@@ -14,9 +14,7 @@ Lyrics timed line by line to the recordings.
 
 /* HOW IT IS BUILT */
 HTML, CSS and JavaScript. No framework. No bundler.
-Zero third-party scripts on the page. Nothing loads that you did not ask for.
 Four typefaces, all served from this domain: Inter, JetBrains Mono, Blanka, Elianto.
-Every byte comes from moonx.fi.
 
 /* THANKS */
 Polymarket, for the markets.
