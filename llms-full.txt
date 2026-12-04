@@ -1087,6 +1087,16 @@ Your multiplier counts the friends you invited who take at least one shot within
 
 $MNX builds up on your account as you go, and you can see where every token came from in the app. It lands in your wallet on **15 January 2027**, thirty days after the token launch. Before that date it is shown as pending.
 
+## Hold your drop: +50% on the next one
+
+Your $MNX lands in drops. The first one is on **15 January 2027**.
+
+Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet never goes below your last drop before the next one lands, the next drop is **50% bigger**, paid in $MNX. What counts is your lowest balance over the month, not your balance on one day. It starts with the second drop, since the first one has no drop before it.
+
+Worked example: Your last drop was **12,000 $MNX**. You keep at least 12,000 $MNX in your wallet until the next drop. That next drop was going to be **10,000 $MNX**: it becomes **15,000 $MNX**.
+
+It is a bonus in $MNX. It says nothing about what $MNX is worth, and we never promise a price.
+
 ## The rules that keep it fair
 
 Fake accounts, inviting yourself, shooting from your own posts through another account, groups of accounts shooting from each other's posts, and bought or incentivised traffic earn nothing, and the $MNX can be reversed. When you share, do not promise returns, do not present MOONX or $MNX as an investment, and do not send it to people in countries where MOONX is not available. MOONX can change, pause or end the programme with notice, and taxes on what you earn are your responsibility. The full rules are in the [Terms](/terms).
@@ -1108,6 +1118,10 @@ No. They pay exactly the same fees as any other user, and your $MNX does not com
 ### What is $MNX worth?
 
 $MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Bankr is the trading app on Coinbase’s Base network: you buy, sell and swap coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it. Nothing here is financial advice.
+
+### Why hold my $MNX?
+
+Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet never goes below your last drop before the next one lands, the next drop is 50% bigger, paid in $MNX. It starts with the second drop, after the first one on 15 January 2027. It is a bonus in $MNX, not a promise about its price.
 
 ### Can I get $MNX before launch?
 
