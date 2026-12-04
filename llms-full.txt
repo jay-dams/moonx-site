@@ -1032,7 +1032,7 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 URL: https://moonx.fi/learn/earn-with-moonx
 Updated: 2026-12-03
 
-Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 multiplies: x2 with 2 friends, x3 with 3, x5 with 5, counting the friends who take a shot within the same 24 hours. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX).
+Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 multiplies: x2 with 2 friends, x3 with 3, x4 with 4, x5 with 5, counting the friends who take a shot within the same 24 hours. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX).
 
 ## What $MNX is
 
@@ -1073,13 +1073,14 @@ The two stack. Place a shot and a friend takes it from your post: you get 1,000 
 
 ## Friends multiply the 200: up to x5
 
-Your multiplier counts the friends you invited who take at least one shot within the same 24 hours. It applies to the 200 $MNX you earn on other people's shots: **x2** with 2 of them, **x3** with 3, and **x5** with 5. With just 1, it stays at 200. Your own 1,000 per shot stays the same.
+Your multiplier counts the friends you invited who take at least one shot within the same 24 hours. It applies to the 200 $MNX you earn on other people's shots: **x2** with 2 of them, **x3** with 3, **x4** with 4 and **x5** with 5. With just 1, it stays at 200. Your own 1,000 per shot stays the same.
 
 | Invited friends who shot in the same 24h | Each shot you cause |
 |---|---|
 | 0 or 1 | 200 $MNX |
 | 2 | 400 $MNX (x2) |
 | 3 | 600 $MNX (x3) |
+| 4 | 800 $MNX (x4) |
 | 5 | 1,000 $MNX (x5) |
 
 ## When you get it
