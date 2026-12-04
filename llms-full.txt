@@ -1040,7 +1040,7 @@ $MNX is the MOONX reward token. On MOONX you do not buy it and you cannot deposi
 
 You earn on **activity**, not on results. A shot that loses pays exactly the same $MNX as a shot that wins.
 
-$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it and never promise what it will be worth. Tokenized stocks are not offered in the US. Nothing on this page is financial advice.
+$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it and never promise what it will be worth. Nothing on this page is financial advice.
 
 ## 1. Every shot you place: 1,000 $MNX
 
@@ -1106,7 +1106,7 @@ No. They pay exactly the same fees as any other user, and your $MNX does not com
 
 ### What is $MNX worth?
 
-$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it. Tokenized stocks are not offered in the US. Nothing here is financial advice.
+$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it. Nothing here is financial advice.
 
 ## Sources {src}
 
