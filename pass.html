@@ -31,7 +31,7 @@
 --bg:#03050c;--bg2:rgba(160,200,255,.05);--panel:#0a0e1a;--raise:#121a2b;--raise2:#262e3e;
 --ink:#fff;--mut:#8fa8c8;--dim:#5a6e87;--slate:#a8cbf2;
 --lime:#a6ff3d;--lime2:#92e531;--sky:#7fb6ff;--blue:#2d7bff;--blue2:#579aff;--blue3:#1e4fcc;
---mars:#ff3b6b;--mars2:#ff7b8f;
+--mars:#ff3b6b;--orange:#ff8a4c;--mars2:#ff7b8f;
 --cg:linear-gradient(90deg,#7fb6ff,#8fd8c8 55%,#a6ff3d);
 --line:rgba(150,195,255,.16);--line2:rgba(150,195,255,.30);
 --limeT:rgba(166,255,61,.14);--limeL:rgba(166,255,61,.32);
@@ -501,6 +501,41 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
  .card::after{display:none}
  #fly.go .rk{animation:none;opacity:0;transition:opacity .3s}
 }
+#boost{max-width:724px;margin:34px auto 0;padding:22px 20px 20px;border-radius:20px;
+ border:1px solid rgba(255,138,76,.4);
+ background:radial-gradient(120% 90% at 88% 0%,rgba(255,138,76,.17),transparent 62%),var(--panel)}
+#boost .bhead{display:flex;flex-wrap:wrap;align-items:center;gap:8px 10px}
+#boost .bhead .kick{white-space:nowrap}
+#boost .bhead .kick{color:var(--orange)}
+#boost .bhead .pill{margin:0 0 0 auto;flex:none}
+#boost .bhead .pill.hot{border-color:var(--orange);background:var(--orange);color:#1c0b02}
+#boost .bgrid{display:flex;align-items:center;gap:14px;margin-top:16px}
+#boost .bgrid .bx{flex:1;min-width:0}
+#boost h2{margin:0;font-size:clamp(30px,8vw,46px);font-weight:800;line-height:.98;letter-spacing:-.045em}
+#boost .bn{margin:10px 0 0;font-size:clamp(34px,10.6vw,64px);font-weight:800;line-height:1;
+ letter-spacing:-.045em;color:var(--orange);text-shadow:0 0 30px rgba(255,138,76,.5);white-space:nowrap}
+#boost .brk{width:52px;flex:none}
+#boost .brk svg{width:100%;height:auto;display:block;image-rendering:pixelated}
+#boost .brk .fl{opacity:1;animation:burn .14s steps(1) infinite}
+#boost .brk .fb{opacity:0}
+#boost.lit .brk .fb{opacity:1;animation:burn .14s steps(1) infinite}
+#boost .lead{margin-top:14px}
+#boost .shots{list-style:none;margin:16px 0 0;padding:0;display:grid;
+ grid-template-columns:repeat(5,minmax(0,1fr));gap:8px}
+#boost .shots li{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:7px;
+ min-height:74px;border:2px dashed rgba(255,138,76,.6);border-radius:13px}
+#boost .shots b{font:800 clamp(21px,5.6vw,30px)/1 var(--f-mono);color:var(--orange)}
+#boost .shots span{font:700 clamp(8.5px,2.3vw,11px)/1 var(--f-mono);letter-spacing:.1em;color:var(--orange)}
+#boost .shots li.on{border-style:solid;border-color:var(--orange);background:var(--orange)}
+#boost .shots li.on b,#boost .shots li.on span{color:#1c0b02}
+#boost .bwin{margin-top:13px;font:700 10.5px/1.6 var(--f-mono);letter-spacing:.08em;
+ text-transform:uppercase;color:var(--mut)}
+#boost .btn.bgo{margin-top:14px;width:100%;background:var(--orange);border-color:var(--orange);color:#1c0b02;
+ box-shadow:0 6px 26px rgba(255,138,76,.24)}
+#boost .btn.bgo:hover{background:#ff9d66;border-color:#ff9d66}
+#boost .bst{margin:11px 0 0;font-size:13.5px;line-height:1.45;color:var(--mut)}
+#boost .bst b{color:var(--ink)}
+@media (min-width:720px){#boost{padding:28px 30px 26px}#boost .brk{width:84px}#boost .shots li{min-height:96px}#boost .btn.bgo{width:auto;min-width:268px}}
 </style>
 </head>
 <body>
@@ -587,7 +622,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
  <ol class="moves" id="moves"></ol>
  <div class="peek" id="peek">
   <div class="in" aria-hidden="true"><b></b><b style="width:72%"></b><b style="width:86%"></b></div>
-  <p class="cap">After liftoff: every repost, reply and quote takes you higher</p>
+  <p class="cap">After liftoff: fire your booster, then every repost, reply and quote takes you higher</p>
  </div>
 </section>
 
@@ -625,6 +660,22 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
   <a class="btn" id="nShot" href="https://lfg.moonx.fi/">Take your first shot</a>
   <a class="btn" id="nInv" href="https://lfg.moonx.fi/users/sign_up">Invite frens, x5</a>
  </div>
+</section>
+
+<section id="boost" hidden>
+ <div class="bhead"><span class="kick">LAUNCH PASS · BOOSTER</span><span class="pill" id="bPill"></span></div>
+ <div class="bgrid">
+  <div class="bx">
+   <h2>Fire your booster.</h2>
+  </div>
+  <div class="brk"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 34" shape-rendering="crispEdges"><rect class="fin" x="1" y="24" width="5" height="2" fill="#2D7BFF"/><rect class="fin" x="2" y="23" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="3" y="22" width="3" height="1" fill="#2D7BFF"/><rect class="fin" x="3" y="30" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="4" y="21" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="4" y="29" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="5" y="20" width="1" height="1" fill="#2D7BFF"/><rect class="fin" x="5" y="28" width="2" height="1" fill="#2D7BFF"/><rect class="hi" x="6" y="5" width="1" height="22" fill="#FFFFFF"/><rect x="7" y="8" width="2" height="4" fill="#E8EEFF"/><rect x="7" y="27" width="10" height="1" fill="#8FA8C8"/><rect x="7" y="5" width="10" height="3" fill="#E8EEFF"/><rect x="7" y="12" width="10" height="15" fill="#E8EEFF"/><rect class="hi" x="7" y="4" width="10" height="1" fill="#FFFFFF"/><rect class="fl" x="8" y="28" width="8" height="1" fill="#A6FF3D"/><rect class="hi" x="8" y="3" width="8" height="1" fill="#FFFFFF"/><rect class="ck2" x="9" y="9" width="1" height="2" fill="#7FB6FF"/><rect class="ck2" x="9" y="8" width="6" height="1" fill="#7FB6FF"/><rect class="ck2" x="9" y="11" width="6" height="1" fill="#7FB6FF"/><rect class="fl" x="9" y="30" width="6" height="1" fill="#92E531"/><rect class="fl" x="9" y="29" width="6" height="1" fill="#A6FF3D"/><rect class="hi" x="9" y="2" width="6" height="1" fill="#FFFFFF"/><rect class="ck" x="10" y="9" width="4" height="2" fill="#2D7BFF"/><rect class="fl" x="10" y="31" width="4" height="1" fill="#92E531"/><rect class="fl" x="10" y="32" width="4" height="1" fill="#FF3B6B"/><rect class="hi" x="10" y="1" width="4" height="1" fill="#FFFFFF"/><rect class="fl" x="11" y="33" width="2" height="1" fill="#FF3B6B"/><rect class="hi" x="11" y="0" width="2" height="1" fill="#FFFFFF"/><rect class="ck2" x="14" y="9" width="1" height="2" fill="#7FB6FF"/><rect x="15" y="8" width="2" height="4" fill="#E8EEFF"/><rect class="sh" x="17" y="5" width="1" height="22" fill="#A8CBF2"/><rect class="fin" x="17" y="28" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="17" y="30" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="20" width="1" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="21" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="29" width="2" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="22" width="3" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="23" width="4" height="1" fill="#2D7BFF"/><rect class="fin" x="18" y="24" width="5" height="2" fill="#2D7BFF"/></svg></div>
+ </div>
+ <p class="bn">+<span id="bAmt">90,000</span> $MNX</p>
+ <p class="lead"><b>Place 5 shots this week</b> on MOONX. Any amount. Any Polymarket market.</p>
+ <ol class="shots" id="bShots" aria-label="Your 5 shots"></ol>
+ <p class="bwin" id="bWin"></p>
+ <a class="btn bgo" id="bGo" href="https://lfg.moonx.fi/" target="_blank" rel="noopener">Take a shot</a>
+ <p class="bst" id="bSt" role="status"></p>
 </section>
 
 <section id="act3">
@@ -802,10 +853,9 @@ function boostSum(){var t=0;for(var i=0;i<boosts.length;i++)
 if(boosts[i].status!=="rejected")t+=+boosts[i].reward||0;return t}
 function boostPending(){var n=0;for(var i=0;i<boosts.length;i++)
 if(boosts[i].status==="pending")n++;return n}
-function extraSum(){var t=0;quests.forEach(function(q){
-if(!q.core&&done(q))t+=+q.reward||0});return t}
-function above(){return boostSum()+extraSum()}
-function value(){var t=0;quests.forEach(function(q){if(done(q))t+=+q.reward||0});
+function counts(q){return q.slug==="shots5"?q.status==="approved":done(q)}
+function above(){return boostSum()}
+function value(){var t=0;quests.forEach(function(q){if(counts(q))t+=+q.reward||0});
 return t+boostSum()}
 function coreSum(){var t=0;quests.forEach(function(q){if(q.core)t+=+q.reward||0});return t}
 function questSum(){var t=0;quests.forEach(function(q){t+=+q.reward||0});return t}
@@ -819,8 +869,7 @@ setNum("nBonus",bonusSum());
 setNum("nBo",+cfg.boost_cap||0);setNum("nBo2",+cfg.boost_cap||0);
 setNum("nAct",+cfg.repost_reward||0);setNum("nQuo",+cfg.quote_reward||0);
 setNum("nMax",maxAll());setNum("nMax2",maxAll())}
-function climbCap(){var t=+cfg.boost_cap||1e5;
-quests.forEach(function(q){if(!q.core)t+=+q.reward||0});return t}
+function climbCap(){return +cfg.boost_cap||1e4}
 function altIx(){if(!flying())return -1;
 var b=above(),c=climbCap();
 if(b>=c)return 3;if(b>=c*.5)return 2;if(b>=c*.1)return 1;return 0}
@@ -895,7 +944,7 @@ function btnLab(q){return LAB[q.slug]||(q.kind==="link"?"Post":q.kind==="moonx"?
 
 function renderQuests(){
 var h="";
-quests.forEach(function(q,i){
+coreAll().forEach(function(q,i){
 var st=q.status,ok=done(q),rej=st==="rejected";
 var gain=st==="approved"?"+"+num(q.reward):"in review";
 h+='<li class="mv'+(ok?" done":"")+(rej?" rej":"")+(q.core?"":" xtra")+'" data-slug="'+esc(q.slug)+'">'+
@@ -959,10 +1008,10 @@ $("rules").innerHTML=[
 "Passes open "+dayName(o)+" "+dayLong(o)+" at "+hhmm(o)+" UTC and close "+dayName(e)+" "+dayLong(e)+" at "+hhmm(e)+" UTC.",
 "One pass per person, per X account and per MOONX account. Your friend needs a new MOONX account made with your invite link.",
 "Your 6 digit code is shown once. Write it down. Lost it? Send us a message on X.",
-"Your rocket lifts off only at 100%: every core quest sent. Bonus quests are not needed for liftoff, and they pay the most.",
-"The 5 shots quest counts shots placed on the MOONX account of your pass, between the open and the close of the pass week.",
+"Your rocket lifts off only at 100%: all 5 quests sent. That is "+num(coreSum()||cfg.reward)+" $MNX.",
+"Booster: once your rocket lifts off, place 5 shots on the MOONX account of your pass from "+winTxt()+", any amount, any Polymarket market: +"+num((boostQ()||{reward:90000}).reward)+" $MNX. We count your shots after launch.",
 "We check every quest by hand within 48 hours. Your follow, repost and quote must still be live.",
-"Everything approved is paid on "+dayFull(paidAt())+", on your MOONX account: your quests plus your boosts, up to +"+num(cfg.boost_cap)+" of boosts.",
+"Everything approved is paid on "+dayFull(paidAt())+", on your MOONX account: your quests, your booster and your boosts, up to +"+num(cfg.boost_cap)+" of boosts.",
 "Quests and boosts count only if your pass is approved. Anything shown as in review is checked by hand.",
 "Fake accounts and bought engagement are rejected.",
 "$MNX launches on Bankr on "+launchTxt()+", with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it. Nothing here is financial advice."
@@ -981,9 +1030,9 @@ var bp=boostPending();
 $("cBo").textContent=(b>0?"+"+num(b)+" boosted":"No boosts yet")+(bp?" · "+bp+" in review":"");
 $("trackI").style.setProperty("--a",Math.min(100,b/cap*100)+"%");
 $("trackK").innerHTML=
-'<span class="'+(a>=1?"hit":"")+'">🛰 Orbit</span>'+
-'<span class="'+(a>=2?"hit":"")+'">🌙 Moon +'+(cap>=1e5?Math.round(cap*.5/1000)+"K":num(cap*.5))+'</span>'+
-'<span class="'+(a>=3?"hit":"")+'">🔴 Mars +'+(cap>=1e5?Math.round(cap/1000)+"K":num(cap))+'</span>';
+'<span class="'+(a>=1?"hit":"")+'">🛰 Orbit +'+num(cap*.1)+'</span>'+
+'<span class="'+(a>=2?"hit":"")+'">🌙 Moon +'+num(cap*.5)+'</span>'+
+'<span class="'+(a>=3?"hit":"")+'">🔴 Mars +'+num(cap)+'</span>';
 $("jM").classList.toggle("dull",a<2);
 $("jX").classList.toggle("dull",a<3);
 var nd=0,isnew={},cut=Date.now()-1728e5;
@@ -1014,7 +1063,33 @@ return'<button class="'+c+'" type="button" data-a="'+x[0]+'" data-pid="'+esc(p.i
 '<button class="btn go" type="button" data-send="'+esc(p.id)+'">Send</button></div>'+
 '<div class="msg" data-m="'+esc(p.id)+'" role="status"></div></div>'}).join("")}
 
-function render(){renderQuests();renderHud();renderAct3();renderNums()}
+function boostQ(){var r=null;quests.forEach(function(q){if(q.slug==="shots5")r=q});return r}
+function mdy(i){try{return new Intl.DateTimeFormat("en-US",{timeZone:"UTC",month:"short",day:"numeric"}).format(new Date(i))}catch(e){return""}}
+function winTxt(){return mdy(cfg.opens_at)+", "+hhmm(cfg.opens_at)+" UTC to "+mdy(cfg.ends_at)+", "+hhmm(cfg.ends_at)+" UTC"}
+function left(t){var s=Math.max(0,t-Date.now());
+return Math.floor(s/864e5)+"d "+Math.floor(s/36e5)%24+"h "+Math.floor(s/6e4)%60+"m"}
+function renderBoost(){
+var q=boostQ(),on=flying()&&!!q;$("boost").hidden=!on;
+if(!on)return;
+var st=q.status,ok=st==="approved",p=phase();
+setNum("bAmt",q.reward);
+$("boost").classList.toggle("lit",ok);
+var h="";for(var i=1;i<=5;i++)h+='<li'+(ok?' class="on"':"")+'><b>'+(ok?"✓":i)+'</b><span>SHOT '+i+'</span></li>';
+$("bShots").innerHTML=h;
+$("bWin").textContent=winTxt()+" · For Launch Pass holders";
+var pl=$("bPill");pl.className="pill"+(ok?" hot":"");
+pl.textContent=ok?"Booster ignited 🔥":st==="pending"?"Booster pending":st==="rejected"?"Not approved":
+p==="post"?"Booster closed":p==="pre"?"Opens in "+left(Date.parse(cfg.opens_at)):"Closes in "+left(Date.parse(cfg.ends_at));
+var t=ok?"<b>Booster approved. +"+num(q.reward)+" $MNX</b>, paid on "+esc(dayFull(paidAt()))+".":
+st==="pending"?"<b>Booster pending:</b> we check your shots on your MOONX account after launch.":
+st==="rejected"?"<b>Booster not approved:</b> "+esc(q.note||"see the rules below."):
+p==="post"?"The booster window closed on "+esc(mdy(cfg.ends_at))+" at "+esc(hhmm(cfg.ends_at))+" UTC.":
+"We count your shots on your MOONX account after launch.";
+$("bSt").innerHTML=t;
+$("bGo").hidden=ok||st==="rejected"||p==="post";
+$("bGo").href=appUrl("/")}
+
+function render(){renderQuests();renderHud();renderBoost();renderAct3();renderNums()}
 function msg(el,t,ok){if(!el)return;el.className="msg on "+(ok?"ok":"ko");el.textContent=t}
 function qmsg(slug,t,ok){msg($("moves").querySelector('[data-m="'+slug+'"]'),t,ok)}
 
@@ -1192,10 +1267,10 @@ q.status="pending";q.proof=proof||"";q.note=null;
 renderQuests();
 var row=$("moves").querySelector('[data-slug="'+slug+'"]');
 if(row&&!RM)row.classList.add("pop");
-rain(3);beep(760,.12);buzz(26);
-renderHud();renderAct3();
+rain(slug==="shots5"?6:3,slug==="shots5"?$("bShots"):null);beep(760,.12);buzz(26);
+renderHud();renderBoost();renderAct3();
 var a=altIx();if(a>before&&a>0)tier(a);
-if(full()){beep(920,.22);
+if(full()&&!flying()){beep(920,.22);
 setTimeout(function(){$("lift").scrollIntoView({behavior:RM?"auto":"smooth",block:"center"})},420)}})
 .catch(function(e){qmsg(slug,err(e),false)})
 .then(function(){busy=false})}
@@ -1242,6 +1317,8 @@ renderHud();$("act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"}
 $("claim").addEventListener("click",openPass);
 $("bgo").addEventListener("click",backIn);
 $("go").addEventListener("click",takeoff);
+$("bGo").addEventListener("click",function(){var q=boostQ();
+if(q&&!q.status&&phase()==="open"&&hasPass())sendQuest("shots5","")});
 
 $("cpy").addEventListener("click",function(){var b=this;
 try{navigator.clipboard.writeText(S.code).then(function(){
@@ -1341,7 +1418,7 @@ var b=fresh();quests=demoQuests();
 function mark(n,st){for(var i=0;i<n;i++)quests[i].status=st||"pending"}
 if(k==="fuel"){mark(3);started=true}
 if(k==="full"){mark(5);started=true}
-if(k==="card"||k==="climb"||k==="moon"){mark(5,"approved");
+if(k==="card"||k==="boost"||k==="climb"||k==="moon"){mark(5,"approved");
 b.h="degen_marie";b.code="428173";b.lift=1;started=true}
 if(k==="climb"){
 boosts=[{post_id:"d1",action:"repost",status:"pending",reward:100},
@@ -1349,8 +1426,9 @@ boosts=[{post_id:"d1",action:"repost",status:"pending",reward:100},
 {post_id:"d3",action:"repost",status:"approved",reward:100},
 {post_id:"d3",action:"quote",status:"approved",reward:200},
 {post_id:"d3",action:"reply",status:"pending",reward:100}]}
+if(k==="boost")quests[5].status="pending";
 if(k==="moon"){boosts=[];
-["d1","d2","d3"].forEach(function(p){
+["d1","d2","d3","m4","m5","m6","m7","m8","m9","m10","m11","m12","m13"].forEach(function(p){
 boosts.push({post_id:p,action:"repost",status:"approved",reward:100});
 boosts.push({post_id:p,action:"reply",status:"approved",reward:100});
 boosts.push({post_id:p,action:"quote",status:"approved",reward:200})});
@@ -1382,7 +1460,7 @@ if(flying())reveal();
 render();tick();
 if(!DEMO)return refresh()})
 .then(function(){if(DEMO&&flying())showStatus({status:"pending"})});
-setInterval(tick,3e4);
+setInterval(function(){tick();renderBoost()},3e4);
 wire()}
 
 var ROCKET="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 24 34\" shape-rendering=\"crispEdges\"><rect class=\"fin\" x=\"1\" y=\"24\" width=\"5\" height=\"2\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"2\" y=\"23\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"3\" y=\"22\" width=\"3\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"3\" y=\"30\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"4\" y=\"21\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"4\" y=\"29\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"5\" y=\"20\" width=\"1\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"5\" y=\"28\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"hi\" x=\"6\" y=\"5\" width=\"1\" height=\"22\" fill=\"#FFFFFF\"/><rect x=\"7\" y=\"8\" width=\"2\" height=\"4\" fill=\"#E8EEFF\"/><rect x=\"7\" y=\"27\" width=\"10\" height=\"1\" fill=\"#8FA8C8\"/><rect x=\"7\" y=\"5\" width=\"10\" height=\"3\" fill=\"#E8EEFF\"/><rect x=\"7\" y=\"12\" width=\"10\" height=\"15\" fill=\"#E8EEFF\"/><rect class=\"hi\" x=\"7\" y=\"4\" width=\"10\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"fl\" x=\"8\" y=\"28\" width=\"8\" height=\"1\" fill=\"#A6FF3D\"/><rect class=\"hi\" x=\"8\" y=\"3\" width=\"8\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"ck2\" x=\"9\" y=\"9\" width=\"1\" height=\"2\" fill=\"#7FB6FF\"/><rect class=\"ck2\" x=\"9\" y=\"8\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"ck2\" x=\"9\" y=\"11\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"fl\" x=\"9\" y=\"30\" width=\"6\" height=\"1\" fill=\"#92E531\"/><rect class=\"fl\" x=\"9\" y=\"29\" width=\"6\" height=\"1\" fill=\"#A6FF3D\"/><rect class=\"hi\" x=\"9\" y=\"2\" width=\"6\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"ck\" x=\"10\" y=\"9\" width=\"4\" height=\"2\" fill=\"#2D7BFF\"/><rect class=\"fl\" x=\"10\" y=\"31\" width=\"4\" height=\"1\" fill=\"#92E531\"/><rect class=\"fl\" x=\"10\" y=\"32\" width=\"4\" height=\"1\" fill=\"#FF3B6B\"/><rect class=\"hi\" x=\"10\" y=\"1\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"fl\" x=\"11\" y=\"33\" width=\"2\" height=\"1\" fill=\"#FF3B6B\"/><rect class=\"hi\" x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"ck2\" x=\"14\" y=\"9\" width=\"1\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"15\" y=\"8\" width=\"2\" height=\"4\" fill=\"#E8EEFF\"/><rect class=\"sh\" x=\"17\" y=\"5\" width=\"1\" height=\"22\" fill=\"#A8CBF2\"/><rect class=\"fin\" x=\"17\" y=\"28\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"17\" y=\"30\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"18\" y=\"20\" width=\"1\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"18\" y=\"21\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"18\" y=\"29\" width=\"2\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"18\" y=\"22\" width=\"3\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"18\" y=\"23\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect class=\"fin\" x=\"18\" y=\"24\" width=\"5\" height=\"2\" fill=\"#2D7BFF\"/></svg>",MOON="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"9\" width=\"3\" height=\"3\" fill=\"#D7E7FA\"/><rect x=\"0\" y=\"8\" width=\"9\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"0\" y=\"7\" width=\"13\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"0\" y=\"12\" width=\"13\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"1\" y=\"5\" width=\"4\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"1\" y=\"14\" width=\"5\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"1\" y=\"6\" width=\"12\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"1\" y=\"13\" width=\"14\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"2\" y=\"4\" width=\"3\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"2\" y=\"15\" width=\"4\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"3\" y=\"9\" width=\"3\" height=\"3\" fill=\"#8FA8C8\"/><rect x=\"3\" y=\"3\" width=\"9\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"3\" y=\"16\" width=\"13\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"4\" y=\"2\" width=\"8\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"4\" y=\"17\" width=\"12\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"5\" y=\"4\" width=\"2\" height=\"2\" fill=\"#8FA8C8\"/><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"5\" y=\"18\" width=\"10\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"6\" y=\"14\" width=\"3\" height=\"2\" fill=\"#8FA8C8\"/><rect x=\"6\" y=\"9\" width=\"3\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"6\" y=\"11\" width=\"7\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"6\" y=\"10\" width=\"8\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"7\" y=\"0\" width=\"4\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"7\" y=\"4\" width=\"5\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"7\" y=\"5\" width=\"6\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"7\" y=\"19\" width=\"6\" height=\"1\" fill=\"#D7E7FA\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"2\" fill=\"#8FA8C8\"/><rect x=\"9\" y=\"14\" width=\"7\" height=\"2\" fill=\"#D7E7FA\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"11\" y=\"8\" width=\"3\" height=\"2\" fill=\"#D7E7FA\"/><rect x=\"11\" y=\"1\" width=\"4\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"12\" y=\"3\" width=\"3\" height=\"2\" fill=\"#8FA8C8\"/><rect x=\"12\" y=\"2\" width=\"4\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"13\" y=\"11\" width=\"2\" height=\"2\" fill=\"#8FA8C8\"/><rect x=\"13\" y=\"7\" width=\"2\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"13\" y=\"5\" width=\"6\" height=\"2\" fill=\"#A8CBF2\"/><rect x=\"14\" y=\"8\" width=\"1\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"14\" y=\"9\" width=\"6\" height=\"2\" fill=\"#A8CBF2\"/><rect x=\"15\" y=\"7\" width=\"2\" height=\"2\" fill=\"#8FA8C8\"/><rect x=\"15\" y=\"3\" width=\"2\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"15\" y=\"4\" width=\"3\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"15\" y=\"13\" width=\"4\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"15\" y=\"11\" width=\"5\" height=\"2\" fill=\"#A8CBF2\"/><rect x=\"16\" y=\"16\" width=\"1\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"16\" y=\"14\" width=\"3\" height=\"1\" fill=\"#A8CBF2\"/><rect x=\"17\" y=\"7\" width=\"3\" height=\"2\" fill=\"#A8CBF2\"/></svg>",MARS="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"9\" width=\"3\" height=\"3\" fill=\"#FF3B6B\"/><rect x=\"0\" y=\"8\" width=\"9\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"0\" y=\"7\" width=\"13\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"0\" y=\"12\" width=\"13\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"1\" y=\"5\" width=\"4\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"1\" y=\"14\" width=\"5\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"1\" y=\"6\" width=\"12\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"1\" y=\"13\" width=\"14\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"2\" y=\"4\" width=\"3\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"2\" y=\"15\" width=\"4\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"3\" y=\"9\" width=\"3\" height=\"3\" fill=\"#C22B51\"/><rect x=\"3\" y=\"3\" width=\"9\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"3\" y=\"16\" width=\"13\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"4\" y=\"2\" width=\"8\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"4\" y=\"17\" width=\"12\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"5\" y=\"4\" width=\"2\" height=\"2\" fill=\"#C22B51\"/><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"5\" y=\"18\" width=\"10\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"6\" y=\"14\" width=\"3\" height=\"2\" fill=\"#C22B51\"/><rect x=\"6\" y=\"9\" width=\"3\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"6\" y=\"11\" width=\"7\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"6\" y=\"10\" width=\"8\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"7\" y=\"0\" width=\"4\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"7\" y=\"4\" width=\"5\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"7\" y=\"5\" width=\"6\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"7\" y=\"19\" width=\"6\" height=\"1\" fill=\"#FF3B6B\"/><rect x=\"9\" y=\"8\" width=\"2\" height=\"2\" fill=\"#C22B51\"/><rect x=\"9\" y=\"14\" width=\"7\" height=\"2\" fill=\"#FF3B6B\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"11\" y=\"8\" width=\"3\" height=\"2\" fill=\"#FF3B6B\"/><rect x=\"11\" y=\"1\" width=\"4\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"12\" y=\"3\" width=\"3\" height=\"2\" fill=\"#C22B51\"/><rect x=\"12\" y=\"2\" width=\"4\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"13\" y=\"11\" width=\"2\" height=\"2\" fill=\"#C22B51\"/><rect x=\"13\" y=\"7\" width=\"2\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"13\" y=\"5\" width=\"6\" height=\"2\" fill=\"#FF7B8F\"/><rect x=\"14\" y=\"8\" width=\"1\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"14\" y=\"9\" width=\"6\" height=\"2\" fill=\"#FF7B8F\"/><rect x=\"15\" y=\"7\" width=\"2\" height=\"2\" fill=\"#C22B51\"/><rect x=\"15\" y=\"3\" width=\"2\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"15\" y=\"4\" width=\"3\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"15\" y=\"13\" width=\"4\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"15\" y=\"11\" width=\"5\" height=\"2\" fill=\"#FF7B8F\"/><rect x=\"16\" y=\"16\" width=\"1\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"16\" y=\"14\" width=\"3\" height=\"1\" fill=\"#FF7B8F\"/><rect x=\"17\" y=\"7\" width=\"3\" height=\"2\" fill=\"#FF7B8F\"/></svg>",EARTH="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 20 20\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"7\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"0\" y=\"11\" width=\"5\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"0\" y=\"9\" width=\"8\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"0\" y=\"8\" width=\"13\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"1\" y=\"5\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"1\" y=\"13\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"1\" y=\"14\" width=\"8\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"15\" width=\"7\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"2\" y=\"4\" width=\"9\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"3\" width=\"9\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"3\" y=\"16\" width=\"13\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"4\" y=\"5\" width=\"4\" height=\"3\" fill=\"#A6FF3D\"/><rect x=\"4\" y=\"2\" width=\"8\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"4\" y=\"17\" width=\"12\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"5\" y=\"11\" width=\"3\" height=\"3\" fill=\"#A6FF3D\"/><rect x=\"5\" y=\"1\" width=\"6\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"5\" y=\"18\" width=\"10\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"7\" y=\"0\" width=\"4\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"7\" y=\"19\" width=\"6\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"9\" width=\"2\" height=\"2\" fill=\"#A6FF3D\"/><rect x=\"8\" y=\"5\" width=\"3\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"6\" width=\"5\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"11\" width=\"5\" height=\"1\" fill=\"#2D7BFF\"/><rect x=\"8\" y=\"12\" width=\"7\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"9\" y=\"14\" width=\"4\" height=\"2\" fill=\"#A6FF3D\"/><rect x=\"10\" y=\"9\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"11\" y=\"0\" width=\"2\" height=\"1\" fill=\"#579AFF\"/><rect x=\"11\" y=\"4\" width=\"3\" height=\"2\" fill=\"#A6FF3D\"/><rect x=\"11\" y=\"1\" width=\"4\" height=\"1\" fill=\"#579AFF\"/><rect x=\"12\" y=\"2\" width=\"4\" height=\"1\" fill=\"#579AFF\"/><rect x=\"12\" y=\"3\" width=\"5\" height=\"1\" fill=\"#579AFF\"/><rect x=\"13\" y=\"14\" width=\"3\" height=\"2\" fill=\"#2D7BFF\"/><rect x=\"13\" y=\"8\" width=\"4\" height=\"4\" fill=\"#A6FF3D\"/><rect x=\"13\" y=\"6\" width=\"6\" height=\"1\" fill=\"#579AFF\"/><rect x=\"13\" y=\"7\" width=\"7\" height=\"1\" fill=\"#579AFF\"/><rect x=\"14\" y=\"4\" width=\"4\" height=\"1\" fill=\"#579AFF\"/><rect x=\"14\" y=\"5\" width=\"5\" height=\"1\" fill=\"#579AFF\"/><rect x=\"15\" y=\"13\" width=\"4\" height=\"1\" fill=\"#579AFF\"/><rect x=\"15\" y=\"12\" width=\"5\" height=\"1\" fill=\"#579AFF\"/><rect x=\"16\" y=\"16\" width=\"1\" height=\"1\" fill=\"#579AFF\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#579AFF\"/><rect x=\"16\" y=\"14\" width=\"3\" height=\"1\" fill=\"#579AFF\"/><rect x=\"17\" y=\"8\" width=\"3\" height=\"4\" fill=\"#579AFF\"/></svg>",COIN="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 21 21\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"7\" width=\"2\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"13\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"12\" width=\"7\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"9\" width=\"8\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"11\" width=\"8\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"10\" width=\"9\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"15\" width=\"4\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"14\" width=\"5\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"6\" width=\"11\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"5\" width=\"12\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"2\" y=\"7\" width=\"2\" height=\"2\" fill=\"#4C8BE6\"/><rect x=\"2\" y=\"16\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"2\" y=\"4\" width=\"11\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"3\" y=\"17\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"3\" y=\"3\" width=\"13\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"4\" y=\"7\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"4\" y=\"8\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"4\" y=\"2\" width=\"4\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"hi\" x=\"4\" y=\"16\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"4\" y=\"18\" width=\"13\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"hi\" x=\"5\" y=\"15\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"5\" y=\"17\" width=\"4\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"5\" y=\"1\" width=\"11\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"5\" y=\"19\" width=\"11\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"hi\" x=\"6\" y=\"14\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"6\" y=\"7\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"6\" y=\"13\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"7\" y=\"0\" width=\"7\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"7\" y=\"20\" width=\"7\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"hi\" x=\"7\" y=\"8\" width=\"7\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"7\" y=\"12\" width=\"7\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"8\" y=\"16\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"8\" y=\"2\" width=\"1\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"8\" y=\"15\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"8\" y=\"9\" width=\"5\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"8\" y=\"11\" width=\"5\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"9\" y=\"14\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"9\" y=\"10\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"9\" y=\"16\" width=\"6\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"9\" y=\"2\" width=\"8\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"10\" y=\"13\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"10\" y=\"7\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"10\" y=\"15\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"11\" y=\"14\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"hi\" x=\"11\" y=\"13\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"11\" y=\"7\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"12\" y=\"10\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"12\" y=\"6\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"12\" y=\"14\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"13\" y=\"9\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"13\" y=\"15\" width=\"3\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"13\" y=\"5\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"13\" y=\"4\" width=\"4\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"13\" y=\"11\" width=\"5\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"14\" y=\"13\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"14\" y=\"8\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"14\" y=\"10\" width=\"7\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"14\" y=\"12\" width=\"7\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"15\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"15\" y=\"6\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"15\" y=\"16\" width=\"3\" height=\"2\" fill=\"#4C8BE6\"/><rect x=\"15\" y=\"14\" width=\"5\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"15\" y=\"9\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"15\" y=\"13\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"16\" y=\"5\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"16\" y=\"3\" width=\"2\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"16\" y=\"15\" width=\"2\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"16\" y=\"7\" width=\"5\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"17\" y=\"4\" width=\"1\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"17\" y=\"6\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"18\" y=\"11\" width=\"1\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"18\" y=\"4\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"18\" y=\"16\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"18\" y=\"5\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"18\" y=\"15\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"19\" y=\"11\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/></svg>",COINS="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 11 11\" shape-rendering=\"crispEdges\"><rect x=\"0\" y=\"4\" width=\"1\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"0\" y=\"3\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"7\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"0\" y=\"5\" width=\"4\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"8\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"4\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"1\" y=\"2\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"2\" y=\"9\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"2\" y=\"8\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"2\" y=\"1\" width=\"6\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"3\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"3\" y=\"3\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"3\" y=\"7\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"3\" y=\"0\" width=\"5\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"3\" y=\"10\" width=\"5\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"4\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"4\" y=\"8\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"4\" y=\"4\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"4\" y=\"6\" width=\"3\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"4\" y=\"9\" width=\"5\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"5\" y=\"7\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"5\" y=\"3\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"5\" y=\"8\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect class=\"hi\" x=\"5\" y=\"5\" width=\"1\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"6\" y=\"5\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"6\" y=\"8\" width=\"2\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"6\" y=\"3\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect class=\"hi\" x=\"6\" y=\"7\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"7\" y=\"4\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect class=\"hi\" x=\"7\" y=\"2\" width=\"2\" height=\"1\" fill=\"#FFFFFF\"/><rect x=\"7\" y=\"5\" width=\"4\" height=\"2\" fill=\"#7FB6FF\"/><rect x=\"8\" y=\"3\" width=\"1\" height=\"1\" fill=\"#1E4FCC\"/><rect x=\"8\" y=\"1\" width=\"1\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"8\" y=\"8\" width=\"1\" height=\"1\" fill=\"#4C8BE6\"/><rect x=\"8\" y=\"4\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"8\" y=\"7\" width=\"3\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"9\" y=\"2\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"9\" y=\"8\" width=\"1\" height=\"1\" fill=\"#7FB6FF\"/><rect x=\"9\" y=\"3\" width=\"2\" height=\"1\" fill=\"#7FB6FF\"/></svg>";
