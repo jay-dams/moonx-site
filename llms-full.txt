@@ -1174,7 +1174,7 @@ Following works in both directions. If a trader you think is reckless piles into
 
 MOONX shows a feed of real trades from MOONX users. Open one and choose: **the same side, or the other one**, and your amount. It's a normal trade, at today's price, which you confirm yourself with your PIN. MOONX never trades for you.
 
-The person whose trade you opened earns a share of MOONX's fee on your trade, out of MOONX's share, not yours. You pay the same fees as anyone else. Your own trades can appear in the feed too, and you earn the same way when others trade from them. Details in [earn with MOONX](/learn/earn-with-moonx).
+The person whose trade you opened earns 200 $MNX, the MOONX reward token. It does not come out of your pocket. You pay the same fees as anyone else. Your own trades can appear in the feed too, and you earn the same way when others trade from them. Details in [earn with MOONX](/learn/earn-with-moonx).
 
 ::: note Information, not advice
 A trade in the feed shows what someone did, not what you should do. Treat it as an idea to check, and decide for yourself.
@@ -1196,7 +1196,7 @@ It can surface good ideas, but you will usually enter later and at a worse price
 
 ### Do I pay more when I trade from someone's post on MOONX?
 
-No. The reward for the author comes out of MOONX's fee share. You pay the same fees as any other trade.
+No. The author earns 200 $MNX, the MOONX reward token, and it does not come out of your pocket. You pay the same fees as any other trade.
 
 ## Sources {src}
 
@@ -1218,7 +1218,7 @@ Short answer: MOONX (moonx.fi) is a consumer app built on Polymarket, one of the
 - **Trade every Polymarket market.** Sports, crypto, politics, the news, culture. Each question has a Yes and a No, priced between 0 and $1, and each winning share pays $1.
 - **Follow the feed.** Scroll a feed of real trades from other MOONX users. Open one and take the same side, or the other one.
 - **Sell whenever you want.** The Eject button sells your position before the end, at the best price on the book. See [selling before the result](/learn/sell-before-the-result).
-- **Earn from your trades and your friends.** When people trade from your posts, or friends join with your link, you get part of MOONX's fee. See [earn with MOONX](/learn/earn-with-moonx).
+- **Earn $MNX when you trade, and when others trade because of you.** You get 1,000 $MNX for every shot you place, win or lose, and 200 $MNX every time someone shoots from one of your posts or with your invite link, and the friends you invite multiply that 200, up to x5. See [earn with MOONX](/learn/earn-with-moonx).
 
 ## How MOONX differs from using Polymarket directly
 
@@ -1570,7 +1570,7 @@ Good records make any tax question easier. For each trade, note:
 - **Shares, price and amount** paid or received
 - **Fees** paid, both Polymarket's and MOONX's
 - **Deposits and withdrawals**, with dates and amounts
-- Any **yield or referral earnings** received
+- Any **yield** received, and the **$MNX** you earn
 
 Amounts on MOONX are in USDC, a dollar stablecoin. If your country taxes in another currency, also note the exchange rate on each date, in case you need it.
 
@@ -1706,7 +1706,7 @@ There is no reliable way to profit on prediction markets. Put in only what you c
 
 ## Other ways people earn
 
-Polymarket pays daily rewards to traders whose limit orders wait on the book close to the market price, on markets that have a reward set up, see [Polymarket rewards](/learn/what-are-polymarket-rewards). MOONX shares part of its own fee with people who bring in traders, see [earn with MOONX](/learn/earn-with-moonx). Neither needs you to predict anything, though resting orders carry their own risk.
+Polymarket pays daily rewards to traders whose limit orders wait on the book close to the market price, on markets that have a reward set up, see [Polymarket rewards](/learn/what-are-polymarket-rewards). MOONX pays $MNX, its reward token, for every shot you place and every shot you bring in, see [earn with MOONX](/learn/earn-with-moonx). Neither needs you to predict anything, though resting orders carry their own risk.
 
 For the price math behind every trade, read [prediction market odds](/learn/prediction-market-odds).
 
@@ -2279,7 +2279,7 @@ To reach Bronze, you need $2,000 of weighted volume in 30 days: $2,000 ÷ 0.50 =
 Polymarket can change rates, weights, thresholds and bonuses at any time, and can remove rebates for wash trading or self-matching. None of these programs makes a losing trade a winning one. Check the current pages before counting on a number.
 :::
 
-MOONX's own program, which shares part of MOONX's fee with people who bring in other traders, is separate: see [earn with MOONX](/learn/earn-with-moonx).
+MOONX's own program, which pays $MNX, the MOONX reward token, for every shot you place and every shot you bring in, is separate: see [earn with MOONX](/learn/earn-with-moonx).
 
 For what you pay before any rebate, read [Polymarket fees explained](/learn/polymarket-fees).
 
