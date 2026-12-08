@@ -825,6 +825,15 @@ if(n<Date.parse(cfg.opens_at))return"pre";
 if(n>Date.parse(cfg.ends_at))return"post";
 return"open"}
 
+var K0=null,P0=null;
+function soon(){return phase()==="pre"&&!hasPass()}
+function atTxt(i){var d=new Date(i);return dayShort(d.toISOString())+", "+d.getUTCHours()+":"+("0"+d.getUTCMinutes()).slice(-2)+" UTC"}
+function preHero(){var b=$("start");if(!b||phase()==="post")return;
+if(K0===null)K0=[$("hKick").textContent,b.textContent];
+var s=soon();
+$("hKick").textContent=s?"LAUNCH PASS · OPENS SOON":K0[0];
+b.disabled=s;b.textContent=s?"Opens "+atTxt(cfg.opens_at):K0[1];
+$("chk").parentNode.hidden=s;if(s)$("back").hidden=true}
 function live(){return Date.now()>=Date.parse(cfg.launch_at||FALL.launch_at)}
 function closedHero(){
 if(phase()!=="post"||flying())return;
@@ -836,6 +845,7 @@ if(lv)$("hSx").innerHTML="<b>$MNX</b> is the MOONX token. It trades on <b>Bankr<
 $("start").textContent="Take a shot"}
 function tick(){closedHero();var el=$("tick");if(!el)return;
 var p=phase();
+if(P0!==null&&P0!==p){P0=p;render()}P0=p;preHero();
 if(p==="post"){el.textContent=live()?"Passes are closed. $MNX is live on Bankr.":"Passes are closed. $MNX launches "+launchTxt()+" on Bankr.";return}
 var t=p==="pre"?Date.parse(cfg.opens_at):Date.parse(cfg.ends_at);
 var s=Math.max(0,t-Date.now());
@@ -960,7 +970,7 @@ h+='<li class="mv'+(ok?" done":"")+(rej?" rej":"")+(q.core?"":" xtra")+'" data-s
 '<span class="ix mono">'+(st==="approved"?"✓":ok?"•":(q.core?(i+1):"★"))+'</span>'+
 '<div><h3>'+esc(q.title)+(q.core?"":' <em class="bdg mono">BONUS +'+num(q.reward)+'</em>')+'</h3><p>'+esc(rej?(q.note||"Not approved. Send it again."):q.hint)+'</p></div>'+
 (ok?'<span class="gain mono">'+gain+'</span>':
-'<button class="btn go" type="button" data-go="'+esc(q.slug)+'">'+esc(btnLab(q))+'</button>')+
+'<button class="btn go" type="button"'+(soon()?" disabled":"")+' data-go="'+esc(q.slug)+'">'+esc(btnLab(q))+'</button>')+
 (ok?"":'<div class="proof" data-pr="'+esc(q.slug)+'">'+
 '<input type="url" inputmode="url" placeholder="Paste the link to your post" aria-label="Paste the link to your post">'+
 '<button class="btn go" type="button" data-send="'+esc(q.slug)+'">Send</button></div>')+
@@ -1002,7 +1012,8 @@ $("done").hidden=!fl;
 var shut=phase()==="post"&&!op;
 $("pillWrap").hidden=shut;$("hero").querySelector(".read").hidden=shut;
 if(shut){$("act1").hidden=true;$("open").hidden=true;$("ctaWrap").hidden=false}
-hud()}
+if(soon()){$("open").hidden=true;$("ctaWrap").hidden=false}
+preHero();hud()}
 
 function hud(){
 var vis=true;
@@ -1314,6 +1325,7 @@ $("tQ").innerHTML=esc(s[0])+"\n<b>moonx.fi/pass</b>";
 $("tier").classList.add("on");beep(660,.2);buzz([30,40,30])}
 
 function needPass(){
+if(soon())return;
 started=true;
 $("open").hidden=false;
 $("sheet").hidden=false;
@@ -1323,6 +1335,7 @@ setTimeout(function(){try{$("hd").focus()}catch(e){}},460)}
 function wire(){
 $("start").addEventListener("click",function(){
 if(phase()==="post"){location.href=appUrl("/");return}
+if(soon())return;
 started=true;beep(520,.08);
 if(!hasPass()){needPass();return}
 renderHud();$("act1").scrollIntoView({behavior:RM?"auto":"smooth",block:"start"})});
@@ -1405,6 +1418,7 @@ bx.classList.remove("on");
 sendBoost(pid2,bx.dataset.act||"reply",v,mb)}})}
 
 function demoCfg(){var n=Date.now();
+if(DEMO==="soon")return Object.assign({},FALL,{opens_at:new Date(n+22*36e5+50*6e4).toISOString(),ends_at:new Date(n+7*864e5).toISOString(),launch_at:new Date(n+8*864e5).toISOString()});
 if(DEMO==="closed")return Object.assign({},FALL,{opens_at:new Date(n-7*864e5).toISOString(),ends_at:new Date(n-36e5).toISOString(),launch_at:new Date(n+6*36e5).toISOString()});
 if(DEMO==="live")return Object.assign({},FALL,{opens_at:new Date(n-9*864e5).toISOString(),ends_at:new Date(n-2*864e5).toISOString(),launch_at:new Date(n-864e5).toISOString()});
 return Object.assign({},FALL,{opens_at:new Date(n-864e5).toISOString(),
@@ -1473,6 +1487,8 @@ return DEMO?null:(hasPass()?null:catalogue())})
 .then(function(){
 if(flying())reveal();
 render();tick();
+var wait=Date.parse(cfg.opens_at)-Date.now();
+if(wait>0&&wait<2e9)setTimeout(tick,wait+1500);
 if(!DEMO)return refresh()})
 .then(function(){if(DEMO&&flying())showStatus({status:"pending"})});
 setInterval(function(){tick();renderBoost()},3e4);
