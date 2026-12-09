@@ -307,6 +307,11 @@ export default {
             o.last = l[l.length - 1] || null;
             o.cursor = suite(d);
             o.pag = d && d.pagination;
+            if (o.cursor) {
+              const d2 = await pm(PM_D + "/v2/activity?user=" + p.addr + "&type=TRADE&limit=500&cursor=" + encodeURIComponent(o.cursor));
+              const l2 = liste(d2);
+              o.p2 = { n: l2.length, first: l2[0] && l2[0].timestamp, last: l2.length && l2[l2.length - 1].timestamp };
+            }
           }
         } catch (e) { o.err = String(e.message || e); }
         return new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
