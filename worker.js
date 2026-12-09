@@ -90,6 +90,113 @@ async function visage(nom, sport, id) {
   return null;
 }
 
+
+const PM_G = "https://gamma-api.polymarket.com";
+const PM_D = "https://data-api.polymarket.com";
+const JOUR = 86400;
+
+async function pm(u) {
+  const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } });
+  if (!r.ok) throw new Error("pm " + r.status);
+  return await r.json();
+}
+function liste(d) {
+  if (Array.isArray(d)) return d;
+  for (const k of ["data", "activity", "activities", "items", "results", "history"]) {
+    if (d && Array.isArray(d[k])) return d[k];
+  }
+  return [];
+}
+function suite(d) {
+  if (!d || Array.isArray(d)) return null;
+  const c = d.next_cursor ?? d.nextCursor ?? d.cursor ?? d.next ?? null;
+  return c === "" || c === "LTE=" ? null : c;
+}
+function quand(x) {
+  const t = x.timestamp ?? x.time ?? x.created_at ?? x.createdAt ?? x.block_timestamp;
+  const n = typeof t === "number" ? t : Number(t);
+  if (Number.isFinite(n) && n > 0) return n > 1e12 ? n / 1000 : n;
+  const p = Date.parse(t);
+  return Number.isFinite(p) ? p / 1000 : 0;
+}
+function sens(x) { return String(x.side ?? x.SIDE ?? x.trade_side ?? "").toUpperCase(); }
+function trace(x) { return x.transaction_hash ?? x.transactionHash ?? x.tx_hash ?? x.txHash ?? x.hash ?? null; }
+
+function lire(q) {
+  q = String(q || "").trim().slice(0, 200);
+  const a = q.match(/0x[0-9a-fA-F]{40}/);
+  if (a) return { addr: a[0].toLowerCase() };
+  let n = q.replace(/^https?:\/\/(www\.)?polymarket\.com\//i, "").replace(/^profile\//i, "")
+    .replace(/^@/, "").replace(/[\/?#].*$/, "").trim();
+  if (!/^[A-Za-z0-9_.\-]{1,42}$/.test(n)) return null;
+  return { name: n };
+}
+
+async function profil(q) {
+  const k = lire(q);
+  if (!k) return null;
+  if (k.addr) {
+    let p = null;
+    try { p = await pm(PM_G + "/public-profile?address=" + k.addr); } catch { p = null; }
+    const w = (p && (p.proxyWallet || p.proxy_wallet)) || k.addr;
+    const nom = p && (p.name || p.pseudonym) && !/^0x[0-9a-f]{40}/i.test(p.name || "") ? (p.name || p.pseudonym) : null;
+    return { addr: String(w).toLowerCase(), name: nom };
+  }
+  const d = await pm(PM_G + "/public-search?q=" + encodeURIComponent(k.name) + "&search_profiles=true&limit_per_type=20");
+  const ps = (d && (d.profiles || d.users)) || [];
+  const bas = k.name.toLowerCase();
+  const t = ps.find((p) => String(p.name || "").toLowerCase() === bas)
+    || ps.find((p) => String(p.pseudonym || "").toLowerCase() === bas);
+  const w = t && (t.proxyWallet || t.proxy_wallet || t.address);
+  if (!w) return null;
+  return { addr: String(w).toLowerCase(), name: t.name || k.name };
+}
+
+async function compte(addr) {
+  const depuis = Date.now() / 1000 - 30 * JOUR;
+  const vus = new Set();
+  let c = null, pages = 0, fini = false;
+  while (pages < 20) {
+    const u = PM_D + "/v2/activity?user=" + addr + "&type=TRADE&limit=500" + (c ? "&cursor=" + encodeURIComponent(c) : "");
+    const d = await pm(u);
+    const l = liste(d);
+    pages++;
+    for (const x of l) {
+      const t = quand(x);
+      if (t && t < depuis) { fini = true; continue; }
+      if (x.type && String(x.type).toUpperCase() !== "TRADE") continue;
+      if (sens(x) !== "BUY") continue;
+      vus.add(trace(x) || JSON.stringify([t, x.asset ?? x.asset_id ?? "", x.size ?? ""]));
+    }
+    c = suite(d);
+    if (fini || !c || !l.length) { fini = true; break; }
+  }
+  return { shots: vus.size, plus: !fini };
+}
+
+async function verifie(q, ctx) {
+  const k = lire(q);
+  if (!k) return { ok: false, err: "bad" };
+  const clef = new Request("https://moonx.fi/_check/v1/" + encodeURIComponent((k.addr || k.name).toLowerCase()));
+  const cache = caches.default;
+  const vu = await cache.match(clef);
+  if (vu) return await vu.json();
+  let out;
+  try {
+    const p = await profil(q);
+    if (!p) out = { ok: false, err: "notfound" };
+    else {
+      const n = await compte(p.addr);
+      out = { ok: true, name: p.name, addr: p.addr, shots: n.shots, plus: n.plus, mnx: n.shots * 1000 };
+    }
+  } catch (e) {
+    return { ok: false, err: "upstream" };
+  }
+  ctx.waitUntil(cache.put(clef, new Response(JSON.stringify(out),
+    { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } })));
+  return out;
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -170,6 +277,33 @@ export default {
       const type = up.headers.get("content-type") || "";
       if (!type.startsWith("image/")) return new Response("not an image", { status: 415 });
       return new Response(up.body, { status: 200, headers: ENTETES(type) });
+    }
+
+    if (url.pathname === "/api/check") {
+      const q = url.searchParams.get("u") || "";
+      if (url.searchParams.get("d") === "1") {
+        const k = lire(q);
+        const o = { k };
+        try {
+          const p = await profil(q);
+          o.p = p;
+          if (p) {
+            const d = await pm(PM_D + "/v2/activity?user=" + p.addr + "&type=TRADE&limit=500");
+            o.top = Array.isArray(d) ? "array" : Object.keys(d || {});
+            const l = liste(d);
+            o.n = l.length;
+            o.first = l[0] || null;
+            o.last = l[l.length - 1] || null;
+            o.cursor = suite(d);
+          }
+        } catch (e) { o.err = String(e.message || e); }
+        return new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+      }
+      const out = await verifie(q, ctx);
+      return new Response(JSON.stringify(out), {
+        status: out.ok || out.err === "notfound" ? 200 : out.err === "bad" ? 400 : 502,
+        headers: { "content-type": "application/json", "cache-control": "no-store" },
+      });
     }
 
     return env.ASSETS.fetch(request);
