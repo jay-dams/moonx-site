@@ -153,15 +153,17 @@ function show(q,r){
  try{history.replaceState(null,"","/check?u="+encodeURIComponent(q)+(new URLSearchParams(location.search).get("c")?"&c="+encodeURIComponent(new URLSearchParams(location.search).get("c")):""))}catch(e){}
  if(window.MOONX_EVENT)window.MOONX_EVENT("stack_check",{shots:n});
 }
-function run(q){
- q=String(q||"").trim();if(!q)return;
- $("u").value=q;$("go").disabled=true;$("go").textContent="Counting";say("Counting your shots on Polymarket…");$("res").hidden=true;
+function run(q,n){
+ q=String(q||"").trim();if(!q)return;n=n||0;
+ if(!n){$("u").value=q;$("go").disabled=true;$("go").textContent="Counting";say("Counting your shots on Polymarket…");$("res").hidden=true}
+ var fin=function(){$("go").disabled=false;$("go").textContent="Check"};
+ var lent=function(){if(n<3){say("Polymarket is busy. Still counting…");setTimeout(function(){run(q,n+1)},[4000,8000,15000][n]);return}say("Polymarket is slow to answer right now. Try again in a minute.",true);fin()};
  fetch("/api/check?u="+encodeURIComponent(q)).then(function(r){return r.json().catch(function(){return{ok:false,err:"upstream"}})}).then(function(r){
-  if(r.ok){say("");show(q,r);return}
-  if(r.err==="notfound")say("We could not find that Polymarket username. Try the wallet address from your Polymarket profile (0x…).",true);
-  else if(r.err==="bad")say("Enter a Polymarket username or a wallet address (0x…).",true);
-  else say("Polymarket is slow to answer right now. Try again in a minute.",true);
- }).catch(function(){say("Polymarket is slow to answer right now. Try again in a minute.",true)}).then(function(){$("go").disabled=false;$("go").textContent="Check"});
+  if(r.ok){say("");show(q,r);fin();return}
+  if(r.err==="notfound"){say("We could not find that Polymarket username. Try the wallet address from your Polymarket profile (0x…).",true);fin()}
+  else if(r.err==="bad"){say("Enter a Polymarket username or a wallet address (0x…).",true);fin()}
+  else lent();
+ }).catch(lent);
 }
 $("f").addEventListener("submit",function(e){e.preventDefault();run($("u").value)});
 $("copy").addEventListener("click",function(){var b=this,u=link(last||$("u").value.trim());

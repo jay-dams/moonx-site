@@ -202,7 +202,7 @@ async function verifie(q, ctx) {
       if (n.part) age = 60;
     }
   } catch (e) {
-    return { ok: false, err: "upstream" };
+    return { ok: false, err: "upstream", why: String((e && e.message) || e).slice(0, 40) };
   }
   ctx.waitUntil(cache.put(clef, new Response(JSON.stringify(out),
     { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + age } })));
