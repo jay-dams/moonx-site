@@ -446,12 +446,21 @@ export default {
       const cache = caches.default;
       const vu = await cache.match(clef);
       if (vu) return vu;
-      const r = q ? await verifie(q, ctx) : null;
-      const age = !q || (r && (r.ok || r.err === "notfound")) ? 600 : 60;
-      const rep = new Response(await carte(env, r), {
-        headers: { "content-type": "image/png", "cache-control": "public, max-age=" + age },
-      });
-      ctx.waitUntil(cache.put(clef, rep.clone()));
+      let r = null, corps = null, err = "";
+      try {
+        r = q ? await verifie(q, ctx) : null;
+        corps = await carte(env, r);
+      } catch (e) {
+        err = String((e && e.message) || e).slice(0, 120);
+        CARTE = null;
+        try { corps = await carte(env, null); r = null; } catch { corps = null; }
+      }
+      if (!corps) return Response.redirect("https://moonx.fi/og-image-v2.png", 302);
+      const age = err ? 30 : !q || (r && (r.ok || r.err === "notfound")) ? 600 : 60;
+      const h = { "content-type": "image/png", "cache-control": "public, max-age=" + age };
+      if (err) h["x-check"] = err;
+      const rep = new Response(corps, { headers: h });
+      if (!err) ctx.waitUntil(cache.put(clef, rep.clone()));
       return rep;
     }
 
