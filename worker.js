@@ -294,7 +294,7 @@ async function png(c, img) {
 }
 function nombre(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
 function qui(r) {
-  if (r.name) return "@" + r.name;
+  if (r.name) return r.name;
   return r.addr.slice(0, 6) + "…" + r.addr.slice(-4);
 }
 function textes(r) {
@@ -429,7 +429,7 @@ export default {
       const img = "https://moonx.fi/check/card.png?u=" + encodeURIComponent(q);
       const lien = "https://moonx.fi/check?u=" + encodeURIComponent(q);
       const k = lire(q);
-      const nom = k.name ? "@" + k.name : k.addr.slice(0, 6) + "\u2026" + k.addr.slice(-4);
+      const nom = k.name ? k.name : k.addr.slice(0, 6) + "\u2026" + k.addr.slice(-4);
       const titre = nom + " on MOONX Stack Check: what 30 days of Polymarket shots would have stacked";
       const fixe = (v) => ({ element(e) { e.setAttribute("content", v); } });
       return new HTMLRewriter()
@@ -442,7 +442,7 @@ export default {
 
     if (url.pathname === "/check/card.png") {
       const q = (url.searchParams.get("u") || "").trim().slice(0, 200);
-      const clef = new Request("https://moonx.fi/_card/v1/" + encodeURIComponent(q.toLowerCase()));
+      const clef = new Request("https://moonx.fi/_card/v2/" + encodeURIComponent(q.toLowerCase()));
       const cache = caches.default;
       const vu = await cache.match(clef);
       if (vu) return vu;

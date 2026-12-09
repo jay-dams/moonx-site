@@ -128,7 +128,7 @@ function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function startUrl(){return Date.now()<=PASS_END?"/pass?c=check":"/?c=check"}
 function link(q){return "https://moonx.fi/check?u="+encodeURIComponent(q)}
 function say(t,err){var m=$("msg");m.textContent=t;m.className="msg"+(err?" err":"");m.hidden=!t}
-function who(r){return r.name?"@"+r.name:r.addr.slice(0,6)+"…"+r.addr.slice(-4)}
+function who(r){return r.name?r.name:r.addr.slice(0,6)+"…"+r.addr.slice(-4)}
 function show(q,r){
  last=q;
  var n=r.shots,plus=r.plus?"+":"";
