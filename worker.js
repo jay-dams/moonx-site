@@ -466,6 +466,13 @@ export default {
 
     if (url.pathname === "/api/check") {
       const q = url.searchParams.get("u") || "";
+      if (url.searchParams.get("d") === "3") {
+        const o = {};
+        for (const u of [PM_D + "/v2/trades?limit=200", PM_D + "/trades?limit=200", PM_D + "/v2/activity?limit=200&type=TRADE"]) {
+          try { const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } }); const t = await r.text(); let w = []; try { const j = JSON.parse(t); const l = Array.isArray(j) ? j : (j.data || []); w = [...new Set(l.map((x) => x.proxyWallet || x.proxy_wallet).filter(Boolean))]; } catch {} o[u] = { s: r.status, w, t: w.length ? "" : t.slice(0, 300) }; } catch (e) { o[u] = { e: String(e) }; }
+        }
+        return new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+      }
       if (url.searchParams.get("d") === "2") {
         const o = {};
         const brut = async (u) => { try { const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } }); const t = await r.text(); return { s: r.status, t: t.slice(0, 1800) }; } catch (e) { return { e: String(e) }; } };
