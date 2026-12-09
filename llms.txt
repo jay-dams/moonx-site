@@ -45,7 +45,7 @@ Polymarket, winnings come back to the same wallet, and money can be withdrawn at
 - [What is MOONX? The social app to trade on Polymarket](https://moonx.fi/learn/what-is-moonx): The app in one page: what it does, how it differs from using Polymarket directly, what it costs, who runs it.
 - [Your first trade on MOONX, step by step](https://moonx.fi/learn/first-trade-on-moonx): Email, wallet, card deposit, Yes or No, Eject: the whole path.
 - [Your MOONX wallet: who holds the keys, and what you must keep](https://moonx.fi/learn/moonx-wallet): Keys on your device, one backup file and a password, a PIN per device, and what can't be recovered.
-- [Earn with MOONX: $MNX on every shot you place](https://moonx.fi/learn/earn-with-moonx): 1,000 $MNX for every shot you place, and 200 $MNX on every shot of the friends you invite, up to x5. Hold your drop all month: +50% on the next one.
+- [Earn with MOONX: $MNX on every shot you place](https://moonx.fi/learn/earn-with-moonx): 1,000 $MNX for every shot you place, 200 $MNX every time someone shoots because of you, and up to x5 on the shots of the friends you invite. Hold your drop all month: +50% on the next one.
 
 Quick answers:
 
