@@ -145,7 +145,7 @@ function show(q,r){
   $("big").innerHTML=fmt(r.mnx)+plus+" <small>$MNX</small>";
   $("wh").textContent="that's what these shots would have stacked.";
  }
- $("fine").textContent="Counted from public Polymarket data: your buys in the last 30 days, one per transaction"+(r.plus?", up to 10,000 trades":"")+". A calculation, not a balance: nothing has been credited to anyone.";
+ $("fine").textContent="Counted from public Polymarket data: your buys in the last 30 days, one per transaction"+(r.plus?" (the + means at least this many)":"")+". A calculation, not a balance: nothing has been credited to anyone.";
  var t=n?"My last 30 days of Polymarket shots would have stacked "+fmt(r.mnx)+plus+" $MNX on @moonxfi. Check yours:":"0 Polymarket shots in 30 days. My first one on @moonxfi = 1,000 $MNX. Check yours:";
  $("share").href="https://x.com/intent/post?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(link(q)+"&c=share");
  $("card").src="/check/card.png?u="+encodeURIComponent(q);

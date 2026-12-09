@@ -99,9 +99,9 @@ async function pm(u) {
   for (let i = 0; ; i++) {
     const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } });
     if (r.ok) return await r.json();
-    if ((r.status === 429 || r.status >= 500) && i < 2) {
+    if ((r.status === 429 || r.status >= 500) && i < 4) {
       await r.body?.cancel();
-      const w = Math.min(4, Number(r.headers.get("retry-after")) || 1 + i);
+      const w = Math.min(8, Number(r.headers.get("retry-after")) || [1, 2, 3, 5][i]);
       await new Promise((ok) => setTimeout(ok, w * 1000));
       continue;
     }
@@ -135,7 +135,8 @@ function lire(q) {
   q = String(q || "").trim().slice(0, 200);
   const a = q.match(/0x[0-9a-fA-F]{40}/);
   if (a) return { addr: a[0].toLowerCase() };
-  let n = q.replace(/^https?:\/\/(www\.)?polymarket\.com\//i, "").replace(/^profile\//i, "")
+  try { q = decodeURIComponent(q); } catch {}
+  let n = q.replace(/^(https?:\/\/)?(www\.)?polymarket\.com\//i, "").replace(/^profile\//i, "")
     .replace(/^@/, "").replace(/[\/?#].*$/, "").trim();
   if (!/^[A-Za-z0-9_.\-]{1,42}$/.test(n)) return null;
   return { name: n };
@@ -167,7 +168,8 @@ async function compte(addr) {
   let c = null, pages = 0, fini = false;
   while (pages < 20) {
     const u = PM_D + "/v2/activity?user=" + addr + "&type=TRADE&limit=500" + (c ? "&cursor=" + encodeURIComponent(c) : "");
-    const d = await pm(u);
+    let d;
+    try { d = await pm(u); } catch (e) { if (!pages) throw e; return { shots: vus.size, plus: true, part: true }; }
     const l = liste(d);
     pages++;
     for (const x of l) {
@@ -190,19 +192,20 @@ async function verifie(q, ctx) {
   const cache = caches.default;
   const vu = await cache.match(clef);
   if (vu) return await vu.json();
-  let out;
+  let out, age = 600;
   try {
     const p = await profil(q);
     if (!p) out = { ok: false, err: "notfound" };
     else {
       const n = await compte(p.addr);
       out = { ok: true, name: p.name, addr: p.addr, shots: n.shots, plus: n.plus, mnx: n.shots * 1000 };
+      if (n.part) age = 60;
     }
   } catch (e) {
     return { ok: false, err: "upstream" };
   }
   ctx.waitUntil(cache.put(clef, new Response(JSON.stringify(out),
-    { headers: { "content-type": "application/json", "cache-control": "public, max-age=600" } })));
+    { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + age } })));
   return out;
 }
 
@@ -466,22 +469,6 @@ export default {
 
     if (url.pathname === "/api/check") {
       const q = url.searchParams.get("u") || "";
-      if (url.searchParams.get("d") === "3") {
-        const o = {};
-        for (const u of [PM_D + "/v2/trades?limit=200", PM_D + "/trades?limit=200", PM_D + "/v2/activity?limit=200&type=TRADE"]) {
-          try { const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } }); const t = await r.text(); let w = []; try { const j = JSON.parse(t); const l = Array.isArray(j) ? j : (j.data || []); w = [...new Set(l.map((x) => x.proxyWallet || x.proxy_wallet).filter(Boolean))]; } catch {} o[u] = { s: r.status, w, t: w.length ? "" : t.slice(0, 300) }; } catch (e) { o[u] = { e: String(e) }; }
-        }
-        return new Response(JSON.stringify(o), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
-      }
-      if (url.searchParams.get("d") === "2") {
-        const o = {};
-        const brut = async (u) => { try { const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } }); const t = await r.text(); return { s: r.status, t: t.slice(0, 1800) }; } catch (e) { return { e: String(e) }; } };
-        o.profile = await brut(PM_G + "/public-profile?address=" + q);
-        o.search = await brut(PM_G + "/public-search?q=" + q + "&search_profiles=true&limit_per_type=5");
-        o.act = await brut(PM_D + "/v2/activity?user=" + q + "&limit=2");
-        o.v1prof = await brut(PM_D + "/v1/profile?address=" + q);
-        return new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
-      }
       const out = await verifie(q, ctx);
       if (out.ok || out.err === "notfound") ctx.waitUntil(compteur());
       return new Response(JSON.stringify(out), {
