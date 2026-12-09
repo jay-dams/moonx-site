@@ -290,7 +290,9 @@ export default {
               const r = await fetch(PM_G + "/public-search?q=" + encodeURIComponent(k.name) + "&search_profiles=true&limit_per_type=20", { headers: { "user-agent": UA, accept: "application/json" } });
               o.sStatus = r.status;
               const t = await r.text();
-              o.sRaw = t.slice(0, 1500);
+              const j = JSON.parse(t);
+              o.sKeys = Object.keys(j || {});
+              o.sProfiles = (j.profiles || j.users || []).slice(0, 4);
             } catch (e) { o.sErr = String(e.message || e); }
           }
           const p = await profil(q);
