@@ -204,8 +204,10 @@ async function verifie(q, ctx) {
   } catch (e) {
     return { ok: false, err: "upstream", why: String((e && e.message) || e).slice(0, 40) };
   }
-  ctx.waitUntil(cache.put(clef, new Response(JSON.stringify(out),
+  const garde = (c) => ctx.waitUntil(cache.put(c, new Response(JSON.stringify(out),
     { headers: { "content-type": "application/json", "cache-control": "public, max-age=" + age } })));
+  garde(clef);
+  if (out.ok && out.addr !== k.addr) garde(new Request("https://moonx.fi/_check/v1/" + out.addr));
   return out;
 }
 
