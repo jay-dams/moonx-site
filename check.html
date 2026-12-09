@@ -1,0 +1,175 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Stack Check | What would your Polymarket shots have stacked? | MOONX</title>
+<meta name="description" content="Enter your Polymarket username or wallet. See how many shots you took in the last 30 days, and what they would have stacked on MOONX: 1,000 $MNX a shot, win or lose.">
+<link rel="canonical" href="https://moonx.fi/check">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://moonx.fi/check">
+<meta property="og:title" content="Stack Check: what would your Polymarket shots have stacked?">
+<meta property="og:description" content="Your last 30 days of Polymarket shots, counted. On MOONX every shot earns 1,000 $MNX, win or lose.">
+<meta property="og:image" content="https://moonx.fi/check/card.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="675">
+<meta property="og:image:alt" content="MOONX Stack Check: what your last 30 days of Polymarket shots would have stacked in $MNX.">
+<meta name="twitter:image:alt" content="MOONX Stack Check: what your last 30 days of Polymarket shots would have stacked in $MNX.">
+<meta name="twitter:image" content="https://moonx.fi/check/card.png">
+<meta property="og:site_name" content="MOONX">
+<meta property="og:locale" content="en_US">
+<meta name="twitter:site" content="@moonxfi">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="favicon-x.ico" sizes="32x32">
+<link rel="icon" href="favicon-x.svg" type="image/svg+xml">
+<link rel="apple-touch-icon" href="apple-touch-icon-x.png">
+<link rel="stylesheet" href="fonts/fonts.css">
+<script src="assets/js/attr.js"></script>
+<style>
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+:root{--bg:#03050c;--panel:#0a0e1a;--raise:#121a2b;--ink:#fff;--mut:#8fa8c8;--dim:#5a6e87;--slate:#a8cbf2;--lime:#a6ff3d;--sky:#7fb6ff;--blue:#2d7bff;--mars:#ff3b6b;--line:rgba(150,195,255,.16);--line2:rgba(150,195,255,.30);
+--f-body:Inter,ui-sans-serif,system-ui,-apple-system,"Segoe UI",sans-serif;--f-mono:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,monospace}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 16px/1.55 var(--f-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+body::before{content:"";position:fixed;left:50%;top:-20vh;width:min(130vw,860px);aspect-ratio:1;transform:translateX(-50%);pointer-events:none;background:radial-gradient(circle,rgba(45,123,255,.16),rgba(45,123,255,.04) 45%,transparent 66%)}
+a{color:var(--sky)}
+button,input{font:inherit;color:inherit}
+:focus-visible{outline:2px solid var(--lime);outline-offset:3px;border-radius:8px}
+.top{position:relative;z-index:1;display:flex;align-items:center;justify-content:space-between;max-width:760px;margin:0 auto;padding:22px 20px}
+.logo{display:block;height:26px}
+.logo img{height:26px;display:block}
+.top .u{font:500 14px/1 var(--f-mono);color:var(--mut);text-decoration:none}
+main{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:18px 20px 60px}
+.kick{font:700 12px/1 var(--f-mono);letter-spacing:.18em;color:var(--lime);text-transform:uppercase}
+h1{margin:14px 0 10px;font:800 clamp(34px,7vw,58px)/1.02 var(--f-body);letter-spacing:-.035em}
+h1 em{font-style:normal;color:var(--sky)}
+.lead{margin:0 0 26px;color:var(--mut);font-size:17px;max-width:560px}
+form{display:flex;gap:10px;flex-wrap:wrap}
+input{flex:1 1 280px;min-width:0;height:56px;padding:0 18px;border-radius:14px;border:1px solid var(--line2);background:var(--panel);font-size:17px;outline:0}
+input::placeholder{color:var(--dim)}
+input:focus{border-color:var(--sky)}
+.go{height:56px;padding:0 28px;border:0;border-radius:14px;background:var(--lime);color:#06110a;font-weight:800;font-size:17px;cursor:pointer}
+.go:disabled{opacity:.6;cursor:wait}
+.msg{margin:14px 0 0;color:var(--slate);font-size:15px}
+.msg.err{color:#ffb3c2}
+.res{margin-top:30px;padding:26px 24px;border-radius:22px;border:1px solid var(--line);background:linear-gradient(180deg,rgba(18,26,43,.9),rgba(10,14,26,.9))}
+.who{font:600 13px/1.3 var(--f-mono);letter-spacing:.12em;color:var(--slate);text-transform:uppercase;word-break:break-all}
+.pm{margin:10px 0 0;font:700 20px/1.3 var(--f-body);color:#fff}
+.pm b{color:var(--lime)}
+.eq{margin:22px 0 2px;font:600 15px/1.3 var(--f-mono);color:var(--mut)}
+.big{margin:0;font:800 clamp(44px,11vw,84px)/1 var(--f-body);letter-spacing:-.04em;color:var(--sky);word-break:break-word}
+.big small{font-size:.5em;letter-spacing:-.02em}
+.wh{margin:8px 0 0;font:700 17px/1.35 var(--f-body)}
+.from{margin:16px 0 0;color:var(--slate);font-size:16px}
+.fine{margin:10px 0 0;color:var(--dim);font-size:13px;line-height:1.5}
+.acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:22px}
+.btn{display:inline-flex;align-items:center;justify-content:center;height:52px;padding:0 22px;border-radius:14px;font-weight:800;font-size:16px;text-decoration:none;cursor:pointer;border:1px solid var(--line2);background:var(--raise);color:#fff}
+.btn.main{background:var(--lime);border-color:var(--lime);color:#06110a;flex:1 1 100%}
+.btn.sec{flex:1 1 160px}
+.card{margin-top:22px;border-radius:16px;overflow:hidden;border:1px solid var(--line)}
+.card img{display:block;width:100%;height:auto;aspect-ratio:1200/675;background:#060914}
+.how{margin-top:42px;display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(200px,1fr))}
+.how div{padding:18px;border-radius:16px;border:1px solid var(--line);background:rgba(10,14,26,.7)}
+.how b{display:block;font:800 17px/1.2 var(--f-body);margin-bottom:6px}
+.how span{color:var(--mut);font-size:14.5px}
+footer{position:relative;z-index:1;max-width:760px;margin:0 auto;padding:10px 20px 40px;color:var(--dim);font-size:13px}
+footer nav{display:flex;flex-wrap:wrap;gap:16px;margin-bottom:10px}
+footer a{color:var(--mut)}
+</style>
+</head>
+<body>
+<header class="top">
+ <a class="logo" href="/" aria-label="MOONX home"><img src="brand/svg/moonx-wordmark.svg" alt="MOONX" width="128" height="26"></a>
+ <a class="u" href="/">moonx.fi</a>
+</header>
+<main>
+ <p class="kick">Stack Check</p>
+ <h1>what would your Polymarket shots have <em>stacked?</em></h1>
+ <p class="lead">Enter your Polymarket username or wallet. We count your shots from the last 30 days. On MOONX, every shot earns 1,000 $MNX, win or lose.</p>
+ <form id="f" autocomplete="off">
+  <label for="u" class="kick" style="position:absolute;left:-9999px">Polymarket username or wallet</label>
+  <input id="u" name="u" placeholder="your Polymarket username or wallet" spellcheck="false" autocapitalize="off" maxlength="120" required>
+  <button class="go" id="go" type="submit">Check</button>
+ </form>
+ <p class="msg" id="msg" hidden></p>
+ <section class="res" id="res" hidden aria-live="polite">
+  <p class="who" id="who"></p>
+  <p class="pm" id="pm"></p>
+  <p class="eq" id="eq"></p>
+  <p class="big" id="big"></p>
+  <p class="wh" id="wh"></p>
+  <p class="from">from dec 16, every shot on MOONX earns $MNX. win or lose.</p>
+  <p class="fine" id="fine">Counted from public Polymarket data: your buys in the last 30 days, one per transaction. A calculation, not a balance: nothing has been credited to anyone.</p>
+  <div class="acts">
+   <a class="btn main" id="start" href="/?c=check">Start stacking</a>
+   <a class="btn sec" id="share" href="https://x.com/moonxfi" target="_blank" rel="noopener">Share on X</a>
+   <button class="btn sec" id="copy" type="button">Copy link</button>
+  </div>
+  <div class="card"><img id="card" alt="Your Stack Check card" width="1200" height="675"></div>
+ </section>
+ <section class="how" aria-label="How it works">
+  <div><b>Take shots</b><span>Any Polymarket market, any amount, right from MOONX.</span></div>
+  <div><b>Earn $MNX</b><span>1,000 $MNX on every shot, win or lose, from Wed Dec 16.</span></div>
+  <div><b>Stack $SPCX</b><span>$MNX launches on Bankr, paired with tokenized SpaceX.</span></div>
+ </section>
+</main>
+<footer>
+ <nav aria-label="Footer"><a href="/">Home</a><a href="/pass">Launch Pass</a><a href="/learn/earn-with-moonx">How $MNX works</a><a href="/terms">Terms</a><a href="/privacy">Privacy</a></nav>
+ <p>MOONX is a Polymarket Builder. We never quote a price for $MNX. Trading involves risk.</p>
+</footer>
+<script>
+(function(){
+var $=function(i){return document.getElementById(i)};
+var PASS_END=Date.parse("2026-12-15T23:59:59Z");
+var last=null;
+function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
+function startUrl(){return Date.now()<=PASS_END?"/pass?c=check":"/?c=check"}
+function link(q){return "https://moonx.fi/check?u="+encodeURIComponent(q)}
+function say(t,err){var m=$("msg");m.textContent=t;m.className="msg"+(err?" err":"");m.hidden=!t}
+function who(r){return r.name?"@"+r.name:r.addr.slice(0,6)+"…"+r.addr.slice(-4)}
+function show(q,r){
+ last=q;
+ var n=r.shots,plus=r.plus?"+":"";
+ $("who").textContent=who(r);
+ $("start").href=startUrl();
+ if(!n){
+  $("pm").innerHTML="<b>0 shots</b> in 30 days.";
+  $("eq").textContent="your first one on MOONX =";
+  $("big").innerHTML="1,000 <small>$MNX</small>";
+  $("wh").textContent="win or lose.";
+ }else{
+  $("pm").innerHTML="last 30 days on Polymarket: <b>"+fmt(n)+plus+(n===1?" shot":" shots")+"</b>";
+  $("eq").textContent="on MOONX: "+fmt(n)+plus+" × 1,000 =";
+  $("big").innerHTML=fmt(r.mnx)+plus+" <small>$MNX</small>";
+  $("wh").textContent="that's what these shots would have stacked.";
+ }
+ $("fine").textContent="Counted from public Polymarket data: your buys in the last 30 days, one per transaction"+(r.plus?", up to 10,000 trades":"")+". A calculation, not a balance: nothing has been credited to anyone.";
+ var t=n?"My last 30 days of Polymarket shots would have stacked "+fmt(r.mnx)+plus+" $MNX on @moonxfi. Check yours:":"0 Polymarket shots in 30 days. My first one on @moonxfi = 1,000 $MNX. Check yours:";
+ $("share").href="https://x.com/intent/post?text="+encodeURIComponent(t)+"&url="+encodeURIComponent(link(q)+"&c=share");
+ $("card").src="/check/card.png?u="+encodeURIComponent(q);
+ $("res").hidden=false;
+ try{history.replaceState(null,"","/check?u="+encodeURIComponent(q)+(new URLSearchParams(location.search).get("c")?"&c="+encodeURIComponent(new URLSearchParams(location.search).get("c")):""))}catch(e){}
+ if(window.MOONX_EVENT)window.MOONX_EVENT("stack_check",{shots:n});
+}
+function run(q){
+ q=String(q||"").trim();if(!q)return;
+ $("u").value=q;$("go").disabled=true;$("go").textContent="Counting";say("Counting your shots on Polymarket…");$("res").hidden=true;
+ fetch("/api/check?u="+encodeURIComponent(q)).then(function(r){return r.json().catch(function(){return{ok:false,err:"upstream"}})}).then(function(r){
+  if(r.ok){say("");show(q,r);return}
+  if(r.err==="notfound")say("We could not find that Polymarket username. Try the wallet address from your Polymarket profile (0x…).",true);
+  else if(r.err==="bad")say("Enter a Polymarket username or a wallet address (0x…).",true);
+  else say("Polymarket is slow to answer right now. Try again in a minute.",true);
+ }).catch(function(){say("Polymarket is slow to answer right now. Try again in a minute.",true)}).then(function(){$("go").disabled=false;$("go").textContent="Check"});
+}
+$("f").addEventListener("submit",function(e){e.preventDefault();run($("u").value)});
+$("copy").addEventListener("click",function(){var b=this,u=link(last||$("u").value.trim());
+ var done=function(){b.textContent="Link copied";setTimeout(function(){b.textContent="Copy link"},1600)};
+ if(navigator.clipboard)navigator.clipboard.writeText(u).then(done,function(){prompt("Copy this link",u)});else prompt("Copy this link",u)});
+var q=new URLSearchParams(location.search).get("u");
+if(q)run(q);
+})();
+</script>
+<script src="assets/js/ga-v3.js" defer></script>
+</body>
+</html>

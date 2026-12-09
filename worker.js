@@ -206,6 +206,136 @@ async function verifie(q, ctx) {
   return out;
 }
 
+let CARTE = null;
+let CRC = null;
+
+async function octets(env, chemin) {
+  const r = await env.ASSETS.fetch(new Request("https://moonx.fi" + chemin));
+  if (!r.ok) throw new Error("asset " + chemin);
+  return new Uint8Array(await r.arrayBuffer());
+}
+async function flux(b, z) {
+  const s = new Blob([b]).stream().pipeThrough(z ? new CompressionStream("deflate") : new DecompressionStream("deflate"));
+  return new Uint8Array(await new Response(s).arrayBuffer());
+}
+async function materiel(env) {
+  if (CARTE) return CARTE;
+  const [f, g] = await Promise.all([octets(env, "/assets/check/fond-v1.bin"), octets(env, "/assets/check/glyphs-v1.bin")]);
+  const W = (f[0] << 8) | f[1], H = (f[2] << 8) | f[3], B0 = f[4], n = (f[5] << 8) | f[6];
+  const pal = f.slice(10, 10 + n * 3);
+  const pix = await flux(f.slice(10 + n * 3), false);
+  const hl = ((g[0] << 24) >>> 0) + (g[1] << 16) + (g[2] << 8) + g[3];
+  const tete = JSON.parse(new TextDecoder().decode(g.subarray(4, 4 + hl)));
+  CARTE = { W, H, B0, debut: [f[7], f[8], f[9]], pal, pix, tete, nib: g.subarray(4 + hl) };
+  return CARTE;
+}
+function glyphe(F, ch) { return F.g[ch.codePointAt(0)] || F.g[63]; }
+function largeur(c, f, t, esp) {
+  const F = c.tete[f];
+  let w = 0;
+  for (const ch of t) w += glyphe(F, ch)[4] + esp;
+  return w - esp;
+}
+function ecrit(c, img, f, t, x, y, coul, esp) {
+  const F = c.tete[f], base = c.debut[coul];
+  for (const ch of t) {
+    const [w, h, ox, oy, adv, off] = glyphe(F, ch);
+    const gx = Math.round(x + ox), gy = Math.round(y + oy);
+    for (let j = 0; j < h; j++) {
+      const py = gy + j;
+      if (py < 0 || py >= c.H) continue;
+      for (let i = 0; i < w; i++) {
+        const px = gx + i;
+        if (px < 0 || px >= c.W) continue;
+        const k = j * w + i, b = c.nib[off + (k >> 1)], l = k & 1 ? b & 15 : b >> 4;
+        if (!l) continue;
+        const p = py * c.W + px, cur = img[p];
+        if (cur === c.B0) img[p] = base + l - 1;
+        else if (cur >= base && cur < base + 15) img[p] = base + Math.max(l, cur - base + 1) - 1;
+        else if (l >= 8) img[p] = base + 14;
+      }
+    }
+    x += adv + esp;
+  }
+}
+function crc(b) {
+  if (!CRC) {
+    CRC = new Uint32Array(256);
+    for (let n = 0; n < 256; n++) {
+      let c = n;
+      for (let k = 0; k < 8; k++) c = c & 1 ? 0xedb88320 ^ (c >>> 1) : c >>> 1;
+      CRC[n] = c >>> 0;
+    }
+  }
+  let c = 0xffffffff;
+  for (let i = 0; i < b.length; i++) c = CRC[(c ^ b[i]) & 255] ^ (c >>> 8);
+  return (c ^ 0xffffffff) >>> 0;
+}
+function morceau(type, data) {
+  const o = new Uint8Array(12 + data.length), dv = new DataView(o.buffer);
+  dv.setUint32(0, data.length);
+  for (let i = 0; i < 4; i++) o[4 + i] = type.charCodeAt(i);
+  o.set(data, 8);
+  dv.setUint32(8 + data.length, crc(o.subarray(4, 8 + data.length)));
+  return o;
+}
+async function png(c, img) {
+  const L = c.W + 1, raw = new Uint8Array(L * c.H);
+  for (let y = 0; y < c.H; y++) raw.set(img.subarray(y * c.W, (y + 1) * c.W), y * L + 1);
+  const z = await flux(raw, true);
+  const ih = new Uint8Array(13), dv = new DataView(ih.buffer);
+  dv.setUint32(0, c.W); dv.setUint32(4, c.H); ih[8] = 8; ih[9] = 3;
+  const parts = [new Uint8Array([137, 80, 78, 71, 13, 10, 26, 10]), morceau("IHDR", ih),
+    morceau("PLTE", c.pal), morceau("IDAT", z), morceau("IEND", new Uint8Array(0))];
+  const out = new Uint8Array(parts.reduce((a, p) => a + p.length, 0));
+  let o = 0;
+  for (const p of parts) { out.set(p, o); o += p.length; }
+  return out;
+}
+function nombre(n) { return String(n).replace(/\B(?=(\d{3})+(?!\d))/g, ","); }
+function qui(r) {
+  if (r.name) return "@" + r.name;
+  return r.addr.slice(0, 6) + "…" + r.addr.slice(-4);
+}
+function textes(r) {
+  if (!r || !r.ok) return { k: "STACK CHECK", a: "every shot on MOONX =", b: "1,000 $MNX", c: "check what yours would have stacked." };
+  const n = nombre(r.shots) + (r.plus ? "+" : "");
+  if (!r.shots) return { k: "LAST 30 DAYS ON POLYMARKET: 0 SHOTS", nom: qui(r), a: ", your first shot =", b: "1,000 $MNX", c: "on MOONX. win or lose." };
+  return { k: "LAST 30 DAYS ON POLYMARKET: " + n + (r.shots === 1 ? " SHOT" : " SHOTS"), nom: qui(r), a: " left", b: nombre(r.mnx) + (r.plus ? "+" : "") + " $MNX", c: "on the table." };
+}
+async function carte(env, r) {
+  const c = await materiel(env);
+  const img = c.pix.slice();
+  const t = textes(r);
+  const X = 64, MAX = 1072, EL = -1.2;
+  ecrit(c, img, "m", t.k, X, 186, 2, 3);
+  let a = t.a;
+  if (t.nom) {
+    let nom = t.nom;
+    while (nom.length > 4 && largeur(c, "l", nom + a, EL) > MAX) nom = nom.slice(0, -2) + "…";
+    a = nom + a;
+  }
+  while (a.length > 4 && largeur(c, "l", a, EL) > MAX) a = a.slice(0, -2) + "…";
+  ecrit(c, img, "l", a, X, 266, 0, EL);
+  let f = "b76";
+  for (const k of ["b136", "b112", "b92", "b76"]) {
+    if (largeur(c, k, t.b, -0.035 * c.tete[k].s) <= MAX) { f = k; break; }
+  }
+  const s = c.tete[f].s, cap = -glyphe(c.tete[f], "0")[3];
+  ecrit(c, img, f, t.b, X - 4, Math.round(352 + cap / 2), 1, -0.035 * s);
+  ecrit(c, img, "l", t.c, X, 488, 0, EL);
+  return await png(c, img);
+}
+
+const SUPA = "https://xcyqdfhnpntcloimotoo.supabase.co/rest/v1/rpc/mnx_check_hit";
+const SUPA_CLE = "sb_publishable_yNkJH7UWdsi7w_J_Qt1yQg_EzBDI2ao";
+async function compteur() {
+  try {
+    const r = await fetch(SUPA, { method: "POST", headers: { apikey: SUPA_CLE, authorization: "Bearer " + SUPA_CLE, "content-type": "application/json" }, body: "{}" });
+    await r.body?.cancel();
+  } catch {}
+}
+
 export default {
   async fetch(request, env, ctx) {
     const url = new URL(request.url);
@@ -288,43 +418,47 @@ export default {
       return new Response(up.body, { status: 200, headers: ENTETES(type) });
     }
 
+    if (url.pathname === "/check" || url.pathname === "/check.html") {
+      if (url.pathname === "/check.html") {
+        url.pathname = "/check";
+        return Response.redirect(url.toString(), 301);
+      }
+      const page = await env.ASSETS.fetch(new Request("https://moonx.fi/check.html"));
+      const q = (url.searchParams.get("u") || "").trim().slice(0, 200);
+      if (!q || !lire(q)) return page;
+      const img = "https://moonx.fi/check/card.png?u=" + encodeURIComponent(q);
+      const lien = "https://moonx.fi/check?u=" + encodeURIComponent(q);
+      const k = lire(q);
+      const nom = k.name ? "@" + k.name : k.addr.slice(0, 6) + "\u2026" + k.addr.slice(-4);
+      const titre = nom + " on MOONX Stack Check: what 30 days of Polymarket shots would have stacked";
+      const fixe = (v) => ({ element(e) { e.setAttribute("content", v); } });
+      return new HTMLRewriter()
+        .on('meta[property="og:image"]', fixe(img))
+        .on('meta[name="twitter:image"]', fixe(img))
+        .on('meta[property="og:url"]', fixe(lien))
+        .on('meta[property="og:title"]', fixe(titre))
+        .transform(page);
+    }
+
+    if (url.pathname === "/check/card.png") {
+      const q = (url.searchParams.get("u") || "").trim().slice(0, 200);
+      const clef = new Request("https://moonx.fi/_card/v1/" + encodeURIComponent(q.toLowerCase()));
+      const cache = caches.default;
+      const vu = await cache.match(clef);
+      if (vu) return vu;
+      const r = q ? await verifie(q, ctx) : null;
+      const age = !q || (r && (r.ok || r.err === "notfound")) ? 600 : 60;
+      const rep = new Response(await carte(env, r), {
+        headers: { "content-type": "image/png", "cache-control": "public, max-age=" + age },
+      });
+      ctx.waitUntil(cache.put(clef, rep.clone()));
+      return rep;
+    }
+
     if (url.pathname === "/api/check") {
       const q = url.searchParams.get("u") || "";
-      if (url.searchParams.get("d") === "1") {
-        const k = lire(q);
-        const o = { k };
-        try {
-          if (k && k.name) {
-            try {
-              const r = await fetch(PM_G + "/public-search?q=" + encodeURIComponent(k.name) + "&search_profiles=true&limit_per_type=20", { headers: { "user-agent": UA, accept: "application/json" } });
-              o.sStatus = r.status;
-              const t = await r.text();
-              const j = JSON.parse(t);
-              o.sKeys = Object.keys(j || {});
-              o.sProfiles = (j.profiles || j.users || []).slice(0, 4);
-            } catch (e) { o.sErr = String(e.message || e); }
-          }
-          const p = await profil(q);
-          o.p = p;
-          if (p) {
-            const d = await pm(PM_D + "/v2/activity?user=" + p.addr + "&type=TRADE&limit=500");
-            o.top = Array.isArray(d) ? "array" : Object.keys(d || {});
-            const l = liste(d);
-            o.n = l.length;
-            o.first = l[0] || null;
-            o.last = l[l.length - 1] || null;
-            o.cursor = suite(d);
-            o.pag = d && d.pagination;
-            if (o.cursor) {
-              const d2 = await pm(PM_D + "/v2/activity?user=" + p.addr + "&type=TRADE&limit=500&cursor=" + encodeURIComponent(o.cursor));
-              const l2 = liste(d2);
-              o.p2 = { n: l2.length, first: l2[0] && l2[0].timestamp, last: l2.length && l2[l2.length - 1].timestamp };
-            }
-          }
-        } catch (e) { o.err = String(e.message || e); }
-        return new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
-      }
       const out = await verifie(q, ctx);
+      if (out.ok || out.err === "notfound") ctx.waitUntil(compteur());
       return new Response(JSON.stringify(out), {
         status: out.ok || out.err === "notfound" ? 200 : out.err === "bad" ? 400 : 502,
         headers: { "content-type": "application/json", "cache-control": "no-store" },
