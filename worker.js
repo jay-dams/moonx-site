@@ -96,9 +96,17 @@ const PM_D = "https://data-api.polymarket.com";
 const JOUR = 86400;
 
 async function pm(u) {
-  const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } });
-  if (!r.ok) throw new Error("pm " + r.status);
-  return await r.json();
+  for (let i = 0; ; i++) {
+    const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } });
+    if (r.ok) return await r.json();
+    if ((r.status === 429 || r.status >= 500) && i < 2) {
+      await r.body?.cancel();
+      const w = Math.min(4, Number(r.headers.get("retry-after")) || 1 + i);
+      await new Promise((ok) => setTimeout(ok, w * 1000));
+      continue;
+    }
+    throw new Error("pm " + r.status);
+  }
 }
 function liste(d) {
   if (Array.isArray(d)) return d;
