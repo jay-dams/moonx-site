@@ -466,6 +466,15 @@ export default {
 
     if (url.pathname === "/api/check") {
       const q = url.searchParams.get("u") || "";
+      if (url.searchParams.get("d") === "2") {
+        const o = {};
+        const brut = async (u) => { try { const r = await fetch(u, { headers: { "user-agent": UA, accept: "application/json" } }); const t = await r.text(); return { s: r.status, t: t.slice(0, 1800) }; } catch (e) { return { e: String(e) }; } };
+        o.profile = await brut(PM_G + "/public-profile?address=" + q);
+        o.search = await brut(PM_G + "/public-search?q=" + q + "&search_profiles=true&limit_per_type=5");
+        o.act = await brut(PM_D + "/v2/activity?user=" + q + "&limit=2");
+        o.v1prof = await brut(PM_D + "/v1/profile?address=" + q);
+        return new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
+      }
       const out = await verifie(q, ctx);
       if (out.ok || out.err === "notfound") ctx.waitUntil(compteur());
       return new Response(JSON.stringify(out), {
