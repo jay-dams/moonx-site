@@ -109,6 +109,7 @@ function liste(d) {
 }
 function suite(d) {
   if (!d || Array.isArray(d)) return null;
+  if (d.pagination && typeof d.pagination === "object") d = d.pagination;
   const c = d.next_cursor ?? d.nextCursor ?? d.cursor ?? d.next ?? null;
   return c === "" || c === "LTE=" ? null : c;
 }
@@ -305,6 +306,7 @@ export default {
             o.first = l[0] || null;
             o.last = l[l.length - 1] || null;
             o.cursor = suite(d);
+            o.pag = d && d.pagination;
           }
         } catch (e) { o.err = String(e.message || e); }
         return new Response(JSON.stringify(o, null, 1), { headers: { "content-type": "application/json", "cache-control": "no-store" } });
