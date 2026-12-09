@@ -285,6 +285,14 @@ export default {
         const k = lire(q);
         const o = { k };
         try {
+          if (k && k.name) {
+            try {
+              const r = await fetch(PM_G + "/public-search?q=" + encodeURIComponent(k.name) + "&search_profiles=true&limit_per_type=20", { headers: { "user-agent": UA, accept: "application/json" } });
+              o.sStatus = r.status;
+              const t = await r.text();
+              o.sRaw = t.slice(0, 1500);
+            } catch (e) { o.sErr = String(e.message || e); }
+          }
           const p = await profil(q);
           o.p = p;
           if (p) {
