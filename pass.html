@@ -23,6 +23,7 @@
 <link rel="icon" href="favicon-x.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="apple-touch-icon-x.png">
 <link rel="stylesheet" href="fonts/fonts.css">
+<link rel="stylesheet" href="/assets/radio/radio.css">
 <script src="assets/js/attr.js"></script>
 <style>
 *,*::before,*::after{box-sizing:border-box}
@@ -122,13 +123,13 @@ button{font:inherit;color:inherit;cursor:pointer;border:0;background:none;text-a
 #snd[aria-pressed="true"]{color:var(--lime);border-color:var(--limeL)}
 
 #hero{padding:22px 0 0}
-#hero h1{font-size:clamp(29px,8.6vw,36px)}
+#hero h1,#hero .hb b{font-size:clamp(29px,8.6vw,36px)}
 #hero h1 i{font-style:normal;color:var(--blue2)}
 #hero .lead{margin-top:12px}
-.hb{display:inline-grid;grid-template-columns:auto auto;align-items:baseline;column-gap:12px;row-gap:4px;margin:16px 0 0;padding:12px 16px 13px;border-radius:14px;border:1px solid rgba(255,138,76,.42);background:linear-gradient(180deg,rgba(255,138,76,.14),rgba(255,138,76,.04)),var(--panel)}
-.hb .hbk{grid-column:1/-1;font:700 10.5px/1 var(--f-mono);letter-spacing:.17em;text-transform:uppercase;color:var(--orange)}
-.hb b{font-size:clamp(24px,6.6vw,30px);font-weight:800;line-height:1.05;letter-spacing:-.035em;color:var(--orange);text-shadow:0 0 22px rgba(255,138,76,.4);white-space:nowrap}
-.hb .hbt{color:var(--ink);font-weight:600;font-size:14.5px;line-height:1.3}
+.hb{display:inline-block;margin:18px 0 0;padding:14px 20px 16px;border-radius:16px;border:1px solid rgba(255,138,76,.42);background:linear-gradient(180deg,rgba(255,138,76,.14),rgba(255,138,76,.04)),var(--panel)}
+.hb .hbk{display:block;font:700 10.5px/1 var(--f-mono);letter-spacing:.17em;text-transform:uppercase;color:var(--orange)}
+.hb b{display:block;margin-top:8px;font-weight:800;line-height:1;letter-spacing:-.025em;color:var(--orange);text-shadow:0 0 26px rgba(255,138,76,.4);white-space:nowrap}
+.hb .hbt{display:block;margin-top:8px;color:var(--ink);font-weight:600;font-size:15px;line-height:1.3}
 
 .stage{position:relative;margin:22px 0 0;display:flex;align-items:center;
  justify-content:center;gap:18px}
@@ -453,7 +454,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 @media (min-width:720px){
  :root{--pad:30px}
  .wrap,#tier .bd{max-width:672px}
- #hero h1{font-size:46px}
+ #hero h1,#hero .hb b{font-size:46px}
  #hero .lead{font-size:16px}
  .whatg{grid-template-columns:repeat(3,1fr);gap:12px}
  .mv{grid-template-columns:34px 1fr auto;padding:15px 17px;gap:14px}
@@ -479,7 +480,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
  #hero #pillWrap{grid-area:2/2;margin-top:26px!important}
  #hero .read{grid-area:3/2;margin-top:13px}
  #hero .sxban{grid-area:4/1/5/3;margin:36px 0 0;border-radius:16px;padding:18px 24px}
- #hero h1{font-size:clamp(42px,4.1vw,55px)}
+ #hero h1,#hero .hb b{font-size:clamp(42px,4.1vw,55px)}
  #hero .lead{font-size:17px;max-width:31em}
  .ship{width:170px}
  .stage{gap:26px}
@@ -495,7 +496,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 
 @media (min-width:1400px){
  .wrap{max-width:1240px}
- #hero h1{font-size:60px}
+ #hero h1,#hero .hb b{font-size:60px}
  .ship{width:190px}
  .read .num{font-size:66px}
 }
@@ -541,8 +542,11 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 #boost .bst b{color:var(--ink)}
 @media (min-width:720px){#boost{padding:28px 30px 26px}#boost .brk{width:84px}#boost .shots li{min-height:96px}#boost .btn.bgo{width:auto;min-width:268px}}
 </style>
+<style>#miniBar,#radioVeil,#radioSheet,#needPlay{--mono:"JetBrains Mono",ui-monospace,monospace;--dim:#8FA8C8;--mint:#A6FF3D;--line:rgba(150,195,255,.16);--line-2:rgba(150,195,255,.30);--hi:#7FB6FF;--card:#0A0E1A;--blue:#2D7BFF}body{padding-bottom:84px}</style>
+<link rel="stylesheet" href="/assets/css/stackcheck-v1.css">
 </head>
 <body>
+<a class="skb" href="/check" aria-label="Stack Check: how much $MNX did your Polymarket shots leave on the table? Check yours"><span class="skb-t">Stack Check</span><span class="skb-q"><span class="skb-l">How much $MNX did your Polymarket shots leave on the table?</span><span class="skb-s">$MNX left on the table?</span></span><span class="skb-go"><span class="skb-l">Check yours</span><span class="skb-s">Check</span></span></a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="aura" aria-hidden="true"></div>
 
@@ -731,7 +735,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 <footer class="site">
  <p class="tg">The moonshot of a lifetime is one tap away.</p>
  <nav class="cols" aria-label="Footer">
-  <div><b>ABOUT</b><a href="/pass">Launch Pass</a><a href="/#journey">Radio</a><a href="/#faq">FAQ</a><a href="/learn/what-is-moonx">What is MOONX</a></div>
+  <div><b>ABOUT</b><a href="/pass">Launch Pass</a><a href="/check">Stack Check</a><a href="/#journey">Radio</a><a href="/#faq">FAQ</a><a href="/learn/what-is-moonx">What is MOONX</a></div>
   <div><b>LEARN</b><a href="/learn/">All guides</a><a href="/learn/#answers">Quick answers</a><a href="/learn/how-polymarket-works">Polymarket 101</a></div>
   <div><b>SOCIAL</b><a href="https://x.com/moonxfi" rel="me" target="_blank">X</a><a href="https://www.youtube.com/@moonxfi" rel="me" target="_blank">YouTube</a><a href="https://www.instagram.com/moonx.fi" rel="me" target="_blank">Instagram</a></div>
   <div><b>LEGAL</b><a href="/privacy">Privacy Policy</a><a href="/terms">Terms of Service</a></div>
@@ -1506,5 +1510,58 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 })();
 
 </script>
+<div id="miniBar" role="region" aria-label="Now playing">
+  <div class="set">
+    <button type="button" class="glass" id="miniGlass" aria-label="Open the radio"><b id="miniStation">K-HAT 101.7</b><div class="mq" id="miniMqWrap"><span id="miniNow">Chasing X · Della &amp; the Long Shots</span></div><i class="tune">TUNE</i></button>
+    <button type="button" id="miniPrev" aria-label="Previous track">◀</button>
+    <button type="button" id="miniPlay" class="play" aria-label="Play or pause">II</button>
+    <button type="button" id="miniNext" aria-label="Next track">▶</button>
+  </div>
+</div>
+<div id="radioVeil" aria-hidden="true"></div>
+<div id="radioSheet" role="dialog" aria-label="Shuttle radio" aria-hidden="true">
+  <div class="rs-head"><div><b>MOONX Radio</b><span id="rsSub">Ten stations, sixty-five songs, built for posterity.</span></div><button type="button" id="rsClose" aria-label="Minimise the radio" title="Minimise"><svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M6 10l6 6 6-6"/><path d="M5 20h14"/></svg></button></div>
+  <div id="sheetSlot"><div id="radioWrap">
+    <div class="set">
+      <div class="glass">
+        <div class="scope"><canvas id="dial" aria-label="Orbit tuner: drag the rocket between stations"></canvas><div class="crt" aria-hidden="true"></div></div>
+        <div class="tele">
+          <span class="led" id="led"></span><b id="lockTxt">LOCK</b>
+          <span class="vu" id="vu" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></span>
+          <b id="freqTxt">101.7 MHz</b>
+        </div>
+        <div class="readout">
+          <div class="rline">
+            <b id="dispStation">K-HAT 101.7</b>
+            <span class="dj" id="dispDj">DJ DUSTY LONGSHOT</span>
+            <span class="pos" id="dispPos">1/5</span>
+          </div>
+          <div class="mq" id="mqWrap"><span id="dispNow">CHASING X</span></div>
+          <div class="artist" id="dispArtist">DELLA &amp; THE LONG SHOTS</div>
+          <div class="tline"><span id="tElapsed">0:00</span><div class="tbar" id="tBar" role="slider" aria-label="Seek"><i id="tFill"></i></div><span id="tTotal">0:00</span></div>
+          <canvas id="viz" width="600" height="46" aria-hidden="true"></canvas>
+        </div>
+      </div>
+      <div class="mesh" aria-hidden="true"></div>
+      <div class="presets" id="presets" role="group" aria-label="Station presets"></div>
+      <div class="keys">
+        <button type="button" id="prevSt">◀ STATION</button>
+        <button type="button" id="playBtn" class="play">PAUSE</button>
+        <button type="button" id="nextSt">STATION ▶</button>
+      </div>
+      <div class="keys">
+        <button type="button" id="prevTr">◀ TRACK</button>
+        <button type="button" id="karBtn" aria-pressed="false">LYRICS</button>
+        <button type="button" id="nextTr">TRACK ▶</button>
+      </div>
+      <div class="vol"><span>VOL</span><input type="range" id="volRange" min="0" max="100" value="42" step="1" aria-label="Volume"><span id="volOut">42</span></div>
+      <div id="karaoke" aria-live="polite"><div class="kh"><b id="kTitle">Chasing X</b><span id="kArtist">DELLA &amp; THE LONG SHOTS</span></div><div id="klines"></div></div>
+    </div>
+  </div></div>
+</div>
+<button id="needPlay" type="button" hidden>&#9654; TAP TO START THE RADIO</button>
+<script>document.getElementById("miniBar").classList.add("on");</script>
+<script src="/radio.js"></script>
+<script>(function(){const e=document.getElementById("miniBar");if(!e)return;document.querySelectorAll('a[href$="#journey"], a[href="index.html#journey"]').forEach(t=>{t.setAttribute("href","#miniBar");t.addEventListener("click",t=>{t.preventDefault();const n=document.getElementById("miniGlass");if(n){n.click();return}e.scrollIntoView({behavior:"smooth",block:"nearest"})})})})();</script>
 </body>
 </html>
