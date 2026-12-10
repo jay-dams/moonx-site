@@ -56,7 +56,7 @@ img,svg{display:block;max-width:100%}
  radial-gradient(ellipse at 50% -20%,rgba(45,123,255,.18),transparent 60%)}
 
 body>nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;padding:14px max(20px, calc((100% - 980px) / 2));background:rgba(3,5,12,.86);-webkit-backdrop-filter:blur(16px);backdrop-filter:blur(16px);border-bottom:1px solid var(--line)}
-body>nav .wm{width:118px}
+body>nav .wm{flex:none;max-width:none;width:calc(var(--wmi,81px)/.6832);margin-left:calc(var(--wmi,81px)/.6832*-.1544);margin-right:calc(var(--wmi,81px)/.6832*-.1624)}
 .wm .wmt{font-family:"Blanka","Elianto","Michroma",system-ui,sans-serif;font-size:16px;letter-spacing:.06em;fill:#fff;stroke:none;font-weight:400}
 
 
@@ -298,7 +298,7 @@ body.lit #radioWrap{transform:none;opacity:1}
 @keyframes ctaStars{0%,100%{opacity:.55}50%{opacity:1}}
 @media (prefers-reduced-motion:reduce){ .go::before{animation:none;opacity:.8} }
 
-body>nav>a:first-child{position:relative;display:inline-block}
+body>nav>a:first-child{position:relative;display:flex;align-items:center}
 body>nav>a:first-child::after{content:"";position:absolute;left:45%;top:-2px;
   width:42px;height:22px;margin-left:-21px;pointer-events:none;
   background:url("brand/svg/moonx-hat-wide.svg") no-repeat center/contain;
@@ -350,7 +350,7 @@ footer{padding:64px 20px 0;border-top:1px solid var(--line);position:relative;z-
 .npass{display:inline-flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--mint);background:rgba(166,255,61,.12);border:1px solid rgba(166,255,61,.34);border-radius:12px;padding:0 20px;height:41px;box-sizing:border-box;white-space:nowrap;transition:background .2s,border-color .2s}
 .npass:hover{background:rgba(166,255,61,.2);border-color:rgba(166,255,61,.6)}
 .npass i{display:none;font-style:normal}
-@media (max-width:600px){.npass{display:none}}
+@media (max-width:600px){body>nav{padding-left:16px;padding-right:16px}body>nav .wm{--wmi:80px}.navb{gap:6px}body>nav .go{padding-left:10px!important;padding-right:10px!important}.npass{height:44px;padding:0 10px;gap:5px;font-size:12px}.npass b{display:none}.npass i{display:inline}}@media (max-width:389px){body>nav .wm{--wmi:76px}}@media (max-width:370px){.npass{padding:0 12px}.npass i{display:none}}@media (max-width:340px){body>nav{padding-left:12px;padding-right:12px}body>nav .wm{--wmi:68px}body>nav .go{padding-left:8px!important;padding-right:8px!important}}
 </style>
 
 <link rel="stylesheet" href="/assets/css/stackcheck-v2.css">

@@ -913,7 +913,7 @@ body.lit .proof{opacity:1}
 .wm{display:block;height:auto;overflow:visible}
 .wm .wmt{font-family:"Blanka","Elianto",system-ui,sans-serif;font-size:16px;letter-spacing:.06em;fill:#fff;stroke:none;font-weight:400}
 .wm .wma{fill:none;stroke:#fff;stroke-width:2.2;stroke-linecap:round}
-body>nav .wm{width:118px}
+body>nav .wm{flex:none;max-width:none;width:calc(var(--wmi,81px)/.6832);margin-left:calc(var(--wmi,81px)/.6832*-.1544);margin-right:calc(var(--wmi,81px)/.6832*-.1624)}
 #gate .wm{width:150px;margin:0 auto}
 
 .giant{margin:52px 0 0;padding:0;overflow:hidden;line-height:0;opacity:.96;width:100%;box-sizing:border-box}
@@ -1102,7 +1102,7 @@ body>nav .go{font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;lette
 .npass{display:inline-flex;align-items:center;gap:6px;font-family:Inter,sans-serif;font-size:13.5px;font-weight:800;letter-spacing:-.01em;text-decoration:none;color:var(--lime,#a6ff3d);background:rgba(166,255,61,.12);border:1px solid rgba(166,255,61,.34);border-radius:12px;padding:0 20px;height:41px;box-sizing:border-box;white-space:nowrap;transition:background .2s,border-color .2s}
 .npass:hover{background:rgba(166,255,61,.2);border-color:rgba(166,255,61,.6)}
 .npass i{display:none;font-style:normal}
-@media (max-width:600px){body>nav{padding-left:16px;padding-right:16px}body>nav .wm{width:92px}.navb{gap:6px}body>nav .go{padding-left:10px!important;padding-right:10px!important}.npass{height:44px;padding:0 10px;gap:5px;font-size:12px}.npass b{display:none}.npass i{display:inline}}@media (max-width:389px){body>nav .wm{width:84px}}@media (max-width:370px){.npass{padding:0 12px}.npass i{display:none}}@media (max-width:340px){body>nav{padding-left:12px;padding-right:12px}body>nav .wm{width:76px}body>nav .go{padding-left:8px!important;padding-right:8px!important}}
+@media (max-width:600px){body>nav{padding-left:16px;padding-right:16px}body>nav .wm{--wmi:80px}.navb{gap:6px}body>nav .go{padding-left:10px!important;padding-right:10px!important}.npass{height:44px;padding:0 10px;gap:5px;font-size:12px}.npass b{display:none}.npass i{display:inline}}@media (max-width:389px){body>nav .wm{--wmi:76px}}@media (max-width:370px){.npass{padding:0 12px}.npass i{display:none}}@media (max-width:340px){body>nav{padding-left:12px;padding-right:12px}body>nav .wm{--wmi:68px}body>nav .go{padding-left:8px!important;padding-right:8px!important}}
 .go.ghost{background:transparent!important;border:1px solid rgba(150,195,255,.30)!important;box-shadow:none!important;color:#fff}
 .go.ghost::before,.go.ghost .rk{display:none}
 .go.ghost:hover{background:rgba(150,195,255,.06)!important;border-color:rgba(150,195,255,.5)!important}
@@ -1177,7 +1177,7 @@ footer .tg-h{font-weight:800;font-size:clamp(22px,4.5vw,32px);letter-spacing:-.0
 @media (max-width:760px){ .pz{display:none} }
 
 
-body>nav>a:first-child{position:relative;display:inline-block}
+body>nav>a:first-child{position:relative;display:flex;align-items:center}
 body>nav>a:first-child::after{content:"";position:absolute;left:45%;top:-2px;
   width:42px;height:22px;margin-left:-21px;pointer-events:none;
   background:url("brand/svg/moonx-hat-wide.svg") no-repeat center/contain;
