@@ -1,5 +1,5 @@
 :root{--ckh:44px;--cbh:var(--ckh)}
-body{padding-top:var(--ckh)}
+body{padding-top:calc(var(--ckh) + var(--barh,0px))!important}
 body>nav,#bar{top:var(--ckh)!important}
 .art h2,.art h3,.legal .sec,details,main h2,.sec{scroll-margin-top:calc(var(--navh,64px) + var(--ckh) + 18px)}
 .skb{position:fixed;top:0;left:0;right:0;z-index:30;height:var(--ckh);display:flex;align-items:center;justify-content:center;gap:14px;padding:0 16px;background:#A6FF3D;color:#03050C;text-decoration:none;font-family:Inter,system-ui,sans-serif;box-shadow:0 6px 24px rgba(166,255,61,.22);transition:background .15s}
