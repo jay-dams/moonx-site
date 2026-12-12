@@ -409,7 +409,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
   <article class="step">
    <span class="node"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 20 20" shape-rendering="crispEdges"><rect x="0" y="9" width="3" height="3" fill="#FF3B6B"/><rect x="0" y="8" width="9" height="1" fill="#FF3B6B"/><rect x="0" y="7" width="13" height="1" fill="#FF3B6B"/><rect x="0" y="12" width="13" height="1" fill="#FF3B6B"/><rect x="1" y="5" width="4" height="1" fill="#FF3B6B"/><rect x="1" y="14" width="5" height="1" fill="#FF3B6B"/><rect x="1" y="6" width="12" height="1" fill="#FF3B6B"/><rect x="1" y="13" width="14" height="1" fill="#FF3B6B"/><rect x="2" y="4" width="3" height="1" fill="#FF3B6B"/><rect x="2" y="15" width="4" height="1" fill="#FF3B6B"/><rect x="3" y="9" width="3" height="3" fill="#C22B51"/><rect x="3" y="3" width="9" height="1" fill="#FF3B6B"/><rect x="3" y="16" width="13" height="1" fill="#FF3B6B"/><rect x="4" y="2" width="8" height="1" fill="#FF3B6B"/><rect x="4" y="17" width="12" height="1" fill="#FF3B6B"/><rect x="5" y="4" width="2" height="2" fill="#C22B51"/><rect x="5" y="1" width="6" height="1" fill="#FF3B6B"/><rect x="5" y="18" width="10" height="1" fill="#FF3B6B"/><rect x="6" y="14" width="3" height="2" fill="#C22B51"/><rect x="6" y="9" width="3" height="1" fill="#FF3B6B"/><rect x="6" y="11" width="7" height="1" fill="#FF3B6B"/><rect x="6" y="10" width="8" height="1" fill="#FF3B6B"/><rect x="7" y="0" width="4" height="1" fill="#FF3B6B"/><rect x="7" y="4" width="5" height="1" fill="#FF3B6B"/><rect x="7" y="5" width="6" height="1" fill="#FF3B6B"/><rect x="7" y="19" width="6" height="1" fill="#FF3B6B"/><rect x="9" y="8" width="2" height="2" fill="#C22B51"/><rect x="9" y="14" width="7" height="2" fill="#FF3B6B"/><rect x="11" y="0" width="2" height="1" fill="#FF7B8F"/><rect x="11" y="8" width="3" height="2" fill="#FF3B6B"/><rect x="11" y="1" width="4" height="1" fill="#FF7B8F"/><rect x="12" y="3" width="3" height="2" fill="#C22B51"/><rect x="12" y="2" width="4" height="1" fill="#FF7B8F"/><rect x="13" y="11" width="2" height="2" fill="#C22B51"/><rect x="13" y="7" width="2" height="1" fill="#FF7B8F"/><rect x="13" y="5" width="6" height="2" fill="#FF7B8F"/><rect x="14" y="8" width="1" height="1" fill="#FF7B8F"/><rect x="14" y="9" width="6" height="2" fill="#FF7B8F"/><rect x="15" y="7" width="2" height="2" fill="#C22B51"/><rect x="15" y="3" width="2" height="1" fill="#FF7B8F"/><rect x="15" y="4" width="3" height="1" fill="#FF7B8F"/><rect x="15" y="13" width="4" height="1" fill="#FF7B8F"/><rect x="15" y="11" width="5" height="2" fill="#FF7B8F"/><rect x="16" y="16" width="1" height="1" fill="#FF7B8F"/><rect x="16" y="15" width="2" height="1" fill="#FF7B8F"/><rect x="16" y="14" width="3" height="1" fill="#FF7B8F"/><rect x="17" y="7" width="3" height="2" fill="#FF7B8F"/></svg></span>
    <p class="k">05 · Payday</p>
-   <h3>Paid on <span id="pD">January 15, 2027</span></h3>
+   <h3>First payout: <span id="pD" style="white-space:nowrap">January 15, 2027</span></h3>
    <p>On your MOONX account: your quests and your booster, once approved.</p>
   </article>
  </div>
@@ -529,7 +529,7 @@ $("rules").innerHTML=[
 "All 5 quests done: "+num(CORE)+" $MNX.",
 "Booster: place 5 shots on the MOONX account of your pass before "+short(e)+", any amount, any Polymarket market: +"+num(BOOST)+" $MNX. Shots before and after the launch count.",
 "We check every quest by hand. Your follow, repost and quote must still be live.",
-"Everything approved is paid on "+full(cfg.paid_at)+", on your MOONX account.",
+"The first payout is on "+full(cfg.paid_at)+". Everything approved is paid on your MOONX account.",
 "Started your pass on this page before? Your progress moves to your MOONX account.",
 "Fake accounts and bought engagement are rejected.",
 "$MNX "+(live()?"launched":"launches")+" on Bankr on "+short(cfg.launch_at)+", with a liquidity pool paired with tokenized SpaceX ($SPCX). We never quote a price for it. Nothing here is financial advice."
@@ -541,7 +541,7 @@ function tick(){var p=phase(),lv=live();
 if(p==="post"){$("hKick").textContent="LAUNCH PASS · CLOSED";
 $("hH1").innerHTML=lv?"<i>$MNX is live.</i><br>Passes are closed.":"<i>Passes are closed.</i><br>Launch is next.";
 $("hBoost").hidden=true;$("plan").hidden=true;
-$("hLead").innerHTML=(lv?"Every shot on MOONX still pays you <b>+1,000 $MNX</b>, win or lose. ":"")+"Approved passes are paid on "+esc(full(cfg.paid_at))+".";
+$("hLead").innerHTML=(lv?"Every shot on MOONX still pays you <b>+1,000 $MNX</b>, win or lose. ":"")+"The first payout is on "+esc(full(cfg.paid_at))+".";
 $("cta").textContent=$("cta2").textContent="Take a shot";
 $("hLi").innerHTML='Already on MOONX? <a href="'+APP+'">Log in</a>.';
 $("fL").innerHTML="Every shot on MOONX pays you <b>+1,000 $MNX</b>, win or lose.";
