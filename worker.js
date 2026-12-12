@@ -334,6 +334,41 @@ async function carte(env, r) {
 
 const SUPA = "https://xcyqdfhnpntcloimotoo.supabase.co/rest/v1/rpc/mnx_check_hit";
 const SUPA_CLE = "sb_publishable_yNkJH7UWdsi7w_J_Qt1yQg_EzBDI2ao";
+async function base(fn, corps) {
+  return await fetch("https://xcyqdfhnpntcloimotoo.supabase.co/rest/v1/rpc/" + fn, {
+    method: "POST",
+    headers: { apikey: SUPA_CLE, authorization: "Bearer " + SUPA_CLE, "content-type": "application/json" },
+    body: JSON.stringify(corps),
+  });
+}
+function reponse(statut, corps) {
+  return new Response(JSON.stringify(corps), { status: statut,
+    headers: { "content-type": "application/json", "cache-control": "no-store" } });
+}
+async function croissance(request, url) {
+  if (request.method !== "GET") return reponse(405, { ok: false, err: "method" });
+  const m = (request.headers.get("authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
+  if (!m) return reponse(401, { ok: false, err: "unauthorized" });
+  const days = Math.min(90, Math.max(1, parseInt(url.searchParams.get("days") || "7", 10) || 7));
+  let r, d;
+  try { r = await base("growth_read", { p_token: m[1], p_days: days }); d = await r.json(); }
+  catch { return reponse(502, { ok: false, err: "upstream" }); }
+  if (!r.ok) {
+    if (d && d.message === "unauthorized") return reponse(401, { ok: false, err: "unauthorized" });
+    if (d && d.code === "PGRST202") return reponse(503, { ok: false, err: "not_ready" });
+    return reponse(502, { ok: false, err: "upstream" });
+  }
+  const vide = { accounts: null, first_shots: null, shots: null };
+  const codes = {};
+  for (const x of d) {
+    const t = codes[x.code] || (codes[x.code] = { code: x.code, visits: 0, signup_clicks: 0, login_clicks: 0, ...vide });
+    for (const k of ["visits", "signup_clicks", "login_clicks"]) t[k] += x[k];
+  }
+  return reponse(200, { ok: true, tz: "Europe/Paris", days, generated_at: new Date().toISOString(),
+    missing: ["accounts", "first_shots", "shots"],
+    codes: Object.values(codes).sort((a, b) => b.signup_clicks - a.signup_clicks || b.visits - a.visits),
+    rows: d.map((x) => ({ ...x, ...vide })) });
+}
 async function compteur() {
   try {
     const r = await fetch(SUPA, { method: "POST", headers: { apikey: SUPA_CLE, authorization: "Bearer " + SUPA_CLE, "content-type": "application/json" }, body: "{}" });
@@ -478,6 +513,23 @@ export default {
         headers: { "content-type": "application/json", "cache-control": "no-store" },
       });
     }
+
+    if (url.pathname === "/api/hit") {
+      if (request.method !== "POST") return new Response("method", { status: 405 });
+      const de = request.headers.get("origin") || "";
+      const ua = request.headers.get("user-agent") || "";
+      if (!/^https:\/\/(www\.)?moonx\.fi$/.test(de)) return new Response(null, { status: 403 });
+      if (!ua || /bot|crawl|spider|slurp|preview|headless|lighthouse|facebookexternalhit|curl|python/i.test(ua)) return new Response(null, { status: 204 });
+      const brut = (await request.text()).slice(0, 200);
+      let d = null;
+      try { d = JSON.parse(brut); } catch {}
+      const e = d && String(d.e || "");
+      if (!d || !["visit", "signup_click", "login_click"].includes(e)) return new Response(null, { status: 400 });
+      ctx.waitUntil(base("growth_hit", { p_code: String(d.c || "none"), p_event: e }).catch(() => {}));
+      return new Response(null, { status: 204, headers: { "cache-control": "no-store" } });
+    }
+
+    if (url.pathname === "/api/growth") return await croissance(request, url);
 
     return env.ASSETS.fetch(request);
   }

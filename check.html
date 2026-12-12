@@ -182,7 +182,7 @@ h1 em{font-style:normal;color:var(--hi)}
 <script>
 (function(){
 var $=function(i){return document.getElementById(i)};
-var PASS_END=Date.parse("2026-12-15T23:59:59Z");
+var PASS_END=Date.parse("2026-12-16T07:30:00Z");
 var last=null;
 function fmt(n){return String(n).replace(/\B(?=(\d{3})+(?!\d))/g,",")}
 function startUrl(){return Date.now()<=PASS_END?"/pass?c=check":"/?c=check"}
@@ -240,7 +240,7 @@ if(q)run(q);
 <script>addEventListener("load",()=>{if(window.MoonxSky)MoonxSky.mount(document.querySelector(".skycv"),{fill:true,always:true,density:320,parallax:18,moon:false})});</script>
 <script>(function(){const e=document.getElementById("miniBar");if(!e)return;document.querySelectorAll('a[href$="#journey"], a[href="index.html#journey"]').forEach(t=>{t.setAttribute("href","#miniBar");t.addEventListener("click",t=>{t.preventDefault();const n=document.getElementById("miniGlass");if(n){n.click();return}e.scrollIntoView({behavior:"smooth",block:"nearest"})})})})();</script>
 <script src="/assets/js/ga-v3.js" defer></script>
-<script src="/assets/js/attr.js"></script>
+<script src="/assets/js/attr.js"></script><script src="/assets/js/code-v1.js" defer></script>
 <script src="/assets/js/rocket.js" defer></script>
 <script>document.querySelectorAll('a[href^="https://lfg.moonx.fi"]').forEach(function(e){e.addEventListener("click",function(){if(window.MOONX_EVENT)MOONX_EVENT(/sign_up/.test(e.href)?"create_account":"log_in",{place:e.closest("body>nav")?"nav":"check",page:location.pathname})})});</script>
 </body>
