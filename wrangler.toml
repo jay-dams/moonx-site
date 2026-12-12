@@ -8,4 +8,4 @@ preview_urls = false
 directory = "."
 binding = "ASSETS"
 not_found_handling = "404-page"
-run_worker_first = ["/play", "/play.html", "/check", "/check.html", "/check/card.png", "/api/check", "/api/hit", "/api/growth"]
+run_worker_first = ["/pass", "/play", "/play.html", "/check", "/check.html", "/check/card.png", "/api/check", "/api/hit", "/api/growth"]

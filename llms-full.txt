@@ -1,13 +1,13 @@
 # MOONX guides, full text
 
-> Every guide published on https://moonx.fi/learn/, in Markdown. Updated 2026-10-27.
+> Every guide published on https://moonx.fi/learn/, in Markdown. Updated 2026-12-12.
 
 # What is a prediction market? A plain-English guide
 
 URL: https://moonx.fi/learn/what-is-a-prediction-market
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: A prediction market is a market where people buy and sell shares in the answer to a real question, like "Will Bitcoin be above $100,000 on Friday?". Each share costs between 1¢ and 99¢. If your answer is right, every share pays $1. If it's wrong, it pays nothing. The price is the crowd's best guess of the odds: 30¢ means about a 30% chance.
+Short answer: A prediction market is a market where people buy and sell shares in the answer to a real question, like "Will Bitcoin be above $100,000 on Friday?". Each share costs between 0 and $1. If your answer is right, every share pays $1. If it's wrong, it pays nothing. The price is the crowd's best guess of the odds: 30¢ means about a 30% chance.
 
 ## The idea in one example
 
@@ -59,7 +59,7 @@ Read the rules before you trade. A market called "Will X happen by June?" might 
 
 ## What can you lose?
 
-Only what you put in. A share can go to zero, never below. There is no leverage and no margin call on a regular prediction market trade: $10 in means at most $10 at risk.
+Only what you put in, plus the fees. A share can go to zero, never below. There is no leverage and no margin call on a regular prediction market trade: $10 in means at most $10 at risk, plus fees.
 
 ::: risk The honest part
 Cheap shares pay big because they usually lose. A 5¢ share pays 20 times your money when it wins, and the market thinks it wins about 1 time in 20. Only put in money you can lose without it changing anything in your life.
@@ -77,7 +77,7 @@ Polymarket settles trades in a dollar token on the Polygon network, so behind th
 
 ### How much money do I need to start?
 
-Very little. Each market sets a minimum order size, and on many markets a trade starts at around a dollar.
+Very little. Each market sets a minimum order size, and on many markets a trade starts at just over $1.
 
 ### Why do Yes and No add up to $1?
 
@@ -194,7 +194,7 @@ No. Polymarket blocks or restricts access in a number of countries, and the list
 # Prediction market odds: how a price becomes a payout
 
 URL: https://moonx.fi/learn/prediction-market-odds
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Divide $1 by the price to get your payout multiple. A share at 20¢ pays $1, so it returns 5x your money if you're right, and the market gives it about a 20% chance. At 50¢ it's 2x, at 5¢ it's 20x, at 90¢ it's about 1.11x. Fees and the spread lower the real multiple a little.
 
@@ -254,12 +254,12 @@ This is the only test that matters, and it's humbling. The market price already 
 Four things sit between the table and your result:
 
 1. **The spread.** You buy at the ask, which can be a cent or more above the price on the screen. At low prices a cent matters a lot: buying at 6¢ instead of 5¢ turns 20x into 16.7x.
-2. **Polymarket's taker fee.** On most markets, an order that fills right away pays a fee. As a share of the money you spend, it works out to the fee rate times (1 − price). On a crypto market (rate 0.07), buying at 20¢ costs about 5.6% of your stake. At 90¢ it's 0.7%. Geopolitics markets have no fee. Details in [Polymarket fees, explained](/learn/polymarket-fees).
+2. **Polymarket's taker fee.** On most markets, an order that fills right away pays a fee. As a share of the money you spend, it works out to the fee rate times (1 − price). On a sports market (rate 0.05), buying at 20¢ costs 4% of your stake. At 90¢ it's 0.5%. Geopolitics markets have no fee. Details in [Polymarket fees, explained](/learn/polymarket-fees).
 3. **The app's fee.** MOONX charges 1% of the trade value when you buy and when you sell. There is no fee when a market resolves.
 4. **Time.** Your money is tied up until the market ends. A 90¢ share that pays $1 in a year is a different deal from one that pays tomorrow.
 
 ::: ex Worked example: fees included
-$10 on Yes at **20¢** on a crypto market: 50 shares. Polymarket's fee is about $0.56 and MOONX's is $0.10, so the trade costs you about **$10.66** in all. If Yes wins you receive **$50**: a multiple of about **4.7x** instead of 5x. Numbers are rounded, and the app shows the exact amounts before you confirm.
+$10 on Yes at **20¢** on a sports market: 50 shares. Polymarket's fee is $0.40 and MOONX's is $0.10, so the trade costs you **$10.50** in all. If Yes wins you receive **$50**: a multiple of about **4.8x** instead of 5x. Numbers are rounded, and the app shows the exact amounts before you confirm.
 :::
 
 ## Selling early changes the math
@@ -296,9 +296,9 @@ Because of the spread. The best ask for Yes plus the best ask for No is usually 
 # Polymarket fees explained, with real numbers
 
 URL: https://moonx.fi/learn/polymarket-fees
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: On most Polymarket markets, the trader whose order fills right away (the taker) pays a fee of shares × rate × price × (1 − price). Rates go from 0 for geopolitics to 0.07 for crypto. As a share of the money you spend, that's the rate times (1 − price): about 3.5% at 50¢ on a crypto market, 2.5% on sports, 2% on politics. Makers pay nothing, and there is no fee when a market resolves.
+Short answer: On most Polymarket markets, the trader whose order fills right away (the taker) pays a fee of shares × rate × price × (1 − price). Rates go from 0 for geopolitics to 0.05 for sports and elections. As a share of the money you spend, that's the rate times (1 − price): at 50¢, 2.5% on sports and elections, and 0.5% on most crypto markets. Makers pay nothing, and there is no fee when a market resolves.
 
 ## Who pays, and when
 
@@ -318,28 +318,31 @@ Because of the p × (1 − p) part, the fee in dollars is highest at 50¢ and sh
 
 | Category | Taker rate | Fee at 50¢, per 100 shares |
 |---|---:|---:|
-| Crypto | 0.07 | $1.75 |
 | Sports | 0.05 | $1.25 |
-| Economics, culture, weather, other | 0.05 | $1.25 |
-| Finance, politics, tech, mentions | 0.04 | $1.00 |
+| Elections | 0.05 | $1.25 |
+| Finance, tech, other | 0.05 | $1.25 |
+| Crypto: Bitcoin Up or Down, 5 and 15 minutes | 0.05 | $1.25 |
+| Crypto: all other markets | 0.01 | $0.25 |
+| Politics other than elections | 0.01 | $0.25 |
+| Economics, culture, weather, mentions | 0.01 | $0.25 |
 | Combos (several outcomes in one trade) | 0.05 | $1.25 |
 | Geopolitics and world events | 0 | $0 |
 
-Rates as published in Polymarket's fee documentation, checked on 27 October 2026. Polymarket can change them, so check its page before relying on a number.
+Rates as published in Polymarket's fee documentation, checked on 12 December 2026. Polymarket can change them, so check its page before relying on a number.
 
 ## What you pay, as a percentage
 
 This is the table most people actually want: the fee as a share of the money you put in.
 
-| Price you buy at | Crypto | Sports | Politics |
-|---:|---:|---:|---:|
-| 5¢ | 6.65% | 4.75% | 3.80% |
-| 20¢ | 5.60% | 4.00% | 3.20% |
-| 50¢ | 3.50% | 2.50% | 2.00% |
-| 80¢ | 1.40% | 1.00% | 0.80% |
-| 95¢ | 0.35% | 0.25% | 0.20% |
+| Price you buy at | Rate 0.05 (sports, elections) | Rate 0.01 (most crypto, culture) |
+|---:|---:|---:|
+| 5¢ | 4.75% | 0.95% |
+| 20¢ | 4.00% | 0.80% |
+| 50¢ | 2.50% | 0.50% |
+| 80¢ | 1.00% | 0.20% |
+| 95¢ | 0.25% | 0.05% |
 
-The pattern matters: **cheap shares carry the highest fee in percentage terms.** A long shot on a crypto market costs almost 7% of your stake to enter. A near-certain favourite costs a fraction of a percent. When you sell, the same rule applies to what you receive.
+The pattern matters: **cheap shares carry the highest fee in percentage terms.** A long shot on a sports market costs almost 5% of your stake to enter. A near-certain favourite costs a fraction of a percent. When you sell, the same rule applies to what you receive.
 
 ## A full example, from buy to sell
 
@@ -360,10 +363,10 @@ Total fees to get in: about **$0.70**.
 
 - **Higher prices cost less.** As a share of your stake, the fee is rate × (1 − price), so it shrinks as the price rises toward $1. Cheap long shots carry the biggest fee.
 - **Geopolitics is free.** Those markets carry no taker fee.
-- **Make instead of take.** On Polymarket directly, a limit order that waits in the book pays no fee, and makers can earn rebates. The trade-off is that it may never fill.
+- **Make instead of take.** On Polymarket directly, a limit order that waits in the book pays no fee, and very active makers can earn rebates. The trade-off is that it may never fill.
 - **Hold to the end.** If you're confident, holding to resolution avoids the fee on the way out.
 
-Polymarket also runs a Taker Rebate Program that returns part of the fees to active traders, in tiers. See its documentation for the current levels.
+Polymarket also runs a Taker Rebate Program that returns part of the fees to very active traders, in tiers that start at $200,000 of weighted volume in 30 days. See its documentation for the current levels.
 
 ## What MOONX adds
 
@@ -402,7 +405,7 @@ Geopolitics and world events markets have a taker rate of zero, according to Pol
 # How Polymarket markets are resolved, and what happens in a dispute
 
 URL: https://moonx.fi/learn/how-polymarket-resolves-markets
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Most Polymarket markets are resolved through the UMA Optimistic Oracle. After the event, someone proposes the result and posts a bond, typically $750. If nobody disputes it within 2 hours, it's final and winning shares pay $1. A dispute adds a second round and, if needed, a vote by UMA token holders, which takes about 4 to 6 days in total. Short crypto Up or Down markets settle automatically from a Chainlink price feed.
 
@@ -438,6 +441,7 @@ Your shares stay in your wallet the whole time. Nothing is paid out until the fi
 
 - **"Too early":** if a result is proposed before the event has really happened, it's rejected.
 - **50-50:** if the question can't be answered under its rules, the market can resolve "Unknown", and each share redeems for **$0.50**, whichever side you held.
+- **Last fair market price:** if an event is cancelled or never finishes, some markets pay each share its price just before the news, for example **$0.64** for Yes and **$0.36** for No.
 - **Clarifications:** in rare cases Polymarket publishes "additional context" on a market. It can't change the market's basic intent, it's recorded on the blockchain, and UMA voters are expected to take it into account.
 
 ## Up or Down markets settle differently
@@ -446,7 +450,7 @@ Short crypto markets, such as "Will Bitcoin be up or down in the next 15 minutes
 
 ## What you need to do when you win
 
-On Polymarket, winning shares become redeemable for $1 each once the market resolves. On MOONX you don't need to do anything: once the market settles, the money lands in the wallet you traded from, usually within a few minutes, sometimes a few hours. It happens on-chain, so you can watch it.
+On Polymarket, winning shares become redeemable for $1 each once the market resolves. On MOONX you don't need to do anything: once the market settles, the money lands in your MOONX wallet, usually within a few minutes, sometimes a few hours. It happens on-chain, so you can watch it.
 
 ## Common questions {faq}
 
@@ -464,7 +468,7 @@ It can be contested, and in rare cases the outcome surprises traders who didn't 
 
 ### What happens if a market is cancelled or unclear?
 
-If the question can't be answered under its rules, it can resolve 50-50 and every share pays $0.50.
+It depends on the market's rules. Some markets resolve 50-50, and every share pays $0.50. Others resolve at the last fair market price: what each share was worth just before the cancellation became known.
 
 ## Sources {src}
 
@@ -477,7 +481,7 @@ If the question can't be answered under its rules, it can resolve 50-50 and ever
 # Selling before the result: take profit or cut a loss on Polymarket
 
 URL: https://moonx.fi/learn/sell-before-the-result
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Yes. Polymarket shares can be sold at any time before the market resolves, to anyone who wants to buy them. You get the current bid price, minus fees. If you bought at 10¢ and the price is now 40¢, you can sell for about 4x your money today, without waiting to see who is right. On quiet markets a sale can take longer or need a lower price.
 
@@ -512,7 +516,7 @@ Selling all 100 at 46¢ brings in **$46**. On a sports market, Polymarket's fee 
 ## When holding makes sense
 
 - **You still think the real chance is higher than the price.** That's the only good reason to hold. At 90¢, holding to $1 is worth it only if you're more than 90% sure.
-- **The share is almost at $1.** Near the end, selling at 97¢ removes only 3¢ of risk per share and still costs a sell fee.
+- **The share is almost at $1.** Near the end, selling at 97¢ gives up the last 3¢ per share and still costs a sell fee. But if you hold, you still risk the full 97¢.
 
 ## Selling part of a position
 
@@ -534,7 +538,7 @@ The price on the market is usually the midpoint between the best bid and the bes
 
 ### What if nobody wants to buy my shares?
 
-On very quiet markets there may be few buyers. You can post a sale at a higher price and wait, or lower your price. On busy markets this is rarely a problem.
+On very quiet markets there may be few buyers. On Polymarket directly, you can post a sale at a higher price and wait, or lower your price. On busy markets this is rarely a problem.
 
 ### Is it better to sell or hold until the end?
 
@@ -552,7 +556,7 @@ Hold if you still believe the real chance is higher than the current price. Sell
 # Long shots on Polymarket: why 5¢ pays 20x, and why most never do
 
 URL: https://moonx.fi/learn/long-shot-trades
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: A long shot is a cheap share, usually under 10¢, that pays a big multiple if it wins: 20x at 5¢, 100x at 1¢. The market prices it as unlikely, and most long shots lose. Research on betting and prediction markets often finds long shots slightly overpriced, and fees take a bigger bite at low prices. Treat them as small, fun bets you can afford to lose, and consider selling early if the price jumps.
 
@@ -577,11 +581,11 @@ Practically: a 3¢ share is not a 3% chance just because the screen says so. It 
 
 ## Fees hit hardest at low prices
 
-On Polymarket, the taker fee as a share of your stake is the category rate times (1 − price). Near zero, that is almost the full rate: about **6.65% at 5¢ on a crypto market**, against 3.5% at 50¢. The spread matters too: buying at 6¢ instead of 5¢ cuts your multiple from 20x to 16.7x. Details in [Polymarket fees](/learn/polymarket-fees).
+On Polymarket, the taker fee as a share of your stake is the category rate times (1 − price). Near zero, that is almost the full rate: about **4.75% at 5¢ on a sports market**, against 2.5% at 50¢. The spread matters too: buying at 6¢ instead of 5¢ cuts your multiple from 20x to 16.7x. Details in [Polymarket fees](/learn/polymarket-fees).
 
 ## The part people forget: you can sell before the end
 
-Long shots don't have to go all the way to win you money. A share bought at 3¢ that rises to 15¢ on news is **5x** already. You can take it then, even if the event never happens. Many of the best long-shot trades end this way, with a sale, not a resolution. See [selling before the result](/learn/sell-before-the-result).
+Long shots don't have to go all the way to win you money. A share bought at 3¢ that rises to 15¢ on news is **5x** already. You can take it then, even if the event never happens. Some long-shot trades end this way, with a sale, not a resolution. See [selling before the result](/learn/sell-before-the-result).
 
 ::: ex Worked example
 You put **$5** on a 4¢ share: 125 shares. A surprise result in the semi-final pushes it to **18¢**. Selling at 17¢ brings in about $21 before fees: more than 4x, without waiting for the final. If you had held and the team lost the final, the shares would be worth nothing.
@@ -594,10 +598,6 @@ You put **$5** on a 4¢ share: 125 shares. A surprise result in the semi-final p
 - **Read the rules.** Long shots often win on technicalities, and lose on them too. Check exactly what counts as Yes.
 - **Have an exit price in mind.** Decide in advance at what price you'd take a gain.
 - **Check the volume.** On a quiet market you may not find a buyer at a good price when you want out.
-
-## What a real long shot looks like
-
-When MOONX launched its $500 challenge in October 2026, the best trade on the MOONX leaderboard was a **27x** on a Bitcoin call, held until the market resolved. It happens. It's also exactly why it's on a leaderboard: most trades at that price don't make it.
 
 ::: risk Before you chase a big number
 Big multiples come from unlikely outcomes, and most unlikely outcomes don't happen. Only put in what you can afford to lose.
@@ -774,7 +774,7 @@ Polymarket's documentation advises against trading "Other" directly in events wh
 # Polymarket glossary: every word you will see, explained
 
 URL: https://moonx.fi/learn/polymarket-glossary
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: The words that matter most: a share pays $1 if its outcome is right. The price is between 0 and $1 and reads as a probability. The bid is the best price buyers offer, the ask is the best price sellers accept, and the spread is the gap. A taker fills against existing orders and pays Polymarket's fee. Resolution is when the result is confirmed, usually through the UMA oracle.
 
@@ -816,7 +816,7 @@ Short answer: The words that matter most: a share pays $1 if its outcome is righ
 | **Shot** | MOONX's word for a trade: one position you open on a market. |
 | **Spread** | The gap between the best bid and the best ask. What you pay to trade instantly. |
 | **Taker** | A trader whose order fills right away against waiting orders. Takers pay Polymarket's fee on most markets. |
-| **Tick size** | The smallest price step a market accepts, often 1¢. |
+| **Tick size** | The smallest price step a market accepts, often 1¢ or 0.1¢. |
 | **UMA Optimistic Oracle** | The independent system that resolves most Polymarket markets through proposals, bonds and disputes. |
 | **USDC** | A dollar stablecoin. MOONX's main wallet holds USDC on Polygon. |
 | **Volume** | The total value traded on a market. Higher volume usually means tighter spreads. |
@@ -950,7 +950,7 @@ Yes, with the same wallet. Log in with your email on the other device, upload yo
 # Your MOONX wallet: who holds the keys, and what you must keep
 
 URL: https://moonx.fi/learn/moonx-wallet
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Your MOONX wallet is non-custodial: its keys are created on your device and MOONX never holds them, so MOONX can't move, freeze or spend your money. You keep one encrypted backup file and its password. Each device you use gets a PIN that approves every trade and money move. If you lose the backup file or its password, nobody can recover the wallet, MOONX included.
 
@@ -987,6 +987,7 @@ MOONX wallets live on the **Polygon** blockchain, the same network Polymarket ru
 
 - **Main wallet:** your dollars, in USDC. Deposits arrive here and withdrawals leave from here.
 - **Trading wallet:** the money in play on Polymarket, which settles in pUSD. MOONX moves money between the two when you trade.
+- **Yield Wallet,** if you use it: USDC you choose to lend through Aave. The rate changes all the time, and taking the money out depends on Aave having enough available.
 
 MOONX pays the network fees for all of this, so you never need to hold another token.
 
@@ -1030,13 +1031,13 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 # Earn with MOONX: $MNX on every shot you place
 
 URL: https://moonx.fi/learn/earn-with-moonx
-Updated: 2026-12-03
+Updated: 2026-12-12
 
 Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 on their shots multiplies: x2 with 2 friends, x3 with 3, x4 with 4, x5 with 5 or more, counting the friends who take a shot within the same 24 hours. Shots from your posts stay at 200. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX).
 
 ## What $MNX is
 
-$MNX is the MOONX reward token. On MOONX you do not buy it and you cannot deposit it: you earn it by using it. It costs you nothing, and it costs the people you bring nothing either.
+$MNX is the MOONX reward token. On MOONX you do not buy it and you cannot deposit it: you earn it by using it. You pay nothing extra for it, and neither do the people you bring.
 
 You earn on **activity**, not on results. A shot that loses pays exactly the same $MNX as a shot that wins.
 
@@ -1125,7 +1126,7 @@ Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet
 
 ### Can I get $MNX for free?
 
-Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 UTC to 15 January 2027 at 23:59 UTC. Five quests pay you 10,000 $MNX, free, with no deposit. Place 5 shots on MOONX before 15 January: 90,000 $MNX more. $MNX launches on Wed 16 December 2026 at 7:30 UTC, on Bankr. Everything is checked by hand and paid on 15 January 2027.
+Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 UTC to 15 January 2027 at 23:59 UTC. Five quests in the MOONX app pay you 10,000 $MNX, free, with no deposit. Place 5 shots on MOONX before 15 January: 90,000 $MNX more. $MNX launches on Wed 16 December 2026 at 7:30 UTC, on Bankr. Everything is checked by hand and paid on 15 January 2027.
 
 ## Sources {src}
 
@@ -1138,7 +1139,7 @@ Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 U
 # Polymarket copy trading: follow a trade, or take the other side
 
 URL: https://moonx.fi/learn/polymarket-copy-trading
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Yes, you can follow Polymarket traders, because every trade is recorded on a public blockchain. But you will rarely get their price: by the time you see a trade, the market has often moved. Check the price you would pay, the size of their position, the market's volume and whether they are still in. On MOONX, the feed shows real trades from other users live, and you can take the same side or the opposite one in a tap.
 
@@ -1209,7 +1210,7 @@ No. The author earns 200 $MNX, the MOONX reward token, and it does not come out 
 # What is MOONX? The social app to trade on Polymarket
 
 URL: https://moonx.fi/learn/what-is-moonx
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: MOONX (moonx.fi) is a consumer app built on Polymarket, one of the largest prediction markets. You sign up with an email, add money by card or with USDC, and buy Yes or No on sports, crypto, politics and the news in a few taps. A feed shows real trades from other users. The wallet is non-custodial, MOONX pays the network fees, and it charges 1% per trade.
 
@@ -1218,7 +1219,7 @@ Short answer: MOONX (moonx.fi) is a consumer app built on Polymarket, one of the
 - **Trade every Polymarket market.** Sports, crypto, politics, the news, culture. Each question has a Yes and a No, priced between 0 and $1, and each winning share pays $1.
 - **Follow the feed.** Scroll a feed of real trades from other MOONX users. Open one and take the same side, or the other one.
 - **Sell whenever you want.** The Eject button sells your position before the end, at the best price on the book. See [selling before the result](/learn/sell-before-the-result).
-- **Earn $MNX when you trade, and when others trade because of you.** You get 1,000 $MNX for every shot you place, win or lose, and 200 $MNX every time someone shoots from one of your posts or with your invite link, and the friends you invite multiply the 200 on their own shots, up to x5. See [earn with MOONX](/learn/earn-with-moonx).
+- **Earn $MNX when you trade, and when others trade because of you.** You get 1,000 $MNX for every shot you place, win or lose. You also get 200 $MNX every time someone shoots from one of your posts, and 200 $MNX every time a friend you invited shoots. When 2 or more of those friends shoot within the same 24 hours, the 200 on their shots is multiplied, up to x5. See [earn with MOONX](/learn/earn-with-moonx).
 
 ## How MOONX differs from using Polymarket directly
 
@@ -1238,7 +1239,7 @@ The markets, prices and results are Polymarket's. MOONX is a Polymarket builder:
 MOONX charges **1% of the trade value** when you buy and when you sell. Nothing when a market resolves, no subscription, no account fee, no withdrawal fee. Polymarket's own fee applies on most markets, depending on the category and price, and every fee is included in what you see before you confirm. Details in [Polymarket fees](/learn/polymarket-fees).
 
 ::: ex Worked example
-You put **$10** on Yes at **25¢** in a politics market: 40 shares. MOONX's fee is $0.10. Polymarket's fee is 40 × 0.04 × 0.25 × 0.75 = $0.30. If Yes wins, the 40 shares pay **$40**.
+You put **$10** on Yes at **25¢** in an election market: 40 shares. MOONX's fee is $0.10. Polymarket's fee is 40 × 0.05 × 0.25 × 0.75 = about $0.38. If Yes wins, the 40 shares pay **$40**.
 :::
 
 ## Your money stays yours
@@ -1336,7 +1337,7 @@ For how prices work in the first place, read [what a prediction market is](/lear
 # Can you use MOONX on your phone?
 
 URL: https://moonx.fi/learn/can-i-use-moonx-on-my-phone
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Yes. MOONX works in your phone's browser: go to moonx.fi, and the app itself is at lfg.moonx.fi. It also runs inside Telegram as a Mini App. You can use the same wallet on your phone and your computer: log in with your email, upload your backup file, enter its password, and choose a PIN for that device.
 
@@ -1369,7 +1370,7 @@ You set up MOONX on your phone and hold **$40** plus **2 open shots**. At home y
 - **Lost your phone?** Log in on another device with your email, upload your backup file, enter its password, and choose a new PIN. Your wallet comes back with everything in it.
 - **Don't keep your backup file only on your phone.** If the phone and the file disappear together, so does the wallet. Save the file in two places on the day you make it. See [what happens if you lose your backup file](/learn/what-if-i-lose-my-moonx-backup-file).
 
-MOONX will never ask for your PIN, your backup password or your backup file, by email, in chat, on Telegram or in the app.
+Nobody from MOONX will ever ask you to send your PIN, your backup password or your backup file, by email, in chat or on Telegram. Only the app itself asks for them, on your own device.
 
 How the wallet, the backup and the PIN fit together is explained in [your MOONX wallet](/learn/moonx-wallet).
 
@@ -1383,9 +1384,9 @@ How the wallet, the backup and the PIN fit together is explained in [your MOONX 
 # Can you lose more than you bet on Polymarket?
 
 URL: https://moonx.fi/learn/can-you-lose-more-than-you-bet-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: No. When you buy a share on Polymarket you pay its full price up front, and a losing share is worth $0, never less. So the most you can lose on one trade is what you paid plus the trading fees, for example $10.66 on a $10 trade at 20¢ on a crypto market through MOONX. A losing trade can't leave you owing money.
+Short answer: No. When you buy a share on Polymarket you pay its full price up front, and a losing share is worth $0, never less. So the most you can lose on one trade is what you paid plus the trading fees, for example $10.50 on a $10 trade at 20¢ on a sports market through MOONX. A losing trade can't leave you owing money.
 
 ## Why the loss stops at what you paid
 
@@ -1394,18 +1395,18 @@ Every Polymarket share is worth **$1** if its outcome happens and **$0** if it d
 Betting against something works the same way. You don't borrow anything: you buy **No**, which also has a price you pay up front. If No loses, those shares go to $0, and that's the end of it.
 
 ::: ex Worked example
-You put **$10** on Yes at **20¢** on a crypto market through MOONX. That's 10 ÷ 0.20 = **50 shares**.
+You put **$10** on Yes at **20¢** on a sports market through MOONX. That's 10 ÷ 0.20 = **50 shares**.
 
-- Polymarket's taker fee: 50 × 0.07 × 0.20 × 0.80 = **$0.56**
+- Polymarket's taker fee: 50 × 0.05 × 0.20 × 0.80 = **$0.40**
 - MOONX's fee: 1% of $10 = **$0.10**
-- Total cost: **$10.66**
+- Total cost: **$10.50**
 
-If Yes loses, you lose $10.66. If Yes wins, you receive 50 × $1 = $50, a profit of $50 − $10.66 = **$39.34**. Nothing in between can cost you more than $10.66.
+If Yes loses, you lose $10.50. If Yes wins, you receive 50 × $1 = $50, a profit of $50 − $10.50 = **$39.50**. Nothing in between can cost you more than $10.50.
 :::
 
 ## Fees are part of the loss
 
-Fees are paid when your order is matched, not at the end. On most Polymarket markets the taker fee is shares × rate × price × (1 − price), with rates from 0.04 to 0.07 depending on the category, and 0 on geopolitics. MOONX adds 1% of the trade value when you buy and when you sell. There is no fee when a market resolves. So a full loss is your stake plus the fees you already paid. Details in [Polymarket fees](/learn/polymarket-fees).
+Fees are paid when your order is matched, not at the end. On most Polymarket markets the taker fee is shares × rate × price × (1 − price), with a rate of 0.01 or 0.05 depending on the category, and 0 on geopolitics. MOONX adds 1% of the trade value when you buy and when you sell. There is no fee when a market resolves. So a full loss is your stake plus the fees you already paid. Details in [Polymarket fees](/learn/polymarket-fees).
 
 ## Selling at a loss
 
@@ -1437,7 +1438,7 @@ For how a price turns into a payout, read [prediction market odds](/learn/predic
 # Can you use Polymarket with a credit or debit card?
 
 URL: https://moonx.fi/learn/can-you-use-polymarket-with-a-card
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Polymarket itself settles every trade in pUSD, a dollar token on Polygon, and its help center and developer docs describe deposits as crypto transfers from supported networks. MOONX, an app built on Polymarket, lets you add money by card, mobile wallet or bank transfer through its payment partners, Stripe and Swapped, via Calm Treasury. The partner's fee is shown before you pay, and the money arrives as USDC in your own wallet.
 
@@ -1447,7 +1448,7 @@ Polymarket's help article on deposits and its developer documentation both descr
 
 - You get a deposit address for each type of network: Ethereum and other EVM chains, Solana, Bitcoin and Tron.
 - What you send is bridged and converted to **pUSD**, the dollar token used for all trading ([what is pUSD?](/learn/what-is-pusd)).
-- Each asset has a minimum. The help center gives **$20 from Ethereum** and **$3 from Solana**. Smaller deposits stay pending until the total reaches the minimum.
+- Each asset has a minimum, often a few dollars, and it changes over time. Check it before you send: a smaller deposit may not be processed.
 - Polymarket charges **no fee to deposit or withdraw**. The service you use to move the money may charge its own.
 
 These pages don't describe a card option. Polymarket's own app may show other ways to pay, so check it directly if you use it.
@@ -1470,7 +1471,7 @@ You add **$50** by card and want to buy Yes at **40¢**.
 1. The partner's screen shows its fee and the USDC you will get. Say it shows **49 USDC**. You confirm.
 2. You buy Yes with **$20**. Before fees, that is 20 ÷ 0.40 = **50 shares**.
 3. MOONX's fee is 1% of the trade: 1% of $20 is **$0.20**. Every fee is included in what you see before you confirm.
-4. You still have about 49 − 20 = **29 USDC** in your wallet.
+4. You still have about 49 − 20 = **29 USDC** in your wallet, minus the trading fees.
 
 If Yes wins, the 50 shares pay **$50**. If No wins, they pay nothing.
 :::
@@ -1547,7 +1548,7 @@ For the full setup, step by step, read [your first trade on MOONX](/learn/first-
 # Do you pay taxes on Polymarket winnings?
 
 URL: https://moonx.fi/learn/do-you-pay-taxes-on-polymarket-winnings
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: It depends on the country where you live and pay tax, and on how it treats prediction market trading. MOONX gives no tax advice and doesn't withhold, collect or report tax for you, so working it out is your responsibility. Keep a record of every deposit, trade, sale, payout and withdrawal, with dates and amounts, and check with your tax authority or a qualified adviser.
 
@@ -1577,11 +1578,11 @@ Amounts on MOONX are in USDC, a dollar stablecoin. If your country taxes in anot
 Your trades also leave a trail you can check later. MOONX's wallet is non-custodial and its activity settles on the Polygon blockchain, where transactions are public and linked to your wallet address.
 
 ::: ex Worked example: recording one trade
-You buy **50 shares** of Yes at **20¢** on a crypto market: $10, plus a Polymarket fee of 50 × 0.07 × 0.20 × 0.80 = $0.56 and a MOONX fee of $0.10. **Total paid: $10.66.**
+You buy **50 shares** of Yes at **20¢** on a sports market: $10, plus a Polymarket fee of 50 × 0.05 × 0.20 × 0.80 = $0.40 and a MOONX fee of $0.10. **Total paid: $10.50.**
 
-Later you sell all 50 at **60¢**: $30, minus a Polymarket fee of 50 × 0.07 × 0.60 × 0.40 = $0.84 and a MOONX fee of $0.30. **Total received: $28.86.**
+Later you sell all 50 at **60¢**: $30, minus a Polymarket fee of 50 × 0.05 × 0.60 × 0.40 = $0.60 and a MOONX fee of $0.30. **Total received: $29.10.**
 
-The difference is $28.86 − $10.66 = **$18.20**. Whether that's the figure your country uses, and whether fees count, is for your local rules to say. Record losing trades the same way.
+The difference is $29.10 − $10.50 = **$18.60**. Whether that's the figure your country uses, and whether fees count, is for your local rules to say. Record losing trades the same way.
 :::
 
 ::: note Not tax advice
@@ -1602,7 +1603,7 @@ For how money moves in and out of your wallet, read [the MOONX wallet guide](/le
 # How do Polymarket sports markets work?
 
 URL: https://moonx.fi/learn/how-do-polymarket-sports-markets-work
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: A Polymarket sports market asks a question about a game or season, such as whether a team wins a match. You buy Yes or No shares from other traders at a price between 0 and $1, and each winning share pays $1 once the result is confirmed. The market's written rules say what counts and which source decides. Sports markets carry a taker fee rate of 0.05, about 2.5% of your stake at 50¢, and open limit orders are cancelled automatically when the game starts.
 
@@ -1621,7 +1622,7 @@ When a question has several possible answers, such as who wins a league, it is g
 
 Polymarket's documentation is clear: "The market title describes the question, but the rules define how it resolves." Each market's rules name the **resolution source**, the **end date** and how **ambiguous situations** are handled.
 
-Before you trade a match, read the rules for the cases that catch people out. What happens on a draw, whether extra time counts, what happens if the game is postponed or cancelled. Don't assume: each market says it in writing. If something is unclear, see [what happens if a Polymarket market is unclear](/learn/what-happens-if-a-polymarket-market-is-unclear).
+Before you trade a match, read the rules for the cases that catch people out. What happens on a draw, whether extra time counts, what happens if the game is postponed or cancelled. Don't assume: each market says it in writing. If a game is cancelled, some markets pay $0.50 a share, others pay the last fair market price, the price just before the news. If something is unclear, see [what happens if a Polymarket market is unclear](/learn/what-happens-if-a-polymarket-market-is-unclear).
 
 Sports results go through Polymarket's standard process, run by the UMA Optimistic Oracle: someone proposes the result, and if nobody disputes it within 2 hours, it stands. See [how long Polymarket takes to pay out](/learn/how-long-does-polymarket-take-to-pay-out).
 
@@ -1660,7 +1661,7 @@ How this differs from a bookmaker is explained in [prediction markets vs sports 
 # How do you make money on Polymarket?
 
 URL: https://moonx.fi/learn/how-do-you-make-money-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: There are two ways. Buy a share and hold it, and if your outcome wins, each share pays $1. Or sell it to another trader before the end for more than you paid, for example buying at 25¢ and selling at 50¢. Either way you profit only if you judged the chance better than the market did, and you can lose everything you put into a trade, plus fees.
 
@@ -1706,7 +1707,7 @@ There is no reliable way to profit on prediction markets. Put in only what you c
 
 ## Other ways people earn
 
-Polymarket pays daily rewards to traders whose limit orders wait on the book close to the market price, on markets that have a reward set up, see [Polymarket rewards](/learn/what-are-polymarket-rewards). MOONX pays $MNX, its reward token, for every shot you place and every shot you bring in, see [earn with MOONX](/learn/earn-with-moonx). Neither needs you to predict anything, though resting orders carry their own risk.
+Polymarket pays daily rewards to traders whose limit orders wait on the book close to the market price, on markets that have a reward set up, see [Polymarket rewards](/learn/what-are-polymarket-rewards). MOONX pays $MNX, its reward token, for every shot you place and every shot you bring in, see [earn with MOONX](/learn/earn-with-moonx). $MNX is paid win or lose, but the shot itself can still lose everything you put in, and resting orders carry their own risk.
 
 For the price math behind every trade, read [prediction market odds](/learn/prediction-market-odds).
 
@@ -1723,7 +1724,7 @@ For the price math behind every trade, read [prediction market odds](/learn/pred
 # How long does Polymarket take to pay out?
 
 URL: https://moonx.fi/learn/how-long-does-polymarket-take-to-pay-out
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: After an event, someone proposes the result to Polymarket's oracle and a 2-hour challenge window opens. If nobody disputes it, the market resolves and each winning share is worth $1. A disputed result takes about 4 to 6 days in total. On MOONX, the money then lands in your wallet usually within minutes, sometimes a few hours.
 
@@ -1767,7 +1768,7 @@ Whether $2.04 is worth paying for speed is your call. During a dispute, prices c
 
 ## On MOONX
 
-You don't need to claim anything. Once the market settles, the money lands in the wallet you traded from, usually within minutes, sometimes a few hours, as [your first trade on MOONX](/learn/first-trade-on-moonx) explains. There's no fee at resolution. From there you can trade again or withdraw to one of your saved payout wallets, see [how to withdraw from MOONX](/learn/how-to-withdraw-from-moonx).
+You don't need to claim anything. Once the market settles, the money lands in your MOONX wallet, usually within minutes, sometimes a few hours, as [your first trade on MOONX](/learn/first-trade-on-moonx) explains. There's no fee at resolution. From there you can trade again or withdraw to one of your saved payout wallets, see [how to withdraw from MOONX](/learn/how-to-withdraw-from-moonx).
 
 MOONX doesn't decide results and can't speed up, change or reverse them. Resolution is handled by Polymarket's process.
 
@@ -1838,7 +1839,7 @@ The line is the crowd's current estimate, not a forecast you can count on. If a 
 # How do you sell a position on MOONX?
 
 URL: https://moonx.fi/learn/how-to-sell-on-moonx
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Tap Eject on your position. MOONX shows the price and the fee before you confirm, then sells your shares at the best price on the Polymarket order book once you confirm with your PIN, and the money goes back to your MOONX wallet. MOONX charges 1% of the sale value, and Polymarket's fee applies on most markets. On a thin or fast-moving market the price can be lower than shown, and a sale can fill partly, late or not at all.
 
@@ -1851,13 +1852,13 @@ The price you see on a market is the midpoint between the best bid and the best 
 MOONX shows the price and the fee before you confirm. You confirm with your PIN, like every trade.
 
 ::: ex Worked example
-You hold **100 shares** of Yes, bought at 20¢ for $20, in a politics market (Polymarket rate 0.04). The best bid is **40¢** and the best ask 42¢, so the price shown is the midpoint, **41¢**. You tap Eject.
+You hold **100 shares** of Yes, bought at 20¢ for $20, in a sports market (Polymarket rate 0.05). The best bid is **40¢** and the best ask 42¢, so the price shown is the midpoint, **41¢**. You tap Eject.
 
 - Sale: 100 × 0.40 = **$40**
 - MOONX fee: 1% of $40 = $0.40
-- Polymarket fee: 100 × 0.04 × 0.40 × 0.60 = $0.96
+- Polymarket fee: 100 × 0.05 × 0.40 × 0.60 = $1.20
 
-You receive 40 − 0.40 − 0.96 = **$38.64**. The fees you paid when you bought are already behind you.
+You receive 40 − 0.40 − 1.20 = **$38.40**. The fees you paid when you bought are already behind you.
 :::
 
 ## When the price is not what you tapped
@@ -1886,13 +1887,13 @@ When selling early makes sense, and when it doesn't, is covered in [selling befo
 # How do you withdraw money from MOONX?
 
 URL: https://moonx.fi/learn/how-to-withdraw-from-moonx
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Add the address you want to send to, such as an exchange account or another wallet that accepts USDC on Polygon, to your Payout Wallets list, which holds up to five addresses. Then withdraw from the app and confirm with your PIN. MOONX charges no withdrawal fee and pays the network fee. A withdrawal to a wrong address can't be reversed, so check it twice.
 
 ## Step by step
 
-1. **Make sure the money is free to send.** You withdraw money that's available in your wallet, not money that's still in a trade or in savings. Money in a trade comes back when you sell it with Eject or when the market resolves. Money in savings has to come back from Aave first, which depends on Aave having money available.
+1. **Make sure the money is free to send.** You withdraw money that's available in your wallet, not money that's still in a trade or in your Yield Wallet. Money in a trade comes back when you sell it with Eject or when the market resolves. Money in your Yield Wallet has to come back from Aave first, which depends on Aave having money available.
 2. **Find a receiving address that accepts USDC on Polygon.** On an exchange, that means choosing USDC and the Polygon network when you look up your deposit address.
 3. **Add it to your Payout Wallets list.** Your wallet can only send withdrawals to addresses on this list, up to five. It's a safeguard that runs in your wallet, not a service MOONX operates.
 4. **Withdraw.** Choose the address and the amount, then confirm with your PIN. Nothing leaves your wallet unless you choose and confirm it, and once it's sent, MOONX can't stop or reverse it.
@@ -1926,7 +1927,7 @@ For the whole path from sign-up to withdrawal, read [your first trade on MOONX](
 # Is MOONX safe?
 
 URL: https://moonx.fi/learn/is-moonx-safe
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: MOONX is non-custodial: your wallet keys are created on your device and MOONX never holds them, so it can't move, freeze or spend your money, and your funds stay on the Polygon blockchain even if MOONX shuts down. Your trades go to Polymarket, and MOONX is a Polymarket builder. What no app can protect you from: losing a trade, losing your backup file or its password, sending money to a wrong address, or a failure at Polymarket, Polygon or the USDC issuer.
 
@@ -1958,8 +1959,8 @@ You have **$50** in your main wallet and **100 shares** of Yes bought at 30¢. T
 - **The trade itself.** You can lose all the money you put into a trade, plus fees, and no more: there is no leverage. See [can you lose more than you bet](/learn/can-you-lose-more-than-you-bet-on-polymarket). Cheap outcomes are cheap because they usually don't happen.
 - **Your backup.** Lose the backup file or its password and the funds are gone for good.
 - **Wrong address or network.** A withdrawal to a wrong address can't be reversed. A deposit on another network than Polygon, or in another token than USDC, can be lost.
-- **Third parties.** Polymarket, Polygon and smart contracts can fail. USDC can lose its peg or be frozen by its issuer. Savings through Aave carry their own risks.
-- **Scams.** MOONX will never ask for your PIN, your backup password or your backup file. Anyone who does is trying to rob you.
+- **Third parties.** Polymarket, Polygon and smart contracts can fail. USDC can lose its peg or be frozen by its issuer. The Yield Wallet, which lends through Aave, carries its own risks.
+- **Scams.** Nobody from MOONX will ever ask you to send your PIN, your backup password or your backup file. Anyone who does is trying to rob you.
 :::
 
 There is no deposit insurance on your balance. MOONX is also new software, offered in beta. And it isn't available everywhere: rules vary by country, Polymarket restricts some countries, and MOONX is closed to people in the US, the UK, mainland China, Hong Kong and others listed in the Terms. Check the rules where you live.
@@ -1978,7 +1979,7 @@ For how the keys, the backup file and the PIN fit together, read [your MOONX wal
 # Is Polymarket safe?
 
 URL: https://moonx.fi/learn/is-polymarket-safe
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Polymarket's contracts run on the Polygon blockchain and have been audited by several firms, including Cantina, Quantstamp and Certora, which lowers but doesn't remove the risk of a bug. The main risks are elsewhere. A result can be disputed and take 4 to 6 days, a thin market can make selling expensive, a wallet you control can't be recovered if you lose access, and scams pose as apps or support. You can also lose your whole stake on any trade.
 
@@ -1995,7 +1996,7 @@ It helps to know what Polymarket is not:
 
 **1. Smart contracts.** Your money and shares sit in contracts on Polygon. Polymarket lists audits from Cantina, Quantstamp, Certora, SigmaPrime, Zellic and Pashov in 2026, and a bug bounty through Cantina. Audits reduce the chance of a flaw. They don't make it zero.
 
-**2. Resolution disputes.** A result follows the market's written rules, not what most people expected. A disputed market goes to a vote of UMA token holders and takes about **4 to 6 days**. A market that can't be answered under its rules can pay **$0.50** per share to both sides ([what happens if a market is unclear?](/learn/what-happens-if-a-polymarket-market-is-unclear)).
+**2. Resolution disputes.** A result follows the market's written rules, not what most people expected. A first dispute starts a new round, and a second one sends the question to a vote of UMA token holders. The whole process takes about **4 to 6 days**. A market that can't be answered under its rules can pay **$0.50** per share to both sides, or its last fair market price if the rules say so ([what happens if a market is unclear?](/learn/what-happens-if-a-polymarket-market-is-unclear)).
 
 **3. Thin markets.** With few orders in the book, the gap between buy and sell prices is wide. When that gap passes 10¢, Polymarket shows the last traded price, which may not be a price you can get ([what is the spread?](/learn/what-is-the-spread-on-polymarket)).
 
@@ -2038,7 +2039,7 @@ For how MOONX handles your keys and what it can't do with your money, see [is MO
 # What are the fees on MOONX?
 
 URL: https://moonx.fi/learn/moonx-fees
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: MOONX charges 1% of the trade value when you buy and 1% when you sell, shown before you confirm. There is no fee when a market resolves, no subscription, no account fee and no withdrawal fee, and MOONX pays the network (gas) fees. On most markets Polymarket's own taker fee applies as well, and the payment partners that sell you USDC by card show their own fee before you pay.
 
@@ -2059,23 +2060,23 @@ MOONX's Terms say there is currently no subscription. If one is ever introduced,
 
 ## What others charge
 
-- **Polymarket**, on most markets: the trader whose order fills right away pays `fee = shares × rate × price × (1 − price)`. As a share of the money you spend, that's rate × (1 − price). Rates go from 0 on geopolitics to 0.07 on crypto, with 0.05 on sports and 0.04 on politics.
+- **Polymarket**, on most markets: the trader whose order fills right away pays `fee = shares × rate × price × (1 − price)`. As a share of the money you spend, that's rate × (1 − price). Rates go from 0 on geopolitics to 0.05 on sports and elections, with 0.01 on most crypto markets.
 - **Payment partners** (Stripe and Swapped, through Calm Treasury), if you add money by card, mobile wallet or bank transfer. Their fee is shown before you pay.
 - **The exchange or wallet** you send USDC from, or withdraw to, may charge its own fee.
 
 ::: ex Worked example
-You put **$50** on Yes at **20¢** in a politics market (rate 0.04). You get 50 ÷ 0.20 = **250 shares**.
+You put **$50** on Yes at **20¢** in an election market (rate 0.05). You get 50 ÷ 0.20 = **250 shares**.
 
 - MOONX fee: 1% of $50 = **$0.50**
-- Polymarket fee: 250 × 0.04 × 0.20 × 0.80 = **$1.60**
+- Polymarket fee: 250 × 0.05 × 0.20 × 0.80 = **$2.00**
 
-Fees to get in: **$2.10**.
+Fees to get in: **$2.50**.
 
-**If you hold and Yes wins:** 250 × $1 = $250, with no fee at resolution. Profit after fees: 250 − 50 − 2.10 = **$197.90**. At 20¢, the market sees that as about a 1 in 5 chance.
+**If you hold and Yes wins:** 250 × $1 = $250, with no fee at resolution. Profit after fees: 250 − 50 − 2.50 = **$197.50**. At 20¢, the market sees that as about a 1 in 5 chance.
 
-**If you sell at 40¢:** 250 × 0.40 = $100. MOONX takes 1% = $1.00, Polymarket 250 × 0.04 × 0.40 × 0.60 = $2.40. You receive **$96.60**, a profit of 96.60 − 50 − 2.10 = **$44.50**.
+**If you sell at 40¢:** 250 × 0.40 = $100. MOONX takes 1% = $1.00, Polymarket 250 × 0.05 × 0.40 × 0.60 = $3.00. You receive **$96.00**, a profit of 96.00 − 50 − 2.50 = **$43.50**.
 
-**If No wins:** your shares pay nothing. You lose the $50 and the $2.10 in fees.
+**If No wins:** your shares pay nothing. You lose the $50 and the $2.50 in fees.
 :::
 
 ## What the fee pays for
@@ -2095,15 +2096,15 @@ For every Polymarket rate and the fee at each price, read [Polymarket fees](/lea
 # What is the minimum bet on Polymarket?
 
 URL: https://moonx.fi/learn/polymarket-minimum-bet
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Each Polymarket market sets a minimum order size in shares, and 5 shares is common. In practice, Polymarket's order system also rejects an order that fills right away when it's worth under $1. So the smallest instant trade is the larger of 5 × the price and about $1: just over $1 at prices up to 20¢, and 5 × the price above 20¢ ($2.50 at 50¢, $4.50 at 90¢), before fees.
 
 ## Two floors
 
-**The share floor.** Polymarket's order book has a setting for each market called the **minimum order size**: the smallest number of shares it accepts in one order. Polymarket's documentation uses **5 shares** as its example, and that was the minimum on every one of the 100 busiest markets we checked on 27 October 2026.
+**The share floor.** Polymarket's order book has a setting for each market called the **minimum order size**: the smallest number of shares it accepts in one order. Polymarket's documentation uses **5 shares** as its example, and that was the minimum on every one of the 100 busiest markets we checked on 12 December 2026.
 
-**The dollar floor.** An order that fills right away against the book, called a marketable order, also has to be worth at least $1. This isn't written in Polymarket's official documentation. It's how the order book behaves in practice: developers who send a smaller instant buy get back the error "invalid amount for a marketable BUY order ($X), min size: $1". MOONX's own site states that trades start at just over $1.
+**The dollar floor.** An order that fills right away against the book, called a marketable order, also has to be worth at least $1. This isn't written in Polymarket's official documentation. It's how the order book behaves in practice: developers who send a smaller instant buy get back the error "invalid amount for a marketable BUY order ($X), min size: $1".
 
 When you buy, you choose an amount in dollars. That amount is turned into shares: dollars ÷ price. The order has to clear both floors.
 
@@ -2135,7 +2136,7 @@ The spread matters more at small sizes than people expect. You buy at the best a
 
 ## Does the same minimum apply on MOONX?
 
-Yes. MOONX passes your order to Polymarket, where it's placed and matched under Polymarket's rules, so both floors apply the same way. MOONX's site puts it simply: trades start at just over $1. A small first trade is a sensible way to learn how buying, selling and payouts work. See [your first trade on MOONX](/learn/first-trade-on-moonx).
+Yes. MOONX passes your order to Polymarket, where it's placed and matched under Polymarket's rules, so both floors apply the same way. In practice, trades on MOONX start at just over $1. A small first trade is a sensible way to learn how buying, selling and payouts work. See [your first trade on MOONX](/learn/first-trade-on-moonx).
 
 Prices also move in fixed steps called ticks, from 0.1 down to 0.0001 depending on the market, so not every price is possible on every market.
 
@@ -2146,7 +2147,6 @@ For what a given price pays back, read [prediction market odds](/learn/predictio
 1. [Polymarket documentation: place orders](https://docs.polymarket.com/trading/place-orders)
 2. [Polymarket documentation: fees](https://docs.polymarket.com/trading/fees)
 3. [Polymarket documentation: prices and the order book](https://docs.polymarket.com/concepts/prices-orderbook)
-4. [MOONX home page: "Starts at just over $1"](https://moonx.fi/)
 5. [MOONX Terms of Service, sections 6 and 11](/terms)
 
 
@@ -2155,7 +2155,7 @@ For what a given price pays back, read [prediction market odds](/learn/predictio
 # What are gas fees?
 
 URL: https://moonx.fi/learn/what-are-gas-fees
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Gas is the unit that measures how much computing work a blockchain transaction takes, and the gas fee is what you pay for it, the gas used multiplied by the price per unit of gas, paid in the network's own token. On Polygon, where Polymarket runs, that token is POL. You pay for the work done even if a transaction fails. On MOONX you never pay gas, because MOONX pays the network fees on all MOONX transactions.
 
@@ -2190,7 +2190,7 @@ Polymarket runs on Polygon ([what chain is Polymarket on?](/learn/what-chain-is-
 
 ## Gas on MOONX
 
-**MOONX pays the network fees on all MOONX transactions**: adding money to trading, buying, selling, collecting winnings and withdrawing. You never need to buy or hold POL. Your wallet only holds dollars, as USDC on Polygon.
+**MOONX pays the network fees on all MOONX transactions**: adding money to trading, buying, selling, collecting winnings and withdrawing. You never need to buy or hold POL. Your main wallet holds dollars, as USDC on Polygon.
 
 What you do pay on MOONX:
 
@@ -2219,9 +2219,9 @@ For where your USDC sits and how it moves between your wallet and Polymarket, re
 # What are Polymarket rewards and rebates?
 
 URL: https://moonx.fi/learn/what-are-polymarket-rewards
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: Polymarket has three programs that pay traders back. Liquidity rewards pay traders whose limit orders wait in the book close to the midpoint, scored once a minute and paid daily. Maker rebates return part of the taker fees each day to makers whose orders get filled, from 15% of fees in sports to 25% in politics. The Taker Rebate Program, started on 28 May 2026, gives traders who pay fees a rebate of 3% to 50% depending on 30-day weighted volume. All three pay daily, with nothing paid below $1.
+Short answer: Polymarket has three programs that pay traders back. Liquidity rewards pay traders whose limit orders wait in the book close to the midpoint, scored once a minute and paid daily. Maker rebates return 3% to 15% of the taker fees your filled orders generate, and the Taker Rebate Program returns 10% to 60% of the fees you pay. Both depend on your 30-day weighted volume and start at $200,000. All three pay daily, with nothing paid below $1.
 
 ## First, makers and takers
 
@@ -2239,44 +2239,44 @@ Paid to traders who keep limit orders resting in the book.
 
 ## 2. Maker rebates (makers)
 
-Taker fees fund a daily rebate for makers whose orders get **filled**. The share returned depends on the category:
+Taker fees fund a daily rebate for makers whose orders get **filled**. The share returned depends on your maker weighted volume over the last 30 days, which is shares × price × (1 − price), added up across your filled orders:
 
-| Category | Share of taker fees returned |
+| 30-day maker weighted volume | Share of the taker fees your fills generate |
 |---|---:|
-| Crypto | 20% |
-| Sports | 15% |
-| Finance, politics, economics, culture, weather, tech, mentions, other | 25% |
-| Geopolitics | No fee, no rebate |
+| Under $200,000 | 0% |
+| $200,000 to under $1 million | 3% |
+| $1 million to under $4 million | 7% |
+| $4 million to under $10 million | 10% |
+| $10 million and above | 15% |
 
-Your part is your filled maker volume, weighted by the same price curve as the fee, compared with all other makers **in that market**. Paid daily in **pUSD**, once you reach **$1**.
+Combos and markets with no taker fee earn no maker rebate. Paid daily in **pUSD**, once you reach **$1**.
 
 ## 3. Taker rebates (takers)
 
-Started on **28 May 2026**. Every fee-paying trade earns **weighted volume**:
+Every fee-paying taker trade earns **weighted volume**:
 
-`wV = trade size × (1 − price) × category weight × any bonus`
+`wV = trade size × (1 − price) × any bonus`
 
-Weights: sports 1.0; politics, finance, mentions, tech 1.3; economics, culture, weather, other 1.7; crypto 2.3; geopolitics 0. Your 30-day total sets your tier:
+Your 30-day total sets your tier:
 
-| Tier | 30-day weighted volume | Rebate | One-time bonus |
-|---|---:|---:|---:|
-| Bronze | $2,000 | 3% | $10 |
-| Silver | $20,000 | 8% | $50 |
-| Gold | $200,000 | 18% | $250 |
-| Platinum | $1,000,000 | 32% | $1,500 |
-| Diamond | $4,000,000 | 44% | $7,500 |
-| Obsidian | $10,000,000 | 50% | $25,000 |
+| Tier | 30-day weighted volume | Rebate |
+|---|---:|---:|
+| Gold | $200,000 | 10% |
+| Platinum | $1,000,000 | 25% |
+| Diamond | $4,000,000 | 40% |
+| Obsidian | $10,000,000 | 50% |
+| Onyx | $75,000,000 | 60% |
 
-The rebate applies only to trades made after you reach a tier, with no backfill. Paid daily at midnight UTC in pUSD, from $1. Polymarket's docs add that third-party integrations using omnibus wallets are not eligible.
+The rebate applies only to trades made after you reach a tier, with no backfill. Paid daily in pUSD, from $1. Polymarket's docs add that third-party integrations using omnibus wallets are not eligible.
 
 ::: ex Worked example
-You trade sports markets at **50¢**. Each dollar traded earns 1 × (1 − 0.50) × 1.0 = **$0.50** of weighted volume.
+You trade sports markets at **50¢**. Each dollar traded earns 1 × (1 − 0.50) = **$0.50** of weighted volume.
 
-To reach Bronze, you need $2,000 of weighted volume in 30 days: $2,000 ÷ 0.50 = **$4,000** of trades. Polymarket's own example: 1,000 politics shares at 40¢ is a $400 trade, worth 400 × 0.60 × 1.3 = **$312** of weighted volume.
+To reach Gold, the first tier, you need $200,000 of weighted volume in 30 days: $200,000 ÷ 0.50 = **$400,000** of trades. Polymarket's own example: 1,000 politics shares at 40¢ is a $400 trade, worth 400 × 0.60 = **$240** of weighted volume.
 :::
 
 ::: note Read the fine print
-Polymarket can change rates, weights, thresholds and bonuses at any time, and can remove rebates for wash trading or self-matching. None of these programs makes a losing trade a winning one. Check the current pages before counting on a number.
+Polymarket can change rates, thresholds and bonuses at any time, and can remove rebates for wash trading or self-matching. None of these programs makes a losing trade a winning one. Check the current pages before counting on a number.
 :::
 
 MOONX's own program, which pays $MNX, the MOONX reward token, for every shot you place and every shot you bring in, is separate: see [earn with MOONX](/learn/earn-with-moonx).
@@ -2296,9 +2296,9 @@ For what you pay before any rebate, read [Polymarket fees explained](/learn/poly
 # What are Polymarket Up or Down markets?
 
 URL: https://moonx.fi/learn/what-are-polymarket-up-or-down-markets
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: Polymarket Up or Down markets ask whether a crypto pair, such as BTC/USD, ends a set time window higher or lower than it started. Both the starting price and the final price come from the same Chainlink time-weighted average price, and the market resolves Up if the final price is equal to or greater than the start, Down if it is lower. They settle without UMA's proposal and dispute process, and they carry the crypto taker fee rate of 0.07.
+Short answer: Polymarket Up or Down markets ask whether a crypto pair, such as BTC/USD, ends a set time window higher or lower than it started. Both the starting price and the final price come from the same Chainlink time-weighted average price, and the market resolves Up if the final price is equal to or greater than the start, Down if it is lower. They settle without UMA's proposal and dispute process, and their taker fee rate is 0.05 for Bitcoin 5-minute and 15-minute markets, 0.01 for the other crypto ones.
 
 ## How one works
 
@@ -2322,16 +2322,16 @@ A tie goes to **Up**. If the final price is exactly the price to beat, Up wins. 
 
 ## Fees, and why they add up
 
-Up or Down markets are crypto markets, and Polymarket's crypto taker rate is **0.07**, the highest of its categories. At 50¢, that's 0.07 × (1 − 0.50) = **3.5%** of the money you spend.
+Bitcoin Up or Down markets of 5 and 15 minutes have a taker rate of **0.05**. The other crypto ones are at **0.01**. At 50¢, that's **2.5%** or **0.5%** of the money you spend.
 
 ::: ex Worked example
-You buy **$10** of Up at **50¢**: 10 ÷ 0.50 = **20 shares**.
+You buy **$10** of Up at **50¢** on a 5-minute Bitcoin market: 10 ÷ 0.50 = **20 shares**.
 
-Polymarket fee: 20 × 0.07 × 0.50 × 0.50 = **$0.35**.
+Polymarket fee: 20 × 0.05 × 0.50 × 0.50 = **$0.25**.
 
-If Up wins, you receive $20, a profit of 20 − 10 − 0.35 = **$9.65**. On MOONX, add its 1% fee, $0.10, for a profit of **$9.55**.
+If Up wins, you receive $20, a profit of 20 − 10 − 0.25 = **$9.75**. On MOONX, add its 1% fee, $0.10, for a profit of **$9.65**.
 
-Now repeat it **10 times**, $10 each at 50¢, and win exactly half. You get back 5 × $20 = $100 on $100 staked, and you've paid 10 × $0.35 = **$3.50** in Polymarket fees. Breaking even on wins still loses money.
+Now repeat it **10 times**, $10 each at 50¢, and win exactly half. You get back 5 × $20 = $100 on $100 staked, and you've paid 10 × $0.25 = **$2.50** in Polymarket fees. Breaking even on wins still loses money.
 :::
 
 ## What to keep in mind
@@ -2355,7 +2355,7 @@ Full detail on how every kind of market settles is in [how Polymarket markets ar
 # What blockchain is Polymarket on?
 
 URL: https://moonx.fi/learn/what-chain-is-polymarket-on
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Polymarket runs on Polygon, a blockchain compatible with Ethereum, with chain ID 137. Its contracts, the pUSD token used for trading and your shares all live there. In practice, money you send directly to a Polygon wallet must go over the Polygon network, because transfers sent to the wrong chain or address cannot be reversed. On MOONX your wallet is on Polygon too, and MOONX pays the network fees.
 
@@ -2373,7 +2373,7 @@ Because it's a public blockchain, every trade and every payout leaves a record a
 
 **1. The network matters when you send money.** A wallet address on Polygon looks like an Ethereum address, and exchanges often let you pick from several networks for the same token. Polymarket's help center is blunt: transactions sent to the wrong chain or address "cannot be reversed."
 
-**2. Other chains can still be used on Polymarket.** Polymarket's deposit system gives you separate addresses for Ethereum and other EVM chains, Solana, Bitcoin and Tron. What you send there is bridged and converted to pUSD on Polygon. Each asset has a minimum, for example $20 from Ethereum and $3 from Solana. Polymarket's help center says smaller deposits wait until the total reaches it, while its developer documentation says deposits below the minimum are not processed.
+**2. Other chains can still be used on Polymarket.** Polymarket's deposit system gives you separate addresses for Ethereum and other EVM chains, Solana, Bitcoin and Tron. What you send there is bridged and converted to pUSD on Polygon. Each asset has a minimum, usually a few dollars, so check it before you send. Polymarket's help center says smaller deposits wait until the total reaches it, while its developer documentation says deposits below the minimum are not processed.
 
 **3. Polygon has its own gas token, POL.** Every on-chain action costs a small network fee, called gas ([what are gas fees?](/learn/what-are-gas-fees)). Polymarket's documentation says most of its wallets act through a relayer that covers gas, while a plain wallet that acts on its own needs POL.
 
@@ -2462,20 +2462,21 @@ For turning any percentage into a payout, with a full table, read [prediction ma
 # What happens if a Polymarket market is unclear?
 
 URL: https://moonx.fi/learn/what-happens-if-a-polymarket-market-is-unclear
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: An unclear market is judged on its written rules and the source they name. Polymarket can publish a clarification, called additional context, but it can't change what the market is about. If the question truly can't be answered under its rules, the market resolves 50-50 and every share, Yes or No, redeems for $0.50. A result proposed before the event has really happened can be disputed as too early, and then the proposer loses the bond.
+Short answer: An unclear market is judged on its written rules and the source they name. Polymarket can publish a clarification, called additional context, but it can't change what the market is about. If the question truly can't be answered under its rules, the market can resolve 50-50, and every share, Yes or No, redeems for $0.50. Some markets use their last fair market price instead, if their rules say so. A result proposed before the event has really happened can be disputed as too early, and then the proposer loses the bond.
 
 ## The rules decide, not the headlines
 
 Every market has written rules under its order book: what counts as Yes, which source is used, and the deadline. When events are messy, the result is judged against those rules. A market can be clear on paper and still feel unclear in real life, so reading the rules before you trade is the best protection.
 
-From there, an unclear case can go four ways.
+From there, an unclear case can go five ways.
 
 1. **A clarification.** In rare cases Polymarket publishes "additional context" after trading has started. It's recorded on the blockchain, UMA voters are expected to take it into account, and it **can't change the market's basic intent**. Requests go to the `#market-review` channel on Polymarket's Discord.
 2. **A dispute.** If someone thinks a proposed result is wrong, they post a bond and challenge it. A second dispute sends the question to a vote of UMA token holders. This takes about 4 to 6 days in total.
 3. **Too early.** If someone proposes a result before the event has actually happened, the proposal can be disputed as too early. If it is, the proposer loses the bond and the market keeps waiting for the real outcome.
 4. **50-50.** If the question can't be answered under its rules, the market can resolve 50-50. Polymarket's documentation lists this as "Neither outcome applicable (rare)".
+5. **Last fair market price.** Some rules say that if the event can't produce a result, such as a cancelled match, each share pays what it was worth just before the news. For example, Yes pays **$0.64** and No pays **$0.36**.
 
 ## What a 50-50 result does to your money
 
@@ -2514,9 +2515,9 @@ For the whole process, with bonds, timings and votes, read [how Polymarket resol
 # What happens if you lose your MOONX backup file?
 
 URL: https://moonx.fi/learn/what-if-i-lose-my-moonx-backup-file
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: If you lose your MOONX backup file or its password, nobody can restore your wallet, MOONX included, and the money in it is lost for good. MOONX keeps no copy of either, by design. The file and the password only work together, so keep the file in two places and the password in a password manager. MOONX will never ask you for them, and anyone who does is trying to steal from you.
+Short answer: If you lose your MOONX backup file or its password, nobody can restore your wallet, MOONX included, and the money in it is lost for good. MOONX keeps no copy of either, by design. The file and the password only work together, so keep the file in two places and the password in a password manager. Nobody from MOONX will ever ask you to send them, and anyone who does is trying to steal from you.
 
 ## Why nobody can get it back
 
@@ -2530,7 +2531,7 @@ The file without the password is useless. The password without the file is usele
 
 | You lose | What happens |
 |---|---|
-| Your PIN | An inconvenience: your backup file and password restore you |
+| Your PIN | An inconvenience: your backup file and password get you back in |
 | Your phone | Log in elsewhere with your email, upload the file, enter the password, set a new PIN |
 | Your backup file | The wallet can't be opened on a new device: the money is lost |
 | Your backup password | Same: the file can't be opened, and the money is lost |
@@ -2552,7 +2553,7 @@ You have **$200** in your MOONX wallet, and your phone falls into the sea.
 3. **Treat the password like the only key to a house.** There is no reset link.
 
 ::: risk MOONX will never ask
-MOONX will never ask for your backup file, your backup password or your PIN, by email, in chat, on Telegram or in the app. Anyone who does is trying to rob you, whatever they claim to be.
+Nobody from MOONX will ever ask you to send your backup file, your backup password or your PIN, by email, in chat or on Telegram. Only the app itself asks for them, on your own device. Anyone else who asks is trying to rob you, whatever they claim to be.
 :::
 
 This is the trade-off of a [non-custodial wallet](/learn/what-is-a-non-custodial-wallet): nobody can freeze your money, and nobody can rescue it. The full picture is in [your MOONX wallet](/learn/moonx-wallet).
@@ -2567,15 +2568,15 @@ This is the trade-off of a [non-custodial wallet](/learn/what-is-a-non-custodial
 # What is a combo on Polymarket?
 
 URL: https://moonx.fi/learn/what-is-a-combo-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
-Short answer: A combo on Polymarket combines two or more outcomes, called legs, into a single pair of Yes and No positions. The combo's Yes pays only if every leg wins, and its No pays if any leg loses. The price doesn't come from the order book. Market makers quote it when you ask, and you accept or let the quote expire. Polymarket's fee rate for combos is 0.05, whatever the categories of the legs.
+Short answer: A combo on Polymarket combines two or more outcomes, called legs, into a single pair of Yes and No positions. The combo's Yes pays $1 only if every leg wins, and its No pays $1 if any leg loses. If a leg resolves 50-50 or at its last fair market price, both sides can pay part of $1. The price doesn't come from the order book. Market makers quote it when you ask, and you accept or let the quote expire. Polymarket's fee rate for combos is 0.05, whatever the categories of the legs.
 
 ## The short answer
 
 A **combo** takes outcomes from different markets and joins them into one position. Each outcome is a **leg**. Polymarket's documentation describes a combo's Yes as paying out "when every leg in the combination pays out," and its No as the complement: it pays when the full combination does not.
 
-- A combo has from **2 to 50 legs**.
+- A combo has **at least 2 legs**.
 - Legs must come from markets that are enabled for combos. Not every market is.
 - **Contradictory legs** can't be combined. You can't pick both Yes and No on the same outcome.
 
@@ -2627,7 +2628,7 @@ For events where only one outcome can win, Polymarket has a different structure,
 # What is a limit order on Polymarket?
 
 URL: https://moonx.fi/learn/what-is-a-limit-order-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: A limit order on Polymarket is an order with a price cap when you buy, or a price floor when you sell. If the order book already has a matching offer, it fills right away. If not, it waits in the book until another trader takes it, it expires, or you cancel it. An order that waits and gets filled is a maker order, and Polymarket charges makers no fee.
 
@@ -2657,13 +2658,13 @@ On sports markets, Polymarket automatically cancels open limit orders when the g
 ## Why use one
 
 ::: ex Worked example
-On a politics market, Yes has a best bid of **34¢** and a best ask of **40¢**. You want 100 shares.
+On an election market, Yes has a best bid of **34¢** and a best ask of **40¢**. You want 100 shares.
 
-**Buy now:** you pay the ask. 100 × $0.40 = **$40**, plus a taker fee of 100 × 0.04 × 0.40 × 0.60 = **$0.96**. Total about $40.96.
+**Buy now:** you pay the ask. 100 × $0.40 = **$40**, plus a taker fee of 100 × 0.05 × 0.40 × 0.60 = **$1.20**. Total about $41.20.
 
 **Limit buy at 35¢:** your order becomes the new best bid and waits. If a seller fills it, you pay 100 × $0.35 = **$35** and no Polymarket fee, because you were the maker.
 
-Difference: $40.96 − $35 = **$5.96**, if it fills. If the price climbs to 50¢ without ever coming back to 35¢, you get nothing, and the trade you wanted is gone.
+Difference: $41.20 − $35 = **$6.20**, if it fills. If the price climbs to 50¢ without ever dropping to 35¢, you get nothing, and the trade you wanted is gone.
 :::
 
 That trade-off is the whole decision. A limit order gets you a better price or no trade. A market order gets you the trade at whatever the book charges, including the [spread](/learn/what-is-the-spread-on-polymarket) and any [slippage](/learn/what-is-slippage-on-polymarket).
@@ -2687,7 +2688,7 @@ On MOONX, you choose Yes or No and an amount, see the price and the cost, and co
 # What is a non-custodial wallet?
 
 URL: https://moonx.fi/learn/what-is-a-non-custodial-wallet
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: A non-custodial wallet is a crypto wallet whose keys only you hold. No wallet provider can move, freeze or spend the money in it, and none can recover it if you lose your keys. One limit: a stablecoin issuer such as Circle can freeze USDC at the token level, whatever wallet holds it. With a custodial account, like an exchange account, the company holds the money and you hold a login. On MOONX, the wallet is created on your device and backed up as one encrypted file with a password you choose, and MOONX never holds either.
 
@@ -2728,7 +2729,7 @@ MOONX is non-custodial software. In practice:
 
 The responsibility is real: if you lose the backup file or its password, the money is lost for good. See [what happens if you lose your MOONX backup file](/learn/what-if-i-lose-my-moonx-backup-file).
 
-For the full picture of the MOONX wallet, from savings to network fees, read [your MOONX wallet](/learn/moonx-wallet).
+For the full picture of the MOONX wallet, from the Yield Wallet to network fees, read [your MOONX wallet](/learn/moonx-wallet).
 
 ## Sources {src}
 
@@ -2801,7 +2802,7 @@ For the mechanics underneath every builder app, read [how Polymarket works](/lea
 # What is a shot on MOONX?
 
 URL: https://moonx.fi/learn/what-is-a-shot-on-moonx
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: A shot is MOONX's word for a trade: a position in one outcome of a Polymarket market, bought through MOONX. Each share costs between 0 and $1 and pays $1 if your outcome wins, $0 if it loses. A shot that resolves your way is called a Moon. You can sell a shot before the end, and the MOONX feed shows real shots from other users that you can trade from, on the same side or the other one.
 
@@ -2847,7 +2848,7 @@ To take your first one, follow [your first trade on MOONX](/learn/first-trade-on
 # What is expected value in prediction markets?
 
 URL: https://moonx.fi/learn/what-is-expected-value-in-prediction-markets
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Expected value, or EV, is what a trade would return on average if you could repeat it many times. For a share that pays $1, EV per share is your estimated chance times $1, minus the price, minus fees. Buying at 40¢ when you think the chance is 50% gives +10¢ per share before fees, and about +8.4¢ after fees on a sports market through MOONX.
 
@@ -2878,14 +2879,14 @@ Check: if Yes wins you get $250, a profit of $250 − $104 = $146. If it loses y
 ## Fees can wipe out a small edge
 
 ::: ex Worked example: a thin edge
-Yes trades at **60¢** on a crypto market (fee rate 0.07). You think the chance is **62%**.
+Yes trades at **60¢** on a sports market (fee rate 0.05). You think the chance is **61%**.
 
-- EV before fees: 0.62 − 0.60 = **+2¢ per share**
-- Polymarket fee: 0.07 × 0.60 × 0.40 = **1.68¢ per share**
+- EV before fees: 0.61 − 0.60 = **+1¢ per share**
+- Polymarket fee: 0.05 × 0.60 × 0.40 = **1.2¢ per share**
 - MOONX fee: 1% of 60¢ = **0.6¢ per share**
-- EV after fees: 2 − 1.68 − 0.6 = **−0.28¢ per share**
+- EV after fees: 1 − 1.2 − 0.6 = **−0.8¢ per share**
 
-On 100 shares that's about −$0.28. A trade that looked good on paper loses money on average.
+On 100 shares that's about −$0.80. A trade that looked good on paper loses money on average.
 :::
 
 The spread works the same way. You buy at the ask, so use the ask as p, not the price shown on screen. Selling before the end adds a second round of fees. Holding to resolution has no fee at the end. More in [Polymarket fees](/learn/polymarket-fees).
@@ -2911,13 +2912,13 @@ For turning prices into payouts, with a full table, read [prediction market odds
 # What is liquidity on Polymarket?
 
 URL: https://moonx.fi/learn/what-is-liquidity-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Liquidity on Polymarket is how much you can buy or sell close to the current price. It comes from traders who leave limit orders waiting in the order book, called makers. A liquid market has a tight spread and many shares at each price, so you can trade without moving the price much. Polymarket pays liquidity rewards to makers whose orders sit close to the midpoint, on markets with a reward set up.
 
 ## The short answer
 
-Every share you buy on Polymarket comes from someone who was willing to sell it. **Liquidity** is how many of those offers are waiting, and how close they are to the current price.
+Every share you buy on Polymarket comes from another trader's order: someone selling that share, or someone buying the other side. **Liquidity** is how many of those orders are waiting, and how close they are to the current price.
 
 It comes from **makers**: traders who post [limit orders](/learn/what-is-a-limit-order-on-polymarket) and leave them in the book. Takers, who trade right away, use that liquidity up.
 
@@ -2972,7 +2973,7 @@ On MOONX, the price and cost of a trade are shown before you confirm, and how th
 # What is pUSD on Polymarket?
 
 URL: https://moonx.fi/learn/what-is-pusd
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: pUSD (Polymarket USD) is the collateral token used for all trading on Polymarket. It is a standard ERC-20 token on the Polygon blockchain, backed by USDC, with the backing enforced by a smart contract and no algorithmic peg or fractional reserve. Shares are bought with pUSD and a winning share pays 1 pUSD. Polymarket's documentation says that day to day nothing changes for the user, who still loads funds, trades and withdraws.
 
@@ -3006,7 +3007,7 @@ You buy Yes at **25¢**. That gets you 20 ÷ 0.25 = **80 shares** (fees left out
 On MOONX you never have to handle pUSD yourself. Your main wallet holds **USDC on Polygon**. When you trade, the money you put in play moves to Polymarket as pUSD automatically, and winnings come back to your wallet. MOONX pays the network fees for these moves, so you don't need any other token.
 
 ::: note What to check
-If you send money to your MOONX wallet from an exchange, send **USDC on the Polygon network**. Other tokens or other networks can be lost. You don't need to send pUSD.
+If you send money to your MOONX wallet from an exchange, send **USDC on the Polygon network**. Other tokens, or USDC sent on another network, can be lost. You don't need to send pUSD.
 :::
 
 ## Is pUSD risky?
@@ -3028,7 +3029,7 @@ For the full picture of how money, shares and payouts fit together, read [how Po
 # What is slippage on Polymarket?
 
 URL: https://moonx.fi/learn/what-is-slippage-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: Slippage on Polymarket is the difference between the best price in the order book and the average price your order actually gets. A market order fills against the cheapest offers first, and if there aren't enough shares at that price, it moves on to the next, more expensive ones. The larger your order compared with what's in the book, the worse your average price. Small orders on busy markets see little or none.
 
@@ -3066,7 +3067,7 @@ Selling works the same way in reverse: a large sale fills against the highest bi
 
 ## What limits the damage
 
-On Polymarket, a market order for a buy is set in dollars and a sell in shares. Market orders never wait in the book: any part that can't fill is cancelled. Some order types fill everything or nothing (FOK), others fill what they can and cancel the rest (FAK). Polymarket's tools also let an order set a worst acceptable price, so a buy can't cross above it.
+On Polymarket, you set a market buy in dollars and a market sell in shares. Market orders never wait in the book: any part that can't fill is cancelled. Some order types fill everything or nothing (FOK), others fill what they can and cancel the rest (FAK). Polymarket's tools also let an order set a worst acceptable price, so a buy can't cross above it.
 
 In practice:
 
@@ -3148,7 +3149,7 @@ The full picture of bids, asks and the price you pay is in [how Polymarket works
 # What is UMA on Polymarket?
 
 URL: https://moonx.fi/learn/what-is-uma-on-polymarket
-Updated: 2026-10-27
+Updated: 2026-12-12
 
 Short answer: UMA is an optimistic oracle, a system that brings real-world answers onto a blockchain. On Polymarket, anyone can propose a market's result by posting a bond, typically $750 in pUSD. If nobody disputes it within 2 hours, the result is final. If it is disputed twice, UMA token holders vote on the answer through UMA's Data Verification Mechanism (DVM), and the whole process takes about 4 to 6 days.
 
@@ -3171,7 +3172,7 @@ Polymarket's documentation puts the undisputed case at about 2 hours after the p
 The bond is what makes lying expensive. A wrong or premature proposal loses the whole bond. Whoever wins a dispute gets their own bond back plus **half** of the loser's.
 
 ::: ex Worked example
-A proposer posts **$750** saying Yes won. A disputer posts **$750** saying No. The question goes to a vote, and voters side with the disputer.
+It is the second round. A proposer posts **$750** saying Yes won. A disputer posts **$750** saying No. The question goes to a vote, and voters side with the disputer.
 
 - The disputer gets back $750 + ($750 ÷ 2) = **$1,125**, a gain of **$375**.
 - The proposer loses the full **$750**.

@@ -303,7 +303,7 @@ function qui(r) {
   return r.addr.slice(0, 6) + "…" + r.addr.slice(-4);
 }
 function textes(r) {
-  if (!r || !r.ok) return { k: "STACK CHECK", a: "every shot on MOONX =", b: "1,000 $MNX", c: "check what yours would have stacked." };
+  if (!r || !r.ok) return { k: "STACK CHECK", a: "every shot on MOONX =", b: "1,000 $MNX", c: "see what yours would have stacked." };
   const n = nombre(r.shots) + (r.plus ? "+" : "");
   if (!r.shots) return { k: "LAST 30 DAYS ON POLYMARKET: 0 SHOTS", nom: qui(r), a: ", your first shot =", b: "1,000 $MNX", c: "on MOONX. win or lose." };
   return { k: "LAST 30 DAYS ON POLYMARKET: " + n + (r.shots === 1 ? " SHOT" : " SHOTS"), nom: qui(r), a: " left", b: nombre(r.mnx) + (r.plus ? "+" : "") + " $MNX", c: "on the table." };
@@ -458,6 +458,28 @@ export default {
       return new Response(up.body, { status: 200, headers: ENTETES(type) });
     }
 
+    if (url.pathname === "/pass" && Date.now() >= Date.parse("2026-12-16T07:30:00Z")) {
+      const page = await env.ASSETS.fetch(request);
+      const met = (v) => ({ element(e) { e.setAttribute("content", v); } });
+      const fini = Date.now() >= Date.parse("2027-01-16T00:00:00Z");
+      const desc = fini
+        ? "+1,000 $MNX on every Polymarket shot, win or lose. Your friends\u2019 shots pay you too."
+        : "10,000 $MNX free. 5 shots before Jan 15 add 90,000. Open until Jan 15, 23:59 UTC.";
+      const alt = fini
+        ? "MOONX: get paid to trade. Win or lose. +1,000 $MNX on every Polymarket shot."
+        : "MOONX Launch Pass: 10,000 $MNX. Free. 5 quests, no deposit. +90,000 for 5 shots before Jan 15. Open until Jan 15, 23:59 UTC.";
+      const img = "https://moonx.fi/" + (fini ? "og-image-v3.png" : "assets/img/og-pass-open-v3.png");
+      let h = new HTMLRewriter()
+        .on('meta[property="og:image"]', met(img))
+        .on('meta[name="twitter:image"]', met(img))
+        .on('meta[property="og:image:alt"]', met(alt))
+        .on('meta[name="twitter:image:alt"]', met(alt))
+        .on('meta[property="og:description"]', met(desc));
+      if (fini) h = h.on('meta[property="og:title"]', met("MOONX | Get paid to trade on Polymarket. Win or lose."))
+        .on('meta[name="description"]', met(desc));
+      return h.transform(page);
+    }
+
     if (url.pathname === "/check" || url.pathname === "/check.html") {
       if (url.pathname === "/check.html") {
         url.pathname = "/check";
@@ -482,7 +504,7 @@ export default {
 
     if (url.pathname === "/check/card.png") {
       const q = (url.searchParams.get("u") || "").trim().slice(0, 200);
-      const clef = new Request("https://moonx.fi/_card/v2/" + encodeURIComponent(q.toLowerCase()));
+      const clef = new Request("https://moonx.fi/_card/v3/" + encodeURIComponent(q.toLowerCase()));
       const cache = caches.default;
       const vu = await cache.match(clef);
       if (vu) return vu;
@@ -495,7 +517,7 @@ export default {
         CARTE = null;
         try { corps = await carte(env, null); r = null; } catch { corps = null; }
       }
-      if (!corps) return Response.redirect("https://moonx.fi/og-image-v2.png", 302);
+      if (!corps) return Response.redirect("https://moonx.fi/og-image-v3.png", 302);
       const age = err ? 30 : !q || (r && (r.ok || r.err === "notfound")) ? 600 : 60;
       const h = { "content-type": "image/png", "cache-control": "public, max-age=" + age };
       if (err) h["x-check"] = err;
