@@ -1232,7 +1232,7 @@ The markets, prices and results are Polymarket's. MOONX is a Polymarket builder:
 | Your wallet | Created on your device. Only you can move your money |
 | Network fees | Paid by MOONX on every trade, sale and withdrawal |
 | Social | A feed of real trades, and rewards when others trade from yours |
-| Where | In a browser on your phone or computer (moonx.fi), or inside Telegram |
+| Where | In a browser on your phone or computer (moonx.fi) |
 
 ## What it costs
 
@@ -1270,7 +1270,7 @@ Signing up is free. MOONX charges 1% of the trade value when you buy or sell, an
 
 ### Does MOONX have an app?
 
-MOONX works in a browser on your phone or computer: go to [moonx.fi](/), and the app itself is at [lfg.moonx.fi](https://lfg.moonx.fi). It also runs inside Telegram as a Mini App, at [t.me/moonx_app_bot](https://t.me/moonx_app_bot).
+MOONX works in a browser on your phone or computer: go to [moonx.fi](/), and the app itself is at [lfg.moonx.fi](https://lfg.moonx.fi). There is nothing to install.
 
 ### How do I start?
 
@@ -1339,21 +1339,20 @@ For how prices work in the first place, read [what a prediction market is](/lear
 URL: https://moonx.fi/learn/can-i-use-moonx-on-my-phone
 Updated: 2026-12-12
 
-Short answer: Yes. MOONX works in your phone's browser: go to moonx.fi, and the app itself is at lfg.moonx.fi. It also runs inside Telegram as a Mini App. You can use the same wallet on your phone and your computer: log in with your email, upload your backup file, enter its password, and choose a PIN for that device.
+Short answer: Yes. MOONX works in your phone's browser: go to moonx.fi, and the app itself is at lfg.moonx.fi. There is nothing to install. You can use the same wallet on your phone and your computer: log in with your email, open the sign-in link we send you, upload your backup file, enter its password, and choose a PIN for that device.
 
 ## Where MOONX runs
 
 | Where | How |
 |---|---|
 | Phone browser | Open [moonx.fi](/). The app itself is at [lfg.moonx.fi](https://lfg.moonx.fi). |
-| Telegram | Open the MOONX Mini App at [t.me/moonx_app_bot](https://t.me/moonx_app_bot). |
 | Computer | Same site, in any browser, with more room. |
 
 ## The same wallet on your phone and your computer
 
 Your wallet is created on the first device you set it up on. To use it on another phone or computer:
 
-1. Open MOONX there and log in with your email.
+1. Open MOONX there, enter your email and open the sign-in link we send you.
 2. Upload your backup file.
 3. Enter its password. Your money and your trades are all there.
 4. Choose a PIN for this device, the same one or a new one.
