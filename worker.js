@@ -346,28 +346,74 @@ function reponse(statut, corps) {
     headers: { "content-type": "application/json", "cache-control": "no-store" } });
 }
 async function croissance(request, url) {
-  if (request.method !== "GET") return reponse(405, { ok: false, err: "method" });
   const m = (request.headers.get("authorization") || "").match(/^Bearer ([0-9a-f]{64})$/);
+  if (request.method === "POST") return await croissanceApp(request, m);
+  if (request.method !== "GET") return reponse(405, { ok: false, err: "method" });
   if (!m) return reponse(401, { ok: false, err: "unauthorized" });
   const days = Math.min(90, Math.max(1, parseInt(url.searchParams.get("days") || "7", 10) || 7));
-  let r, d;
-  try { r = await base("growth_read", { p_token: m[1], p_days: days }); d = await r.json(); }
-  catch { return reponse(502, { ok: false, err: "upstream" }); }
+  let r, d, a, app = [];
+  try {
+    [r, a] = await Promise.all([
+      base("growth_read", { p_token: m[1], p_days: days }),
+      base("growth_app_read", { p_token: m[1], p_days: days }).catch(() => null),
+    ]);
+    d = await r.json();
+  } catch { return reponse(502, { ok: false, err: "upstream" }); }
   if (!r.ok) {
     if (d && d.message === "unauthorized") return reponse(401, { ok: false, err: "unauthorized" });
     if (d && d.code === "PGRST202") return reponse(503, { ok: false, err: "not_ready" });
     return reponse(502, { ok: false, err: "upstream" });
   }
-  const vide = { accounts: null, first_shots: null, shots: null };
-  const codes = {};
-  for (const x of d) {
-    const t = codes[x.code] || (codes[x.code] = { code: x.code, visits: 0, signup_clicks: 0, login_clicks: 0, ...vide });
-    for (const k of ["visits", "signup_clicks", "login_clicks"]) t[k] += x[k];
+  if (a && a.ok) { try { app = await a.json(); } catch {} }
+  const V = ["visits", "signup_clicks", "login_clicks"], A = ["accounts", "first_shots", "shots"];
+  const recus = new Set(app.map((x) => x.day));
+  const ligne = (day, code) => {
+    const t = { day, code };
+    for (const k of V) t[k] = 0;
+    for (const k of A) t[k] = recus.has(day) ? 0 : null;
+    return t;
+  };
+  const rows = new Map();
+  const prend = (x) => {
+    const c = x.day + " " + x.code;
+    if (!rows.has(c)) rows.set(c, ligne(x.day, x.code));
+    return rows.get(c);
+  };
+  for (const x of d) { const t = prend(x); for (const k of V) t[k] = x[k]; }
+  for (const x of app) if (x.by === "last") { const t = prend(x); for (const k of A) t[k] = x[k]; }
+  const codes = {}, premiers = {};
+  for (const x of rows.values()) {
+    const t = codes[x.code] || (codes[x.code] = { code: x.code, visits: 0, signup_clicks: 0, login_clicks: 0,
+      accounts: app.length ? 0 : null, first_shots: app.length ? 0 : null, shots: app.length ? 0 : null });
+    for (const k of V) t[k] += x[k];
+    for (const k of A) if (x[k] !== null) t[k] += x[k];
+  }
+  for (const x of app) if (x.by === "first") {
+    const t = premiers[x.code] || (premiers[x.code] = { code: x.code, accounts: 0, first_shots: 0, shots: 0 });
+    for (const k of A) t[k] += x[k];
   }
   return reponse(200, { ok: true, tz: "Europe/Paris", days, generated_at: new Date().toISOString(),
-    missing: ["accounts", "first_shots", "shots"],
-    codes: Object.values(codes).sort((a, b) => b.signup_clicks - a.signup_clicks || b.visits - a.visits),
-    rows: d.map((x) => ({ ...x, ...vide })) });
+    missing: app.length ? [] : A,
+    app_days: [...recus].sort(),
+    codes: Object.values(codes).sort((x, y) => y.first_shots - x.first_shots || y.accounts - x.accounts || y.signup_clicks - x.signup_clicks || y.visits - x.visits),
+    first_touch: Object.values(premiers).sort((x, y) => y.first_shots - x.first_shots || y.accounts - x.accounts),
+    rows: [...rows.values()].sort((x, y) => (x.day < y.day ? 1 : x.day > y.day ? -1 : y.visits - x.visits)) });
+}
+// L'app envoie ici ses totaux du jour : comptes, premiers shots et shots par code.
+async function croissanceApp(request, m) {
+  if (!m) return reponse(401, { ok: false, err: "unauthorized" });
+  const brut = await request.text();
+  let l = null;
+  if (brut.length <= 300000) { try { l = JSON.parse(brut); } catch {} }
+  if (!Array.isArray(l) || !l.length || l.length > 2000) return reponse(400, { ok: false, err: "bad_rows" });
+  let r, d;
+  try { r = await base("growth_app_write", { p_token: m[1], p_rows: l }); d = await r.json(); }
+  catch { return reponse(502, { ok: false, err: "upstream" }); }
+  if (r.ok) return reponse(200, { ok: true, saved: d });
+  if (d && d.message === "unauthorized") return reponse(401, { ok: false, err: "unauthorized" });
+  if (d && d.code === "PGRST202") return reponse(503, { ok: false, err: "not_ready" });
+  if (r.status < 500 || (d && d.code === "21000")) return reponse(400, { ok: false, err: "bad_rows" });
+  return reponse(502, { ok: false, err: "upstream" });
 }
 async function compteur() {
   try {
