@@ -1,9 +1,5 @@
-/* Le site est servi tel quel. Trois exceptions seulement.               */
 const S3 = "polymarket-upload.s3.us-east-2.amazonaws.com";
 
-/* Les hotes dont on accepte de relayer une image. Le seau Polymarket
-   porte les ecussons et les drapeaux, ESPN les photos de joueurs,
-   Wikimedia les photos que ESPN n'a pas. Rien d'autre. */
 const HOTES = [S3, "a.espncdn.com", "upload.wikimedia.org"];
 
 const UA = "moonx.fi image resolver (contact via https://moonx.fi)";
@@ -29,16 +25,6 @@ async function json(u) {
   return await r.json();
 }
 
-/* ESPN refuse ses recherches aux requetes venant de Cloudflare: verifie,
-   elle repond 403 depuis le worker alors qu'elle repond 200 ailleurs. Le
-   jeu porte donc la table des identifiants, etablie a l'avance, et ne
-   demande ici que l'image, que le CDN d'ESPN sert sans difficulte. */
-/* L'image principale de la page Wikipedia anglaise. On ne la garde que
-   si la page parle bien d'un joueur de tennis ou d'un combattant: sans
-   ce controle, un homonyme quelconque finirait sur la fiche du match.
-   L'API renvoie aujourd'hui thumb.wikimedia.org, qui sert exactement le
-   meme fichier qu'upload.wikimedia.org; on ramene a ce dernier, le seul
-   hote que le relais autorise. */
 async function visageWiki(nom, sport) {
   const u = "https://en.wikipedia.org/w/api.php?action=query&prop=pageimages%7Cdescription"
     + "&piprop=thumbnail&pithumbsize=400&format=json&redirects=1&titles="
@@ -74,9 +60,6 @@ async function image(u) {
   return new Response(r.body, { status: 200, headers: ENTETES(type) });
 }
 
-/* Photo ESPN d'abord: un PNG detoure, fait pour etre pose sur un fond.
-   Sinon Wikipedia. Sinon rien, et le jeu retombe sur le drapeau ou les
-   initiales. */
 async function visage(nom, sport, id) {
   note("id", id || "-");
   if (id) {
@@ -399,7 +382,6 @@ async function croissance(request, url) {
     first_touch: Object.values(premiers).sort((x, y) => y.first_shots - x.first_shots || y.accounts - x.accounts),
     rows: [...rows.values()].sort((x, y) => (x.day < y.day ? 1 : x.day > y.day ? -1 : y.visits - x.visits)) });
 }
-// L'app envoie ici ses totaux du jour : comptes, premiers shots et shots par code.
 async function croissanceApp(request, m) {
   if (!m) return reponse(401, { ok: false, err: "unauthorized" });
   const brut = await request.text();
@@ -462,21 +444,12 @@ async function route(request, env, ctx) {
       return Response.redirect(url.toString(), 301);
     }
 
-    /* Play a ete debranche. Les vieux liens, les partages et les pubs
-       encore en vol atterrissent sur l'accueil plutot que sur un mur.
-       On garde la chaine de parametres: une visite venue d'une pub reste
-       attribuee a sa campagne. Redirection temporaire et non permanente,
-       pour que le jeu puisse revenir en retirant simplement ce bloc. */
     if (url.pathname === "/play" || url.pathname === "/play.html") {
       const vers = new URL("https://moonx.fi/");
       vers.search = url.search;
       return Response.redirect(vers.toString(), 302);
     }
 
-    /* Le visage d'un combattant ou d'un joueur de tennis. On garde la
-       reponse une semaine, y compris l'absence de photo: sans ca chaque
-       affichage d'une liste de tennis relancerait deux recherches par
-       joueur. */
     if (url.pathname === "/face") {
       const nom = (url.searchParams.get("n") || "").trim().replace(/\s+/g, " ").slice(0, 64);
       const sport = url.searchParams.get("s") === "mma" ? "mma" : "tennis";
@@ -510,13 +483,6 @@ async function route(request, env, ctx) {
       return rep;
     }
 
-    /* Une image que l'on dessine sur une toile, la carte de partage,
-       doit etre chargee en mode "anonymous", et le navigateur refuse un
-       hote qui ne renvoie pas d'en-tete d'origine. On la fait donc
-       passer par ici, qui est notre domaine.
-
-       Relais volontairement etroit: trois hotes nommes, en lecture
-       seule, et seulement des images. Ce n'est pas un relais ouvert. */
     if (url.pathname === "/crest") {
       const raw = url.searchParams.get("u") || "";
       let target;
