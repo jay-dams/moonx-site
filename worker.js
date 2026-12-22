@@ -433,6 +433,30 @@ function utf8(r) {
 async function route(request, env, ctx) {
     const url = new URL(request.url);
 
+    if (url.pathname.startsWith("/assets/launch/") && url.pathname.endsWith(".mp4")) {
+      const r = await env.ASSETS.fetch(new Request(url.origin + url.pathname));
+      if (!r.ok) return r;
+      const h = new Headers(r.headers);
+      h.set("accept-ranges", "bytes");
+      h.set("content-type", "video/mp4");
+      const range = request.headers.get("range");
+      const m = range && /^bytes=(\d*)-(\d*)$/.exec(range.trim());
+      if (!m || (m[1] === "" && m[2] === "")) return new Response(r.body, { status: 200, headers: h });
+      const buf = await r.arrayBuffer();
+      const size = buf.byteLength;
+      let start, end;
+      if (m[1] === "") { start = Math.max(0, size - Number(m[2])); end = size - 1; }
+      else { start = Number(m[1]); end = m[2] === "" ? size - 1 : Math.min(Number(m[2]), size - 1); }
+      if (start >= size || start > end) {
+        h.set("content-range", "bytes */" + size);
+        h.delete("content-length");
+        return new Response(null, { status: 416, headers: h });
+      }
+      h.set("content-range", "bytes " + start + "-" + end + "/" + size);
+      h.set("content-length", String(end - start + 1));
+      return new Response(buf.slice(start, end + 1), { status: 206, headers: h });
+    }
+
     if (url.hostname === "www.moonx.fi") {
       url.hostname = "moonx.fi";
       return Response.redirect(url.toString(), 301);
