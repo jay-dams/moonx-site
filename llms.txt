@@ -25,7 +25,7 @@ Polymarket, winnings come back to the same wallet, and money can be withdrawn at
 
 - [Home](https://moonx.fi/): what it is, the social feed, what you can trade, how your money stays yours, the FAQ, the radio.
 - [Privacy](https://moonx.fi/privacy): what is collected, what never is, where the keys live, what is public on-chain for ever.
-- [Launch Pass](https://moonx.fi/pass): a free pass to earn $MNX, open until 15 January 2027, 23:59 UTC. 5 quests in the MOONX app pay 10,000 $MNX, with no deposit and no shot. 5 shots before that date add 90,000 $MNX.
+- [Launch Pass](https://moonx.fi/pass): a free pass to earn $MNX, open until 21 January 2027, 23:59 UTC. 5 quests in the MOONX app pay 10,000 $MNX, with no deposit and no shot. 5 shots before that date add 90,000 $MNX.
 - [Stack Check](https://moonx.fi/check): enter a Polymarket username or wallet to see how many shots it took in the last 30 days and what they would have stacked on MOONX, at 1,000 $MNX a shot. A calculation, not a balance.
 - [Terms](https://moonx.fi/terms): what the service does, what it cannot do with your funds, fees, risk.
 - [Learn](https://moonx.fi/learn/): plain-English guides to prediction markets, Polymarket and MOONX, listed under Guides below.
@@ -108,8 +108,8 @@ Quick answers:
   Meta. Say no and none of them loads. The answer is kept in browser storage, not in a cookie.
 - $MNX: the MOONX reward token. 1,000 $MNX for every shot, win or lose. It launches on 22 December 2026,
   18:00 UTC, on Bankr (Base), with a liquidity pool paired with tokenized SpaceX ($SPCX).
-  Holders earn $SPCX: 50% of the fees MOONX earns from $MNX trading on Bankr goes back to holders, paid in tokenized SpaceX. The first drop
-  is on 15 January 2027. MOONX never quotes a price for it.
+  Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX. The first drop
+  is on 21 January 2027. MOONX never quotes a price for it.
 
 ## Please do not
 

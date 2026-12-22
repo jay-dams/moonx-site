@@ -507,14 +507,14 @@ export default {
     if (url.pathname === "/pass" && Date.now() >= Date.parse("2026-12-16T07:30:00Z")) {
       const page = await env.ASSETS.fetch(request);
       const met = (v) => ({ element(e) { e.setAttribute("content", v); } });
-      const fini = Date.now() >= Date.parse("2027-01-16T00:00:00Z");
+      const fini = Date.now() >= Date.parse("2027-01-22T00:00:00Z");
       const desc = fini
         ? "+1,000 $MNX on every Polymarket shot, win or lose. Your friends\u2019 shots pay you too."
-        : "10,000 $MNX free. 5 shots before Jan 15 add 90,000. Open until Jan 15, 23:59 UTC.";
+        : "10,000 $MNX free. 5 shots before Jan 21 add 90,000. Open until Jan 21, 23:59 UTC.";
       const alt = fini
         ? "MOONX: get paid to trade. Win or lose. +1,000 $MNX on every Polymarket shot."
-        : "MOONX Launch Pass: 10,000 $MNX. Free. 5 quests, no deposit. +90,000 for 5 shots before Jan 15. Open until Jan 15, 23:59 UTC.";
-      const img = "https://moonx.fi/" + (fini ? "og-image-v3.png" : "assets/img/og-pass-open-v3.png");
+        : "MOONX Launch Pass: 10,000 $MNX. Free. 5 quests, no deposit. +90,000 for 5 shots before Jan 21. Open until Jan 21, 23:59 UTC.";
+      const img = "https://moonx.fi/" + (fini ? "og-image-v3.png" : "assets/img/og-pass-open-v4.png");
       let h = new HTMLRewriter()
         .on('meta[property="og:image"]', met(img))
         .on('meta[name="twitter:image"]', met(img))
