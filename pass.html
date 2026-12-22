@@ -339,9 +339,23 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
 .hiw .hgo .cta{margin:0}
 @media (min-width:820px){.hiw ol{grid-template-columns:repeat(3,1fr);gap:18px}.hiw li{padding:28px 26px 30px}.hiw .hn{font-size:40px;margin-bottom:16px}.hiw p{font-size:18px}}
 </style>
+<style>
+.mlive{position:relative;z-index:2;width:100%;max-width:440px;margin:26px auto 0;padding:18px 18px 16px;border-radius:20px;border:1px solid rgba(166,255,61,.42);background:linear-gradient(180deg,rgba(166,255,61,.10),rgba(10,14,26,.6));box-shadow:0 0 40px rgba(166,255,61,.12);text-align:left}
+.mlive .ml-h{display:flex;align-items:center;gap:10px;margin:0 0 14px;font-weight:800;font-size:18px;color:#fff}
+.mlive .ml-dot{width:10px;height:10px;border-radius:50%;background:#A6FF3D;box-shadow:0 0 0 0 rgba(166,255,61,.7);animation:mlp 1.8s infinite}
+@keyframes mlp{70%{box-shadow:0 0 0 10px rgba(166,255,61,0)}100%{box-shadow:0 0 0 0 rgba(166,255,61,0)}}
+@media (prefers-reduced-motion:reduce){.mlive .ml-dot{animation:none}}
+.mlive .ml-go{display:flex;align-items:center;justify-content:center;min-height:48px;border-radius:14px;background:#A6FF3D;color:#03050C;font-weight:800;font-size:16px;text-decoration:none}
+.mlive .ml-ca{display:grid;grid-template-columns:1fr auto;gap:6px 10px;align-items:center;margin-top:14px;padding:12px;border-radius:12px;background:rgba(3,5,12,.6);border:1px solid rgba(150,195,255,.2)}
+.mlive .ml-k{grid-column:1/-1;font:700 10px/1 "JetBrains Mono",ui-monospace,monospace;letter-spacing:.14em;text-transform:uppercase;color:#7FB6FF}
+.mlive code{font:600 12.5px/1.35 "JetBrains Mono",ui-monospace,monospace;color:#fff;word-break:break-all;user-select:all}
+.mlive .ml-cp{padding:8px 12px;border-radius:10px;border:1px solid rgba(255,255,255,.3);background:transparent;color:#fff;font:700 12px/1 "JetBrains Mono",ui-monospace,monospace;cursor:pointer}
+.mlive .ml-w{margin:12px 0 0;font-size:13px;line-height:1.45;color:#B9C7DE}
+@media (min-width:900px){.mlive{margin:24px 0 0;max-width:480px}}
+</style>
 </head>
 <body>
-<a class="skb" href="/check" aria-label="Stack Check: how much $MNX did your Polymarket shots leave on the table? Check yours"><span class="skb-t">Stack Check</span><span class="skb-q"><span class="skb-l">How much $MNX did your Polymarket shots leave on the table?</span><span class="skb-s">$MNX left on the table?</span></span><span class="skb-go"><span class="skb-l">Check yours</span><span class="skb-s">Check</span></span></a>
+<a class="skb" href="https://bankr.bot/launches/0x76f7674aa43801a9403b55e7c314b247a32ecba3" target="_blank" rel="noopener" aria-label="$MNX is live on Bankr. Trade $MNX on Bankr"><span class="skb-t">$MNX is live</span><span class="skb-q"><span class="skb-l">$MNX is live on Bankr, paired with tokenized SpaceX ($SPCX).</span><span class="skb-s">Live on Bankr</span></span><span class="skb-go"><span class="skb-l">Trade $MNX on Bankr</span><span class="skb-s">Trade</span></span></a>
 <canvas id="stars" aria-hidden="true"></canvas>
 <div id="aura" aria-hidden="true"></div>
 
@@ -368,7 +382,7 @@ footer.site .giant .wmt{font-size:21px;fill:#0D1424}
    <p class="li" id="hLi">Already on MOONX? <a href="https://lfg.moonx.fi">Log in</a>. Your Launch Pass is waiting in your space.</p>
    <p class="tick" id="tick"></p>
   </div>
-  <p class="lead sx" id="hSx"><b>$MNX</b> is the MOONX token. It launches <b class="lT">Tue Dec 22, 18:00 UTC</b> on <b>Bankr</b>, the trading app on Coinbase&rsquo;s Base network, where holding it earns you tokenized SpaceX (<b>$SPCX</b>) through holder rewards.</p>
+  <p class="lead sx" id="hSx"><b>$MNX</b> is the MOONX token. It launches <b class="lT">Tue Dec 22, 18:00 UTC</b> on <b>Bankr</b>, the trading app on Coinbase&rsquo;s Base network, where holding it earns you tokenized SpaceX (<b>$SPCX</b>) through holder rewards.</p><div class="mlive"><p class="ml-h"><span class="ml-dot" aria-hidden="true"></span>$MNX is live on Bankr</p><a class="ml-go" href="https://bankr.bot/launches/0x76f7674aa43801a9403b55e7c314b247a32ecba3" target="_blank" rel="noopener">Trade $MNX on Bankr</a><div class="ml-ca"><span class="ml-k">Contract address on Base</span><code>0x76f7674aa43801a9403b55e7c314b247a32ecba3</code><button type="button" class="ml-cp" data-ca="0x76f7674aa43801a9403b55e7c314b247a32ecba3">Copy</button></div><p class="ml-w">Only trust this link and contract address. Any other $MNX is not us.</p></div>
  </div>
 
  <div id="scene" aria-hidden="true">
@@ -489,7 +503,7 @@ function hm(i){var d=new Date(i);return d.getUTCHours()+":"+("0"+d.getUTCMinutes
 function short(i){return fmt(i,{weekday:"short",month:"short",day:"numeric"}).replace(/,/g,"")+", "+hm(i)}
 function full(i){return fmt(i,{month:"long",day:"numeric",year:"numeric"})}
 function phase(){var n=Date.now();if(n<Date.parse(cfg.opens_at))return"pre";if(n>Date.parse(cfg.ends_at))return"post";return"open"}
-var LIVE=false;
+var LIVE=true;
 function live(){return LIVE&&Date.now()>=Date.parse(cfg.launch_at)}
 
 function was(){try{var o=JSON.parse(localStorage.getItem("moonx.pass")||"null");return !!(o&&o.code)}catch(e){return false}}
@@ -660,5 +674,6 @@ if(document.readyState==="loading")document.addEventListener("DOMContentLoaded",
 <script src="/radio.js"></script>
 <script>(function(){const e=document.getElementById("miniBar");if(!e)return;document.querySelectorAll('a[href$="#journey"], a[href="index.html#journey"]').forEach(t=>{t.setAttribute("href","#miniBar");t.addEventListener("click",t=>{t.preventDefault();const n=document.getElementById("miniGlass");if(n){n.click();return}e.scrollIntoView({behavior:"smooth",block:"nearest"})})})})();</script>
 <script>(function(){var b=document.querySelector("#bar .nbtn:not(.ghost)");if(!b)return;var f=function(){b.style.setProperty("--rkw",b.getBoundingClientRect().width+40+"px")};f();addEventListener("resize",f,{passive:true})})()</script>
+<script>document.querySelectorAll(".ml-cp").forEach(function(b){b.addEventListener("click",function(){var c=b.getAttribute("data-ca");function ok(){b.textContent="Copied";setTimeout(function(){b.textContent="Copy"},1800)}if(navigator.clipboard&&navigator.clipboard.writeText){navigator.clipboard.writeText(c).then(ok,function(){})}else{var t=document.createElement("textarea");t.value=c;document.body.appendChild(t);t.select();try{document.execCommand("copy");ok()}catch(e){}t.remove()}})})</script>
 </body>
 </html>

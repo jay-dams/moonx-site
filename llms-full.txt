@@ -1033,7 +1033,7 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 URL: https://moonx.fi/learn/earn-with-moonx
 Updated: 2026-12-12
 
-Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 on their shots multiplies: x2 with 2 friends, x3 with 3, x4 with 4, x5 with 5 or more, counting the friends who take a shot within the same 24 hours. Shots from your posts stay at 200. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX.
+Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 on their shots multiplies: x2 with 2 friends, x3 with 3, x4 with 4, x5 with 5 or more, counting the friends who take a shot within the same 24 hours. Shots from your posts stay at 200. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX is live on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX.
 
 ## What $MNX is
 
@@ -1041,8 +1041,10 @@ $MNX is the MOONX reward token. On MOONX you do not buy it and you cannot deposi
 
 You earn on **activity**, not on results. A shot that loses pays exactly the same $MNX as a shot that wins.
 
-$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it and never promise what it will be worth. Nothing on this page is financial advice.
+$MNX is live on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it and never promise what it will be worth. Nothing on this page is financial advice.
 
+
+$MNX is live on Bankr. Contract address on Base: 0x76f7674aa43801a9403b55e7c314b247a32ecba3. Official Bankr page: https://bankr.bot/launches/0x76f7674aa43801a9403b55e7c314b247a32ecba3. Only trust this link and contract address. Any other $MNX is not MOONX.
 ## 1. Every shot you place: 1,000 $MNX
 
 Place a shot on any market, on either side, at any size. You get **1,000 $MNX**, win or lose. No cap on how many.
@@ -1108,7 +1110,7 @@ No. They pay exactly the same fees as any other user, and your $MNX does not com
 
 ### What is $MNX worth?
 
-$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it. Nothing here is financial advice.
+$MNX is live on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders, paid in $SPCX. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it. Nothing here is financial advice.
 
 ### Why hold my $MNX?
 
@@ -1116,7 +1118,7 @@ Hold $MNX, earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders. T
 
 ### Can I get $MNX for free?
 
-Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 UTC to 21 January 2027 at 23:59 UTC. Five quests in the MOONX app pay you 10,000 $MNX, free, with no deposit. Place 5 shots on MOONX before 21 January: 90,000 $MNX more. $MNX launches on Tue 22 December 2026 at 18:00 UTC, on Bankr. Everything is checked by hand. The first payout is on 21 January 2027.
+Yes, with the Launch Pass at moonx.fi/pass, open from 9 December 2026 at 12:30 UTC to 21 January 2027 at 23:59 UTC. Five quests in the MOONX app pay you 10,000 $MNX, free, with no deposit. Place 5 shots on MOONX before 21 January: 90,000 $MNX more. $MNX launched on Tue 22 December 2026 at 18:00 UTC, on Bankr. Everything is checked by hand. The first payout is on 21 January 2027.
 
 ## Sources {src}
 
