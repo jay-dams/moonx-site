@@ -422,8 +422,15 @@ async function compteur() {
   } catch {}
 }
 
-export default {
-  async fetch(request, env, ctx) {
+function utf8(r) {
+  const t = r.headers.get("content-type") || "";
+  if (!/^text\/(html|plain)/i.test(t) || /charset/i.test(t)) return r;
+  const n = new Response(r.body, r);
+  n.headers.set("content-type", t.split(";")[0].trim() + "; charset=utf-8");
+  return n;
+}
+
+async function route(request, env, ctx) {
     const url = new URL(request.url);
 
     if (url.hostname === "www.moonx.fi") {
@@ -600,5 +607,10 @@ export default {
     if (url.pathname === "/api/growth") return await croissance(request, url);
 
     return env.ASSETS.fetch(request);
+}
+
+export default {
+  async fetch(request, env, ctx) {
+    return utf8(await route(request, env, ctx));
   }
 };
