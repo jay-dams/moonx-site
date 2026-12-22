@@ -1219,7 +1219,7 @@ Short answer: MOONX (moonx.fi) is a consumer app built on Polymarket, one of the
 - **Trade every Polymarket market.** Sports, crypto, politics, the news, culture. Each question has a Yes and a No, priced between 0 and $1, and each winning share pays $1.
 - **Follow the feed.** Scroll a feed of real trades from other MOONX users. Open one and take the same side, or the other one.
 - **Sell whenever you want.** The Eject button sells your position before the end, at the best price on the book. See [selling before the result](/learn/sell-before-the-result).
-- **Earn $MNX when you trade, and when others trade because of you.** You get 1,000 $MNX for every shot you place, win or lose. You also get 200 $MNX every time someone shoots from one of your posts, and 200 $MNX every time a friend you invited shoots. When 2 or more of those friends shoot within the same 24 hours, the 200 on their shots is multiplied, up to x5. See [earn with MOONX](/learn/earn-with-moonx).
+- **Earn $MNX when you trade, and when others trade because of you.** You get 1,000 $MNX for every shot you place, win or lose. You also get 200 $MNX every time someone shoots from one of your posts, and 200 $MNX every time a friend you invited shoots. When 2 or more of those friends shoot within the same 24 hours, the 200 on their shots is multiplied, up to x5. Hold $MNX, earn $SPCX (tokenized SpaceX): 50% of our token fees go to holders. The first drop of $MNX is on 21 January 2027. See [earn with MOONX](/learn/earn-with-moonx).
 
 ## How MOONX differs from using Polymarket directly
 
