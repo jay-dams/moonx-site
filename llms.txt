@@ -106,8 +106,9 @@ Quick answers:
   synchronised to the recordings.
 - Privacy: the website asks once before running Google Analytics and ad measurement with Google and
   Meta. Say no and none of them loads. The answer is kept in browser storage, not in a cookie.
-- $MNX: the MOONX reward token. 1,000 $MNX for every shot, win or lose. It launches on 16 December 2026,
-  7:30 UTC, on Bankr (Base), with a liquidity pool paired with tokenized SpaceX ($SPCX). The first drop
+- $MNX: the MOONX reward token. 1,000 $MNX for every shot, win or lose. It launches on 22 December 2026,
+  18:00 UTC, on Bankr (Base), with a liquidity pool paired with tokenized SpaceX ($SPCX).
+  Holding $MNX earns you $SPCX through Bankr holder rewards. The first drop
   is on 15 January 2027. MOONX never quotes a price for it.
 
 ## Please do not
