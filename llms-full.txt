@@ -1033,7 +1033,7 @@ No. MOONX uses one encrypted backup file and a password instead of a list of wor
 URL: https://moonx.fi/learn/earn-with-moonx
 Updated: 2026-12-12
 
-Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 on their shots multiplies: x2 with 2 friends, x3 with 3, x4 with 4, x5 with 5 or more, counting the friends who take a shot within the same 24 hours. Shots from your posts stay at 200. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX). Holding $MNX earns you $SPCX through Bankr holder rewards.
+Short answer: You earn $MNX in two ways on MOONX. Your own shots: every shot you place pays you 1,000 $MNX, whether it wins or loses. Shots you cause: every time someone places a shot from one of your posts, or because they joined with your invite link, you get 200 $MNX. Invite friends and the 200 on their shots multiplies: x2 with 2 friends, x3 with 3, x4 with 4, x5 with 5 or more, counting the friends who take a shot within the same 24 hours. Shots from your posts stay at 200. Up to 1,000 $MNX a shot. It costs the other person nothing. $MNX launches on Bankr with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX: 50% of the fees MOONX earns from $MNX trading on Bankr goes back to holders, paid in tokenized SpaceX.
 
 ## What $MNX is
 
@@ -1041,7 +1041,7 @@ $MNX is the MOONX reward token. On MOONX you do not buy it and you cannot deposi
 
 You earn on **activity**, not on results. A shot that loses pays exactly the same $MNX as a shot that wins.
 
-$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holding $MNX earns you $SPCX through Bankr holder rewards. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it and never promise what it will be worth. Nothing on this page is financial advice.
+$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX: 50% of the fees MOONX earns from $MNX trading on Bankr goes back to holders, paid in tokenized SpaceX. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it and never promise what it will be worth. Nothing on this page is financial advice.
 
 ## 1. Every shot you place: 1,000 $MNX
 
@@ -1118,11 +1118,11 @@ No. They pay exactly the same fees as any other user, and your $MNX does not com
 
 ### What is $MNX worth?
 
-$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holding $MNX earns you $SPCX through Bankr holder rewards. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it. Nothing here is financial advice.
+$MNX launches on Bankr, on Base, with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX: 50% of the fees MOONX earns from $MNX trading on Bankr goes back to holders, paid in tokenized SpaceX. Bankr is the trading app on Coinbase’s Base network: you buy and sell coins on bankr.bot, or right from X by tagging @bankrbot. We never quote a price for it. Nothing here is financial advice.
 
 ### Why hold my $MNX?
 
-Holders earn $SPCX (tokenized SpaceX) through Bankr holder rewards. Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet never goes below your last drop before the next one lands, the next drop is 50% bigger, paid in $MNX. It starts with the second drop, after the first one on 15 January 2027. It is a bonus in $MNX, not a promise about its price.
+Holders earn $SPCX: 50% of the fees MOONX earns from $MNX trading on Bankr goes back to holders, paid in tokenized SpaceX. Hold your drop all month: +50% on the next one. If the $MNX in your MOONX wallet never goes below your last drop before the next one lands, the next drop is 50% bigger, paid in $MNX. It starts with the second drop, after the first one on 15 January 2027. It is a bonus in $MNX, not a promise about its price.
 
 ### Can I get $MNX for free?
 

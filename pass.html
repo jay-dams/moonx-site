@@ -534,7 +534,7 @@ $("rules").innerHTML=[
 "The first payout is on "+full(cfg.paid_at)+". Everything approved is paid on your MOONX account.",
 "Started your pass on this page before? Your progress moves to your MOONX account.",
 "Fake accounts and bought engagement are rejected.",
-"$MNX "+(live()?"launched":"launches")+" on Bankr on "+short(cfg.launch_at)+", with a liquidity pool paired with tokenized SpaceX ($SPCX). Holding $MNX earns you $SPCX through Bankr holder rewards. We never quote a price for it. Nothing here is financial advice."
+"$MNX "+(live()?"launched":"launches")+" on Bankr on "+short(cfg.launch_at)+", with a liquidity pool paired with tokenized SpaceX ($SPCX). Holders earn $SPCX: 50% of the fees MOONX earns from $MNX trading on Bankr goes back to holders, paid in tokenized SpaceX. We never quote a price for it. Nothing here is financial advice."
 ].map(function(t){return"<li>"+esc(t)+"</li>"}).join("")}
 
 function pad2(n){return("0"+n).slice(-2)}
